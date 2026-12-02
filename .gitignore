@@ -28,3 +28,4 @@ output/kg/embedding_benchmark/**/*.npz
 /pooling_review_export.json
 /colab_test_bundle.zip
 /colab_test_results.zip
+/output/kg/ask/

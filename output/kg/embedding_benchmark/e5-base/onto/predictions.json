@@ -1,0 +1,5061 @@
+[
+  {
+    "question_id": "q001",
+    "top_nodes": [
+      {
+        "node_id": "doc-06/chapter-VI/article-36",
+        "score": 0.838365912437439,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-IV/section-3/article-24",
+        "score": 0.8365358114242554,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-1/article-5",
+        "score": 0.8358756899833679,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-1/article-5/clause-2",
+        "score": 0.8314226865768433,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-37/clause-2/point-a",
+        "score": 0.5281705248355866,
+        "hop": 1
+      }
+    ],
+    "context_chars": 11974
+  },
+  {
+    "question_id": "q002",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-25",
+        "score": 0.8881111145019531,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-25/clause-2",
+        "score": 0.8798001408576965,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-25/clause-3",
+        "score": 0.8765089511871338,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-25/clause-1",
+        "score": 0.8666088581085205,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-25/clause-4",
+        "score": 0.8619318008422852,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-24/clause-3",
+        "score": 0.8463767766952515,
+        "hop": null
+      },
+      {
+        "node_id": "doc-04/article-5",
+        "score": 0.8437267541885376,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XVII/article-219",
+        "score": 0.8424444198608398,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-26",
+        "score": 0.8382716178894043,
+        "hop": null
+      }
+    ],
+    "context_chars": 11808
+  },
+  {
+    "question_id": "q006",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55",
+        "score": 0.8987308740615845,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-57",
+        "score": 0.8985245227813721,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55/clause-1",
+        "score": 0.8896414041519165,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55/clause-1/point-b",
+        "score": 0.8843014240264893,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-57/clause-1",
+        "score": 0.8827324509620667,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-57/clause-1/point-b",
+        "score": 0.8808053135871887,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VI/article-98/clause-1",
+        "score": 0.8800358772277832,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-01/chapter-VI/article-98/clause-1/point-c",
+        "score": 0.8751527667045593,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VI/article-98/clause-1/point-b",
+        "score": 0.8731213808059692,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55/clause-3",
+        "score": 0.8708105087280273,
+        "hop": null
+      }
+    ],
+    "context_chars": 11840
+  },
+  {
+    "question_id": "q008",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VII/article-64/clause-1",
+        "score": 0.8731774091720581,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-109/clause-1",
+        "score": 0.8728428483009338,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-64",
+        "score": 0.8712190389633179,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-57",
+        "score": 0.8681048154830933,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-109",
+        "score": 0.8634188175201416,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-64/clause-2",
+        "score": 0.8613479137420654,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-1/article-106",
+        "score": 0.8610007762908936,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-63/clause-3/point-a",
+        "score": 0.8605567812919617,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-60",
+        "score": 0.8601533770561218,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55",
+        "score": 0.8600384593009949,
+        "hop": null
+      }
+    ],
+    "context_chars": 9417
+  },
+  {
+    "question_id": "q011",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1",
+        "score": 0.857187807559967,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1/point-c",
+        "score": 0.8567354679107666,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-115/clause-1/point-a",
+        "score": 0.8541678190231323,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1/point-e",
+        "score": 0.8538659811019897,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55",
+        "score": 0.853830099105835,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112",
+        "score": 0.8537592887878418,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-115/clause-1",
+        "score": 0.8529384136199951,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1/point-d",
+        "score": 0.8490641713142395,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1/point-%C4%91",
+        "score": 0.8487349152565002,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1/point-a",
+        "score": 0.848376989364624,
+        "hop": null
+      }
+    ],
+    "context_chars": 5413
+  },
+  {
+    "question_id": "q013",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-II/article-3/clause-2",
+        "score": 0.8754957914352417,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-II/article-3",
+        "score": 0.8707641363143921,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-II/article-3/clause-1",
+        "score": 0.8579103946685791,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-II/article-12/clause-1",
+        "score": 0.8542308807373047,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-II/article-3/clause-3",
+        "score": 0.8529269099235535,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-II/article-12",
+        "score": 0.83924400806427,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-1/article-25/clause-2",
+        "score": 0.8370752930641174,
+        "hop": null
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3",
+        "score": 0.8347294330596924,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-1/article-25",
+        "score": 0.8344287872314453,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-14",
+        "score": 0.8342017531394958,
+        "hop": null
+      }
+    ],
+    "context_chars": 11024
+  },
+  {
+    "question_id": "q015",
+    "top_nodes": [
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-3",
+        "score": 0.8793689012527466,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-3/point-b",
+        "score": 0.8785005807876587,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3",
+        "score": 0.8753445148468018,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-21/clause-1/point-c",
+        "score": 0.8614314794540405,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-1/article-5",
+        "score": 0.8609424829483032,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-1/point-b",
+        "score": 0.859881579875946,
+        "hop": null
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-3/point-a",
+        "score": 0.8548135757446289,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-IX/section-3/article-84/clause-3",
+        "score": 0.8543581962585449,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-1/article-5/clause-4",
+        "score": 0.8542826175689697,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-V/section-3/article-76/clause-6",
+        "score": 0.8526126742362976,
+        "hop": null
+      }
+    ],
+    "context_chars": 11967
+  },
+  {
+    "question_id": "q018",
+    "top_nodes": [
+      {
+        "node_id": "doc-04/article-4/clause-3/point-a",
+        "score": 0.8899044990539551,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-4",
+        "score": 0.8875304460525513,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-4/clause-3",
+        "score": 0.8856935501098633,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-4/clause-3/point-b",
+        "score": 0.8840819597244263,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-4/clause-1",
+        "score": 0.8746256828308105,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-54",
+        "score": 0.8682482242584229,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-54/clause-1/point-a",
+        "score": 0.8672199249267578,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55",
+        "score": 0.8648551106452942,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VI/article-91/clause-2",
+        "score": 0.8602082133293152,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-7/clause-2",
+        "score": 0.8595420122146606,
+        "hop": null
+      }
+    ],
+    "context_chars": 11451
+  },
+  {
+    "question_id": "q020",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-2/point-d",
+        "score": 0.8830229043960571,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-2",
+        "score": 0.8817705512046814,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53",
+        "score": 0.8766888976097107,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-2/point-b",
+        "score": 0.8702452182769775,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-IX/section-2/article-80",
+        "score": 0.8677128553390503,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-38",
+        "score": 0.8674622774124146,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-60/clause-2/point-b",
+        "score": 0.8654072284698486,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-42/clause-1",
+        "score": 0.8631024360656738,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-2/point-c",
+        "score": 0.8629555702209473,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-60/clause-2",
+        "score": 0.8606003522872925,
+        "hop": null
+      }
+    ],
+    "context_chars": 11049
+  },
+  {
+    "question_id": "q022",
+    "top_nodes": [
+      {
+        "node_id": "doc-06/chapter-I/article-5/clause-2",
+        "score": 0.9002559185028076,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-XI/article-141/clause-13",
+        "score": 0.893477201461792,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-5",
+        "score": 0.8900125026702881,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-5/clause-3",
+        "score": 0.8795546293258667,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-XI/article-141",
+        "score": 0.8713693618774414,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-17/clause-3",
+        "score": 0.8698164224624634,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-13/clause-1",
+        "score": 0.8697920441627502,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-17",
+        "score": 0.8688681721687317,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-I/article-7",
+        "score": 0.8635063171386719,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-72/clause-1/point-%C4%91",
+        "score": 0.8625513315200806,
+        "hop": null
+      }
+    ],
+    "context_chars": 10363
+  },
+  {
+    "question_id": "q023",
+    "top_nodes": [
+      {
+        "node_id": "doc-07/article-3/clause-2",
+        "score": 0.8928828239440918,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-07/article-3",
+        "score": 0.8924811482429504,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-07/article-3/clause-1",
+        "score": 0.8783092498779297,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-2/article-101",
+        "score": 0.875674307346344,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-69",
+        "score": 0.8735018968582153,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-69/clause-1",
+        "score": 0.8716654777526855,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-2/article-101/clause-2",
+        "score": 0.8712308406829834,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-69/clause-3",
+        "score": 0.8704947233200073,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-2/article-101/clause-1",
+        "score": 0.868177592754364,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-69/clause-2",
+        "score": 0.8673871755599976,
+        "hop": null
+      }
+    ],
+    "context_chars": 4186
+  },
+  {
+    "question_id": "q026",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1/point-b",
+        "score": 0.9102290868759155,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1",
+        "score": 0.9086824655532837,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112",
+        "score": 0.9036188125610352,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1/point-a",
+        "score": 0.8978009223937988,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-2",
+        "score": 0.8934893608093262,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1/point-%C4%91",
+        "score": 0.8918907642364502,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1/point-d",
+        "score": 0.8904427289962769,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-3",
+        "score": 0.8869048357009888,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1/point-e",
+        "score": 0.8835020065307617,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1/point-c",
+        "score": 0.8816496133804321,
+        "hop": null
+      }
+    ],
+    "context_chars": 1924
+  },
+  {
+    "question_id": "q028",
+    "top_nodes": [
+      {
+        "node_id": "doc-04/article-5/clause-1",
+        "score": 0.8989524841308594,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-5/clause-5",
+        "score": 0.8883911371231079,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-5/clause-2",
+        "score": 0.8833732008934021,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VII/article-44/clause-1",
+        "score": 0.8799343109130859,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-07/article-8/clause-1",
+        "score": 0.8777107000350952,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VII/article-44/clause-2/point-c",
+        "score": 0.8766089081764221,
+        "hop": null
+      },
+      {
+        "node_id": "doc-04/article-5",
+        "score": 0.8736184239387512,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-XII/article-114/clause-2/point-c",
+        "score": 0.8735432624816895,
+        "hop": null
+      },
+      {
+        "node_id": "doc-04/article-5/clause-3",
+        "score": 0.8731919527053833,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VII/article-44/clause-2",
+        "score": 0.8731091022491455,
+        "hop": null
+      }
+    ],
+    "context_chars": 5877
+  },
+  {
+    "question_id": "q029",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-52/clause-1",
+        "score": 0.8982007503509521,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-60/clause-2/point-c",
+        "score": 0.8968902826309204,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-60/clause-2",
+        "score": 0.8954858779907227,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-1",
+        "score": 0.8944669961929321,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-8",
+        "score": 0.8902115821838379,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-2",
+        "score": 0.8902003169059753,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-52/clause-1/point-b",
+        "score": 0.8901141881942749,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-IX/section-2/article-80",
+        "score": 0.8893147706985474,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-60/clause-2/point-a",
+        "score": 0.8889578580856323,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-9",
+        "score": 0.8888262510299683,
+        "hop": 1
+      }
+    ],
+    "context_chars": 5970
+  },
+  {
+    "question_id": "q031",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-III/section-3/article-40/clause-3",
+        "score": 0.867342472076416,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-IV/article-62",
+        "score": 0.8655519485473633,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-IV/article-62/clause-3",
+        "score": 0.860339879989624,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-IV/article-62/clause-2",
+        "score": 0.8595113754272461,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-14/clause-3/point-a",
+        "score": 0.8589524030685425,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-14",
+        "score": 0.8570186495780945,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-01/chapter-IV/article-62/clause-2/point-d",
+        "score": 0.8564877510070801,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-IV/article-45",
+        "score": 0.8535999059677124,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-14/clause-1/point-%C4%91",
+        "score": 0.8531149625778198,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-14/clause-1/point-d",
+        "score": 0.8525679707527161,
+        "hop": null
+      }
+    ],
+    "context_chars": 8679
+  },
+  {
+    "question_id": "q034",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55",
+        "score": 0.881747305393219,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-57",
+        "score": 0.8745813369750977,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55/clause-1/point-b",
+        "score": 0.8721362352371216,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55/clause-1",
+        "score": 0.8718500137329102,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55/clause-3",
+        "score": 0.8712213039398193,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-18/clause-1",
+        "score": 0.8690942525863647,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-18",
+        "score": 0.8684060573577881,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55/clause-2",
+        "score": 0.8665577173233032,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-2/point-%C4%91",
+        "score": 0.8662208914756775,
+        "hop": null
+      }
+    ],
+    "context_chars": 11967
+  },
+  {
+    "question_id": "q035",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-X/article-89/clause-1",
+        "score": 0.8549374341964722,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-17/clause-2",
+        "score": 0.8527325391769409,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3",
+        "score": 0.8480101823806763,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-17",
+        "score": 0.8463029265403748,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-17/clause-3",
+        "score": 0.8438795208930969,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-I/article-8/clause-6",
+        "score": 0.8416318893432617,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-20/clause-2/point-c",
+        "score": 0.8409531116485596,
+        "hop": null
+      }
+    ],
+    "context_chars": 11696
+  },
+  {
+    "question_id": "q036",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-2/point-d",
+        "score": 0.8803086280822754,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-2",
+        "score": 0.8767390251159668,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53",
+        "score": 0.8722925782203674,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-2/point-b",
+        "score": 0.8626375198364258,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-60/clause-2/point-b",
+        "score": 0.8626217842102051,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-38",
+        "score": 0.8608521223068237,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3",
+        "score": 0.8602175712585449,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-2/point-c",
+        "score": 0.8598017692565918,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-46/clause-2/point-b",
+        "score": 0.8596048951148987,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-46/clause-2/point-a",
+        "score": 0.8544735908508301,
+        "hop": null
+      }
+    ],
+    "context_chars": 11932
+  },
+  {
+    "question_id": "q037",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55",
+        "score": 0.8329199552536011,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17",
+        "score": 0.8312157392501831,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-7/clause-2",
+        "score": 0.8307632207870483,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55/clause-1",
+        "score": 0.8301337957382202,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-4/clause-3/point-a",
+        "score": 0.829650342464447,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-82",
+        "score": 0.8260617852210999,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-I/article-2/clause-1/point-l",
+        "score": 0.6729182088375092,
+        "hop": 1
+      }
+    ],
+    "context_chars": 11982
+  },
+  {
+    "question_id": "q039",
+    "top_nodes": [
+      {
+        "node_id": "doc-08/chapter-I/article-4",
+        "score": 0.8064730167388916,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-IX/section-2/article-82",
+        "score": 0.7930164933204651,
+        "hop": null
+      },
+      {
+        "node_id": "doc-03/chapter-III/article-8/clause-1",
+        "score": 0.791077733039856,
+        "hop": null
+      }
+    ],
+    "context_chars": 11921
+  },
+  {
+    "question_id": "q044",
+    "top_nodes": [
+      {
+        "node_id": "doc-06/chapter-VI/article-34/clause-4",
+        "score": 0.875400185585022,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11",
+        "score": 0.865451991558075,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-34/clause-4/point-a",
+        "score": 0.8648976683616638,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17",
+        "score": 0.8643574714660645,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-38/clause-2/point-d",
+        "score": 0.8631146550178528,
+        "hop": null
+      }
+    ],
+    "context_chars": 11823
+  },
+  {
+    "question_id": "q045",
+    "top_nodes": [
+      {
+        "node_id": "doc-08/chapter-II/article-17",
+        "score": 0.8752913475036621,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-2",
+        "score": 0.8634092807769775,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-12",
+        "score": 0.862308144569397,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-2/point-%C4%91",
+        "score": 0.8578505516052246,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-2/point-b",
+        "score": 0.8576452732086182,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-2/point-d",
+        "score": 0.8573824167251587,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-2/point-a",
+        "score": 0.856927216053009,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-5",
+        "score": 0.8568412065505981,
+        "hop": null
+      }
+    ],
+    "context_chars": 11972
+  },
+  {
+    "question_id": "q046",
+    "top_nodes": [
+      {
+        "node_id": "doc-08/chapter-II/article-26",
+        "score": 0.8539100885391235,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-21",
+        "score": 0.8534818887710571,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-18",
+        "score": 0.8525746464729309,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-V/section-1/article-49/clause-1",
+        "score": 0.8479872941970825,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-24/clause-4/point-c",
+        "score": 0.8429238796234131,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-V/section-1/article-51/clause-1",
+        "score": 0.5379633557796478,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-08/chapter-V/section-1/article-51/clause-2",
+        "score": 0.5379633557796478,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-08/chapter-V/section-1/article-51/clause-3",
+        "score": 0.5379633557796478,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-08/chapter-V/section-1/article-47/clause-1",
+        "score": 0.5351518052816391,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-08/chapter-III/article-39/clause-7/point-b",
+        "score": 0.4357503181815148,
+        "hop": 2
+      }
+    ],
+    "context_chars": 11938
+  },
+  {
+    "question_id": "q048",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VIII/article-70/clause-2/point-a",
+        "score": 0.8779044151306152,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-70",
+        "score": 0.87176513671875,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-70/clause-2",
+        "score": 0.8648358583450317,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-70/clause-2/point-b",
+        "score": 0.8647501468658447,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-71/clause-2/point-a",
+        "score": 0.8620895147323608,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-70/clause-2/point-c",
+        "score": 0.8605072498321533,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-71",
+        "score": 0.8593071699142456,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-123",
+        "score": 0.8541785478591919,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-70/clause-3",
+        "score": 0.8538434505462646,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-70/clause-4",
+        "score": 0.8509273529052734,
+        "hop": 2
+      }
+    ],
+    "context_chars": 10282
+  },
+  {
+    "question_id": "q053",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-X/article-89/clause-3/point-a",
+        "score": 0.8647868037223816,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-89/clause-3/point-b",
+        "score": 0.8638712167739868,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-89/clause-3",
+        "score": 0.8632888793945312,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-89",
+        "score": 0.8631798028945923,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-5/article-162/clause-2",
+        "score": 0.860393226146698,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-38",
+        "score": 0.8511316776275635,
+        "hop": null
+      }
+    ],
+    "context_chars": 11992
+  },
+  {
+    "question_id": "q054",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-X/article-89/clause-4",
+        "score": 0.8584200739860535,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-5/article-163/clause-2",
+        "score": 0.8581799268722534,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-5/article-163",
+        "score": 0.8549960851669312,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-5/article-163/clause-6",
+        "score": 0.8532203435897827,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-91/clause-3",
+        "score": 0.851632833480835,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-89",
+        "score": 0.8496562242507935,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-5/article-161",
+        "score": 0.8490197658538818,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-91/clause-3/point-c",
+        "score": 0.848479688167572,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-91/clause-3/point-b",
+        "score": 0.8480168581008911,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-88",
+        "score": 0.8477814197540283,
+        "hop": null
+      }
+    ],
+    "context_chars": 11870
+  },
+  {
+    "question_id": "q055",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-3/point-c",
+        "score": 0.8810220956802368,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-3/article-46/clause-2",
+        "score": 0.8766413927078247,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8",
+        "score": 0.8734778165817261,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-4/point-c",
+        "score": 0.8731497526168823,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-3/point-b",
+        "score": 0.8675338625907898,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-3/article-34/clause-11",
+        "score": 0.7072512996196747,
+        "hop": 1
+      }
+    ],
+    "context_chars": 11987
+  },
+  {
+    "question_id": "q056",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-3/point-c",
+        "score": 0.8740748167037964,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8",
+        "score": 0.8729854226112366,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-2",
+        "score": 0.8727908134460449,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-40/clause-1/point-a",
+        "score": 0.872097373008728,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-1",
+        "score": 0.8708586692810059,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-3/point-b",
+        "score": 0.869661808013916,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-40/clause-1/point-b",
+        "score": 0.8691742420196533,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-40/clause-2",
+        "score": 0.8686738014221191,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-1/point-b",
+        "score": 0.8684538006782532,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-1/point-a",
+        "score": 0.86789870262146,
+        "hop": null
+      }
+    ],
+    "context_chars": 11706
+  },
+  {
+    "question_id": "q057",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-1",
+        "score": 0.8793190717697144,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8",
+        "score": 0.8775842785835266,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-1/point-a",
+        "score": 0.8775772452354431,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-41/clause-3",
+        "score": 0.8749799132347107,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-1/point-b",
+        "score": 0.8746395111083984,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-41/clause-4",
+        "score": 0.8711056709289551,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-41/clause-1",
+        "score": 0.8708873391151428,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-3/point-c",
+        "score": 0.8708659410476685,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-3/article-46/clause-2",
+        "score": 0.8660767078399658,
+        "hop": null
+      }
+    ],
+    "context_chars": 11979
+  },
+  {
+    "question_id": "q059",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VII/article-61/clause-2",
+        "score": 0.8671908378601074,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-61",
+        "score": 0.8628053665161133,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-61/clause-1",
+        "score": 0.856799840927124,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-62/clause-1/point-b",
+        "score": 0.8556123971939087,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-62/clause-1",
+        "score": 0.8556028604507446,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-62",
+        "score": 0.8551463484764099,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-62/clause-1/point-a",
+        "score": 0.8530696630477905,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-61/clause-3",
+        "score": 0.8513339161872864,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-1/article-107/clause-3/point-c",
+        "score": 0.8467918634414673,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-IX/section-2/article-80",
+        "score": 0.846439003944397,
+        "hop": null
+      }
+    ],
+    "context_chars": 5642
+  },
+  {
+    "question_id": "q061",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VII/article-64",
+        "score": 0.8524558544158936,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-63",
+        "score": 0.8519998788833618,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-63/clause-3",
+        "score": 0.8482784628868103,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-63/clause-3/point-b",
+        "score": 0.8462479114532471,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-63/clause-3/point-a",
+        "score": 0.8454797267913818,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-64/clause-2",
+        "score": 0.8422703742980957,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-109/clause-1",
+        "score": 0.8395076990127563,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-64/clause-1",
+        "score": 0.8391635417938232,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-109",
+        "score": 0.8387914896011353,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-63/clause-2",
+        "score": 0.8338121175765991,
+        "hop": 1
+      }
+    ],
+    "context_chars": 3822
+  },
+  {
+    "question_id": "q063",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VII/article-66",
+        "score": 0.8654413223266602,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-66/clause-1",
+        "score": 0.8584429621696472,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-66/clause-2",
+        "score": 0.856896698474884,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-113/clause-6",
+        "score": 0.8485694527626038,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-113/clause-2",
+        "score": 0.8483940958976746,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112/clause-1",
+        "score": 0.8467991352081299,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-113/clause-1/point-a",
+        "score": 0.8467293381690979,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-113",
+        "score": 0.8460322022438049,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-113/clause-1/point-c",
+        "score": 0.8450849056243896,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-112",
+        "score": 0.8442071676254272,
+        "hop": 1
+      }
+    ],
+    "context_chars": 5302
+  },
+  {
+    "question_id": "q065",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-38",
+        "score": 0.8682986497879028,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-38/clause-2/point-a",
+        "score": 0.8616122007369995,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-38/clause-2",
+        "score": 0.8571981191635132,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-37",
+        "score": 0.8555700778961182,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-37/clause-1",
+        "score": 0.853434681892395,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-38/clause-1",
+        "score": 0.852118968963623,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-38/clause-4",
+        "score": 0.8491404056549072,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-38/clause-2/point-b",
+        "score": 0.8457472324371338,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-38/clause-3",
+        "score": 0.8404327630996704,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-40/clause-1",
+        "score": 0.8358571529388428,
+        "hop": null
+      }
+    ],
+    "context_chars": 11106
+  },
+  {
+    "question_id": "q067",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-IV/section-2/article-15/clause-2",
+        "score": 0.8810853958129883,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-IV/section-2/article-16/clause-2",
+        "score": 0.875480055809021,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-5/article-54/clause-1",
+        "score": 0.8751710057258606,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-IV/section-2/article-19/clause-1",
+        "score": 0.8751580715179443,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-IV/section-2/article-16",
+        "score": 0.8747798204421997,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-5/article-54",
+        "score": 0.8740798830986023,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-IV/section-2/article-15",
+        "score": 0.8737391829490662,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-IV/section-2/article-19",
+        "score": 0.8724147081375122,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-IV/section-2/article-16/clause-1",
+        "score": 0.872158408164978,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-IV/section-2/article-18/clause-1/point-a",
+        "score": 0.8713505268096924,
+        "hop": null
+      }
+    ],
+    "context_chars": 9432
+  },
+  {
+    "question_id": "q070",
+    "top_nodes": [
+      {
+        "node_id": "doc-04/article-3/clause-3/point-d",
+        "score": 0.8589466214179993,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-3/clause-3/point-c",
+        "score": 0.8568167686462402,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-3/clause-3",
+        "score": 0.8566997051239014,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-3/clause-3/point-%C4%91",
+        "score": 0.8536107540130615,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-3/clause-3/point-a",
+        "score": 0.8495046496391296,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-3/clause-3/point-b",
+        "score": 0.8487577438354492,
+        "hop": null
+      },
+      {
+        "node_id": "doc-04/article-3",
+        "score": 0.8477471470832825,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17",
+        "score": 0.8449572324752808,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-34/clause-1/point-b",
+        "score": 0.8449207544326782,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-XI/section-1/article-96/clause-1/point-a",
+        "score": 0.8397140502929688,
+        "hop": null
+      }
+    ],
+    "context_chars": 11360
+  },
+  {
+    "question_id": "q071",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33",
+        "score": 0.8626420497894287,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-25/clause-1",
+        "score": 0.860503613948822,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33/clause-5",
+        "score": 0.8596566319465637,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-39/clause-1/point-e",
+        "score": 0.8563544750213623,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-70",
+        "score": 0.8563085794448853,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-39/clause-1/point-%C4%91",
+        "score": 0.8559515476226807,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-14/clause-1",
+        "score": 0.8550422191619873,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-14",
+        "score": 0.8547049164772034,
+        "hop": 1
+      }
+    ],
+    "context_chars": 11986
+  },
+  {
+    "question_id": "q072",
+    "top_nodes": [
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-2",
+        "score": 0.8765823841094971,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-2/point-a",
+        "score": 0.8715032935142517,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-2/point-b",
+        "score": 0.8703272342681885,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3",
+        "score": 0.8638727068901062,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-38",
+        "score": 0.8542478084564209,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-14/clause-1",
+        "score": 0.8528964519500732,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-72",
+        "score": 0.8525788187980652,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-9",
+        "score": 0.8521569967269897,
+        "hop": null
+      }
+    ],
+    "context_chars": 11910
+  },
+  {
+    "question_id": "q073",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-I/article-2/clause-2/point-b",
+        "score": 0.8723188638687134,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-I/article-2/clause-2",
+        "score": 0.8688735365867615,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-I/article-2",
+        "score": 0.8664330244064331,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-I/article-2/clause-2/point-a",
+        "score": 0.8655619621276855,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33/clause-2/point-b",
+        "score": 0.8646609783172607,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-I/article-2/clause-2/point-c",
+        "score": 0.8644697666168213,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-I/article-2/clause-1",
+        "score": 0.8633476495742798,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11/clause-3",
+        "score": 0.8584315776824951,
+        "hop": null
+      },
+      {
+        "node_id": "doc-07/article-1",
+        "score": 0.6359204517602922,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-05/chapter-I/article-2/clause-1/point-k",
+        "score": 0.6306266337633133,
+        "hop": 2
+      }
+    ],
+    "context_chars": 11994
+  },
+  {
+    "question_id": "q075",
+    "top_nodes": [
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-15",
+        "score": 0.874133288860321,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-8",
+        "score": 0.8691480755805969,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-15/clause-1/point-b",
+        "score": 0.8675574660301208,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-72/clause-1/point-b",
+        "score": 0.8675065040588379,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-15/clause-4",
+        "score": 0.8674232363700867,
+        "hop": 2
+      }
+    ],
+    "context_chars": 11940
+  },
+  {
+    "question_id": "q076",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33/clause-5",
+        "score": 0.8805747032165527,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11/clause-2/point-c",
+        "score": 0.8789451718330383,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-IV/article-23/clause-1/point-b",
+        "score": 0.8767760992050171,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-40/clause-1/point-a",
+        "score": 0.8760234117507935,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11",
+        "score": 0.8747478723526001,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11/clause-2/point-b",
+        "score": 0.8728259801864624,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-40/clause-2",
+        "score": 0.8726970553398132,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11/clause-2/point-a",
+        "score": 0.8724462985992432,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11/clause-2",
+        "score": 0.8712524175643921,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-9",
+        "score": 0.8708862662315369,
+        "hop": 1
+      }
+    ],
+    "context_chars": 8264
+  },
+  {
+    "question_id": "q077",
+    "top_nodes": [
+      {
+        "node_id": "doc-06/chapter-II/article-10/clause-3/point-b",
+        "score": 0.8827899098396301,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-70",
+        "score": 0.874467134475708,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-15/clause-1/point-b",
+        "score": 0.8737409114837646,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-15/clause-4",
+        "score": 0.8734702467918396,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-10/clause-3",
+        "score": 0.872189998626709,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-17",
+        "score": 0.8706267476081848,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11/clause-2/point-b",
+        "score": 0.8704967498779297,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-37/clause-1/point-b",
+        "score": 0.8698686957359314,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-V/article-30/clause-2",
+        "score": 0.8686791658401489,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-70/clause-7",
+        "score": 0.550914294719696,
+        "hop": 1
+      }
+    ],
+    "context_chars": 11969
+  },
+  {
+    "question_id": "q078",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-43/clause-1/point-a",
+        "score": 0.889415979385376,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-43/clause-1/point-b",
+        "score": 0.8867591023445129,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-43",
+        "score": 0.884024977684021,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-43/clause-1",
+        "score": 0.8787493109703064,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-46/clause-1",
+        "score": 0.874596893787384,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-46/clause-2/point-a",
+        "score": 0.8718443512916565,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-45/clause-5",
+        "score": 0.8717457056045532,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-48/clause-2",
+        "score": 0.8713865280151367,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-II/section-1/article-10",
+        "score": 0.8693435788154602,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-43/clause-2",
+        "score": 0.8690924644470215,
+        "hop": 1
+      }
+    ],
+    "context_chars": 8221
+  },
+  {
+    "question_id": "q080",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-43/clause-2",
+        "score": 0.8743336200714111,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-45",
+        "score": 0.874092698097229,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-43",
+        "score": 0.8736827373504639,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-45/clause-3",
+        "score": 0.872645914554596,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-45/clause-5",
+        "score": 0.8722299337387085,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-48",
+        "score": 0.8699294328689575,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-43/clause-1/point-a",
+        "score": 0.8696942925453186,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-42/clause-1/point-c",
+        "score": 0.868988037109375,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-1/article-45/clause-2",
+        "score": 0.868385374546051,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-42/clause-1",
+        "score": 0.8681594133377075,
+        "hop": null
+      }
+    ],
+    "context_chars": 6897
+  },
+  {
+    "question_id": "q081",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-X/article-89/clause-3",
+        "score": 0.8676778078079224,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-IX/section-2/article-80",
+        "score": 0.8674252033233643,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53",
+        "score": 0.8636681437492371,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-3",
+        "score": 0.8627761602401733,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-2",
+        "score": 0.8621617555618286,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-89/clause-3/point-a",
+        "score": 0.8617551326751709,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-89/clause-3/point-b",
+        "score": 0.8602870106697083,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-60/clause-2/point-a",
+        "score": 0.8601001501083374,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-60/clause-2/point-b",
+        "score": 0.8597038984298706,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-115/clause-1",
+        "score": 0.859234631061554,
+        "hop": null
+      }
+    ],
+    "context_chars": 10906
+  },
+  {
+    "question_id": "q082",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-58/clause-1",
+        "score": 0.8811854720115662,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-58/clause-4",
+        "score": 0.8810696601867676,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-58",
+        "score": 0.8741252422332764,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-58/clause-3",
+        "score": 0.8703579902648926,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-58/clause-2",
+        "score": 0.8700661063194275,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-1/article-95/clause-1",
+        "score": 0.8664439916610718,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-1/article-95",
+        "score": 0.8614311218261719,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-59/clause-3",
+        "score": 0.8578466176986694,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-87",
+        "score": 0.8562585115432739,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-87/clause-3",
+        "score": 0.8530718684196472,
+        "hop": null
+      }
+    ],
+    "context_chars": 6432
+  },
+  {
+    "question_id": "q084",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-59/clause-1",
+        "score": 0.8771153092384338,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-59",
+        "score": 0.8687405586242676,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-1/article-95/clause-1",
+        "score": 0.8635507225990295,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-1/article-95",
+        "score": 0.8600919246673584,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-IX/section-2/article-80",
+        "score": 0.8593890070915222,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-1",
+        "score": 0.8580238819122314,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-55/clause-1",
+        "score": 0.856804609298706,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-59/clause-2",
+        "score": 0.8560691475868225,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-2/article-99/clause-1/point-a",
+        "score": 0.8559589982032776,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-66/clause-1/point-a",
+        "score": 0.8550815582275391,
+        "hop": null
+      }
+    ],
+    "context_chars": 7493
+  },
+  {
+    "question_id": "q086",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-XI/article-141/clause-10",
+        "score": 0.8862415552139282,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-41/clause-1",
+        "score": 0.8852803707122803,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-64/clause-1/point-a",
+        "score": 0.8836078643798828,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-64/clause-2/point-a",
+        "score": 0.882075846195221,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-17/clause-2",
+        "score": 0.8790789842605591,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-41",
+        "score": 0.8776761293411255,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-70",
+        "score": 0.8766283392906189,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-41/clause-3",
+        "score": 0.8756018877029419,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-64/clause-1/point-d",
+        "score": 0.8728376626968384,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XII/article-169/clause-1",
+        "score": 0.8724918365478516,
+        "hop": null
+      }
+    ],
+    "context_chars": 9480
+  },
+  {
+    "question_id": "q092",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-XI/article-141",
+        "score": 0.8593693971633911,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-41",
+        "score": 0.8526302576065063,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-III/article-21/clause-1",
+        "score": 0.8511651158332825,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-I/article-2/clause-7",
+        "score": 0.8507158160209656,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-III/article-21/clause-2",
+        "score": 0.8501600027084351,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-86",
+        "score": 0.8493514060974121,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-III/article-21",
+        "score": 0.8487002849578857,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-05/chapter-III/article-21/clause-1/point-a",
+        "score": 0.8471636772155762,
+        "hop": null
+      }
+    ],
+    "context_chars": 11982
+  },
+  {
+    "question_id": "q094",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-VI/section-3/article-109",
+        "score": 0.8912740349769592,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-85/clause-1",
+        "score": 0.890149712562561,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-85",
+        "score": 0.8864351511001587,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-33",
+        "score": 0.8850569725036621,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-33/clause-3/point-a",
+        "score": 0.8845615386962891,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-85/clause-1/point-a",
+        "score": 0.8837189674377441,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-33/clause-2/point-a",
+        "score": 0.883404552936554,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-33/clause-1/point-a",
+        "score": 0.8824968338012695,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-85/clause-1/point-c",
+        "score": 0.882378101348877,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-3/article-109/clause-1/point-b",
+        "score": 0.8818600177764893,
+        "hop": null
+      }
+    ],
+    "context_chars": 4773
+  },
+  {
+    "question_id": "q096",
+    "top_nodes": [
+      {
+        "node_id": "doc-06/chapter-I/article-3",
+        "score": 0.8700968027114868,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-70",
+        "score": 0.8697611093521118,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-1/article-94/clause-1/point-a",
+        "score": 0.8673995733261108,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-1/article-94/clause-1",
+        "score": 0.8649488091468811,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-1/article-94/clause-1/point-b",
+        "score": 0.8647220134735107,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-I/article-3",
+        "score": 0.8646074533462524,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-1/article-94/clause-6",
+        "score": 0.8611221313476562,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-70/clause-7",
+        "score": 0.5479494988918304,
+        "hop": 1
+      }
+    ],
+    "context_chars": 11927
+  },
+  {
+    "question_id": "q100",
+    "top_nodes": [
+      {
+        "node_id": "doc-07/article-3/clause-3",
+        "score": 0.8759655952453613,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-07/article-5",
+        "score": 0.8700083494186401,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-12/clause-2",
+        "score": 0.869675874710083,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-13/clause-2/point-a",
+        "score": 0.8625835180282593,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-07/article-4/clause-2",
+        "score": 0.860369086265564,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-07/article-4",
+        "score": 0.8595694303512573,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-13/clause-2/point-c",
+        "score": 0.8594986200332642,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-41",
+        "score": 0.8592300415039062,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-38",
+        "score": 0.8568408489227295,
+        "hop": null
+      },
+      {
+        "node_id": "doc-07/article-3",
+        "score": 0.8562965393066406,
+        "hop": 1
+      }
+    ],
+    "context_chars": 10434
+  },
+  {
+    "question_id": "q102",
+    "top_nodes": [
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-5",
+        "score": 0.8867130279541016,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-5/point-c",
+        "score": 0.8806129693984985,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3",
+        "score": 0.8801298141479492,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55/clause-1/point-a",
+        "score": 0.876410722732544,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-14",
+        "score": 0.8622584342956543,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-13/clause-1",
+        "score": 0.8614228963851929,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-14/clause-1",
+        "score": 0.8599374294281006,
+        "hop": null
+      }
+    ],
+    "context_chars": 11946
+  },
+  {
+    "question_id": "q106",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-153/clause-3",
+        "score": 0.8817095756530762,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-153",
+        "score": 0.8814487457275391,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-154/clause-5",
+        "score": 0.8797844052314758,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-154/clause-9",
+        "score": 0.8780828714370728,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-32/clause-3/point-a",
+        "score": 0.8763580322265625,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-153/clause-2",
+        "score": 0.875978946685791,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-32",
+        "score": 0.8758971691131592,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-154/clause-8",
+        "score": 0.8756313920021057,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-154/clause-7",
+        "score": 0.8750557899475098,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-151/clause-1/point-d",
+        "score": 0.8746716976165771,
+        "hop": 2
+      }
+    ],
+    "context_chars": 3969
+  },
+  {
+    "question_id": "q108",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-IV/article-61/clause-6",
+        "score": 0.8528200387954712,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-IV/article-61",
+        "score": 0.8489832878112793,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-89/clause-1",
+        "score": 0.8481570482254028,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-IV/article-61/clause-2",
+        "score": 0.8469111919403076,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-1/article-5",
+        "score": 0.8458879590034485,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-20/clause-2/point-c",
+        "score": 0.84392249584198,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-IV/article-62/clause-2/point-c",
+        "score": 0.8430901169776917,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-IV/article-62/clause-1",
+        "score": 0.8427034616470337,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-IV/article-61/clause-5",
+        "score": 0.8423761129379272,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-18/clause-2",
+        "score": 0.8421085476875305,
+        "hop": null
+      }
+    ],
+    "context_chars": 10809
+  },
+  {
+    "question_id": "q112",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VII/article-59/clause-1/point-c",
+        "score": 0.8703198432922363,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-59/clause-1/point-a",
+        "score": 0.8697474002838135,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-59",
+        "score": 0.8696720600128174,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-59/clause-1/point-b",
+        "score": 0.8681236505508423,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-59/clause-1",
+        "score": 0.8678609728813171,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-1/article-107/clause-2",
+        "score": 0.8665587902069092,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-1/article-108/clause-2",
+        "score": 0.8662468194961548,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-1/article-107/clause-2/point-a",
+        "score": 0.8657065629959106,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-1/article-108/clause-1",
+        "score": 0.8644556999206543,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-1/article-108",
+        "score": 0.8615626096725464,
+        "hop": 1
+      }
+    ],
+    "context_chars": 2577
+  },
+  {
+    "question_id": "q113",
+    "top_nodes": [
+      {
+        "node_id": "doc-08/chapter-II/article-21",
+        "score": 0.8639844655990601,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-119/clause-1",
+        "score": 0.8623877763748169,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-27",
+        "score": 0.8620944619178772,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-119/clause-3",
+        "score": 0.8613966703414917,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-IV/article-45",
+        "score": 0.8610557317733765,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-119/clause-4",
+        "score": 0.8606170415878296,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-19/clause-1",
+        "score": 0.8598014116287231,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-19/clause-2/point-b",
+        "score": 0.8585376739501953,
+        "hop": null
+      }
+    ],
+    "context_chars": 11957
+  },
+  {
+    "question_id": "q114",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-X/article-89",
+        "score": 0.8632764220237732,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-37",
+        "score": 0.8614252209663391,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-V/article-29/clause-2",
+        "score": 0.8586177229881287,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-20/clause-2/point-a",
+        "score": 0.8579806685447693,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-37/clause-1/point-c",
+        "score": 0.8578701019287109,
+        "hop": null
+      }
+    ],
+    "context_chars": 11960
+  },
+  {
+    "question_id": "q118",
+    "top_nodes": [
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-5/point-d",
+        "score": 0.9269498586654663,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-5/point-b",
+        "score": 0.9212384223937988,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-5/point-%C4%91",
+        "score": 0.9211362600326538,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-5/point-a",
+        "score": 0.9209171533584595,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-6",
+        "score": 0.9119296669960022,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-7",
+        "score": 0.9085478782653809,
+        "hop": null
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-5/clause-1",
+        "score": 0.9076987504959106,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-9",
+        "score": 0.9064437747001648,
+        "hop": null
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-3/point-a",
+        "score": 0.9063796997070312,
+        "hop": null
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3/clause-3",
+        "score": 0.9055639505386353,
+        "hop": null
+      }
+    ],
+    "context_chars": 2453
+  },
+  {
+    "question_id": "q120",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-32",
+        "score": 0.9020547866821289,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-32/clause-1",
+        "score": 0.8971542119979858,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-32/clause-1/point-b",
+        "score": 0.8907452821731567,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-34/clause-1",
+        "score": 0.889641523361206,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-32/clause-1/point-a",
+        "score": 0.8887614011764526,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33/clause-4/point-a",
+        "score": 0.8868179321289062,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33/clause-3/point-a",
+        "score": 0.8865764737129211,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33/clause-2/point-a",
+        "score": 0.8865159153938293,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-34/clause-1/point-b",
+        "score": 0.8857077956199646,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-34/clause-1/point-a",
+        "score": 0.8849895596504211,
+        "hop": null
+      }
+    ],
+    "context_chars": 1497
+  },
+  {
+    "question_id": "q121",
+    "top_nodes": [
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-2/point-a",
+        "score": 0.9328887462615967,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-2",
+        "score": 0.930976152420044,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-2/point-b",
+        "score": 0.9277111887931824,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-3/point-a",
+        "score": 0.9081789255142212,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-3/point-b",
+        "score": 0.905989408493042,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-1",
+        "score": 0.9049631357192993,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-6/clause-1",
+        "score": 0.8966906666755676,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-5",
+        "score": 0.8915337324142456,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-4/point-%C4%91",
+        "score": 0.8909578323364258,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-6/clause-2",
+        "score": 0.8898152112960815,
+        "hop": 1
+      }
+    ],
+    "context_chars": 2942
+  },
+  {
+    "question_id": "q122",
+    "top_nodes": [
+      {
+        "node_id": "doc-08/chapter-I/article-6/clause-1",
+        "score": 0.9206238985061646,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-I/article-6/clause-3/point-%C4%91",
+        "score": 0.915529727935791,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-I/article-6/clause-3/point-b",
+        "score": 0.9151791334152222,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-I/article-6/clause-3/point-g",
+        "score": 0.9131344556808472,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-I/article-6/clause-3/point-h",
+        "score": 0.9103105664253235,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-I/article-6/clause-3/point-i",
+        "score": 0.9102746248245239,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-I/article-6/clause-3/point-a",
+        "score": 0.9098540544509888,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-I/article-6/clause-3/point-k",
+        "score": 0.9098055362701416,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-I/article-6/clause-3/point-c",
+        "score": 0.9079222679138184,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-I/article-6/clause-3/point-d",
+        "score": 0.9070016145706177,
+        "hop": null
+      }
+    ],
+    "context_chars": 1531
+  },
+  {
+    "question_id": "q123",
+    "top_nodes": [
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-3",
+        "score": 0.9149270057678223,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-3/point-a",
+        "score": 0.9113038778305054,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-3/point-b",
+        "score": 0.9093536138534546,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-3/point-c",
+        "score": 0.9071947336196899,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-13/clause-9/point-a",
+        "score": 0.8985717296600342,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-1/point-c",
+        "score": 0.8954238891601562,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-5/point-a",
+        "score": 0.8940620422363281,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17/clause-4/point-%C4%91",
+        "score": 0.8926998376846313,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-29/clause-3/point-b",
+        "score": 0.8922158479690552,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-13/clause-4/point-a",
+        "score": 0.8919968605041504,
+        "hop": null
+      }
+    ],
+    "context_chars": 2019
+  },
+  {
+    "question_id": "q125",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-III/section-3/article-46",
+        "score": 0.8822935819625854,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-3/article-46/clause-3",
+        "score": 0.8787676095962524,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-3/point-c",
+        "score": 0.8778375387191772,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8",
+        "score": 0.8765988349914551,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-3/article-46/clause-1",
+        "score": 0.8764219284057617,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-1/point-b",
+        "score": 0.8732241988182068,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-1",
+        "score": 0.8727060556411743,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-3/article-46/clause-2",
+        "score": 0.8706750869750977,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-1/point-a",
+        "score": 0.8689373731613159,
+        "hop": null
+      }
+    ],
+    "context_chars": 11986
+  },
+  {
+    "question_id": "q128",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-125/clause-4",
+        "score": 0.8523725271224976,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-71/clause-2/point-a",
+        "score": 0.847500205039978,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-89",
+        "score": 0.8461790084838867,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-4/point-b",
+        "score": 0.8388381004333496,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-70/clause-2/point-b",
+        "score": 0.8370391726493835,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-71/clause-2",
+        "score": 0.8366819620132446,
+        "hop": 2
+      }
+    ],
+    "context_chars": 11987
+  },
+  {
+    "question_id": "q129",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-XI/section-5/article-163/clause-2",
+        "score": 0.8664865493774414,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-5/article-161",
+        "score": 0.8662046790122986,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-89/clause-4",
+        "score": 0.8646844625473022,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-91/clause-3",
+        "score": 0.8628965616226196,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-5/article-161/clause-1",
+        "score": 0.8618329763412476,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-91/clause-1",
+        "score": 0.8616960644721985,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3",
+        "score": 0.8613672852516174,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-88",
+        "score": 0.8609288930892944,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-91/clause-3/point-c",
+        "score": 0.8592022657394409,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-91/clause-2",
+        "score": 0.8591902256011963,
+        "hop": null
+      }
+    ],
+    "context_chars": 8279
+  },
+  {
+    "question_id": "q130",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33",
+        "score": 0.8725069761276245,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33/clause-5",
+        "score": 0.8657445907592773,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-72",
+        "score": 0.8642515540122986,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-70",
+        "score": 0.8631489872932434,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33/clause-2/point-b",
+        "score": 0.8626202344894409,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-I/article-2/clause-1/point-k",
+        "score": 0.6360575855970384,
+        "hop": 2
+      }
+    ],
+    "context_chars": 11968
+  },
+  {
+    "question_id": "q131",
+    "top_nodes": [
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-2/point-a",
+        "score": 0.8721315860748291,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-2",
+        "score": 0.8671507835388184,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3/clause-2/point-b",
+        "score": 0.8556816577911377,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-I/article-3",
+        "score": 0.8556368350982666,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33",
+        "score": 0.8508685827255249,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-II/section-2/article-17",
+        "score": 0.850521445274353,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-I/article-2/clause-1/point-m",
+        "score": 0.7064265847206116,
+        "hop": 1
+      }
+    ],
+    "context_chars": 11955
+  },
+  {
+    "question_id": "q132",
+    "top_nodes": [
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-14",
+        "score": 0.8735983371734619,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-14/clause-1",
+        "score": 0.8713806867599487,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11",
+        "score": 0.8698918223381042,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-70",
+        "score": 0.8675581216812134,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-14/clause-1/point-b",
+        "score": 0.8675323724746704,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-IV/article-23/clause-1/point-b",
+        "score": 0.8662037253379822,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-IV/article-23/clause-1",
+        "score": 0.8635854721069336,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-70/clause-7",
+        "score": 0.5465616166591644,
+        "hop": 1
+      }
+    ],
+    "context_chars": 11875
+  },
+  {
+    "question_id": "q135",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53",
+        "score": 0.8667675256729126,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-IX/section-2/article-80",
+        "score": 0.8666931986808777,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-2/point-d",
+        "score": 0.859494686126709,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-53/clause-2",
+        "score": 0.8586567044258118,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-60/clause-2",
+        "score": 0.8563363552093506,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-115/clause-1",
+        "score": 0.8555229306221008,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55",
+        "score": 0.8550456762313843,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-60/clause-2/point-b",
+        "score": 0.8542274236679077,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-2/article-115/clause-1/point-c",
+        "score": 0.8515207767486572,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-2/article-60/clause-2/point-c",
+        "score": 0.8485162258148193,
+        "hop": null
+      }
+    ],
+    "context_chars": 11973
+  },
+  {
+    "question_id": "q138",
+    "top_nodes": [
+      {
+        "node_id": "doc-06/chapter-III/section-2/article-21",
+        "score": 0.8650619983673096,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-41",
+        "score": 0.8644587993621826,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-XI/article-141",
+        "score": 0.8616010546684265,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-XI/article-141/clause-15",
+        "score": 0.5428086644411086,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-70/clause-7",
+        "score": 0.5397657251358032,
+        "hop": 1
+      }
+    ],
+    "context_chars": 11646
+  },
+  {
+    "question_id": "q139",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-38",
+        "score": 0.89351487159729,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-37",
+        "score": 0.8774091005325317,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-37/clause-1",
+        "score": 0.8731977939605713,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-41",
+        "score": 0.872819185256958,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-38/clause-2",
+        "score": 0.871204137802124,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-38/clause-3",
+        "score": 0.8692365288734436,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-38/clause-2/point-a",
+        "score": 0.8691204786300659,
+        "hop": null
+      }
+    ],
+    "context_chars": 11948
+  },
+  {
+    "question_id": "q141",
+    "top_nodes": [
+      {
+        "node_id": "doc-08/chapter-II/article-17",
+        "score": 0.8499405384063721,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-17/clause-5",
+        "score": 0.8487655520439148,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VI/article-102/clause-3",
+        "score": 0.8483138084411621,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-03/chapter-II/article-3",
+        "score": 0.8483031392097473,
+        "hop": 0
+      }
+    ],
+    "context_chars": 11873
+  },
+  {
+    "question_id": "q143",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-125/clause-4",
+        "score": 0.8495205640792847,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-125",
+        "score": 0.8470118641853333,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-124/clause-4",
+        "score": 0.8445383906364441,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-125/clause-2",
+        "score": 0.8437508344650269,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-125/clause-3",
+        "score": 0.8396860361099243,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-4/point-b",
+        "score": 0.839542031288147,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-3/article-34/clause-8",
+        "score": 0.8371850252151489,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-73",
+        "score": 0.8353996276855469,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-125/clause-1",
+        "score": 0.8350536227226257,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XVI/article-217/clause-2",
+        "score": 0.8331482410430908,
+        "hop": null
+      }
+    ],
+    "context_chars": 4622
+  },
+  {
+    "question_id": "q145",
+    "top_nodes": [
+      {
+        "node_id": "doc-08/chapter-II/article-38/clause-1",
+        "score": 0.8397694826126099,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-38",
+        "score": 0.8375781774520874,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-38/clause-1/point-c",
+        "score": 0.8365857601165771,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-38/clause-2",
+        "score": 0.8358951807022095,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-38/clause-1/point-b",
+        "score": 0.835845947265625,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-38/clause-1/point-a",
+        "score": 0.8354736566543579,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-II/section-1/article-14/clause-1/point-c",
+        "score": 0.8303693532943726,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-II/section-1/article-14/clause-1/point-a",
+        "score": 0.8300090432167053,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-II/section-1/article-14/clause-1/point-g",
+        "score": 0.828109860420227,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-II/section-1/article-14/clause-1/point-d",
+        "score": 0.8248617649078369,
+        "hop": null
+      }
+    ],
+    "context_chars": 2391
+  },
+  {
+    "question_id": "q147",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-III/article-22/clause-1",
+        "score": 0.8927695751190186,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-IV/article-24",
+        "score": 0.8904405236244202,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-IV/article-23",
+        "score": 0.8893114328384399,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-IV/article-24/clause-1",
+        "score": 0.8866755366325378,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-IV/article-23/clause-3",
+        "score": 0.88486647605896,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-III/article-23",
+        "score": 0.8842718601226807,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-06/chapter-IV/article-23/clause-3/point-d",
+        "score": 0.8841392993927002,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-III/article-22",
+        "score": 0.8817786574363708,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-06/chapter-IV/article-23/clause-3/point-b",
+        "score": 0.8799487948417664,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-III/article-23/clause-4",
+        "score": 0.8779568672180176,
+        "hop": null
+      }
+    ],
+    "context_chars": 10155
+  },
+  {
+    "question_id": "q149",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-32",
+        "score": 0.8730039000511169,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-32/clause-1",
+        "score": 0.8708149790763855,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33/clause-1/point-a",
+        "score": 0.867993950843811,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XII/article-168/clause-1",
+        "score": 0.8672868013381958,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33/clause-4/point-a",
+        "score": 0.8662980794906616,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-34/clause-1",
+        "score": 0.8661050200462341,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-9",
+        "score": 0.8651221394538879,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-01/chapter-XII/article-168",
+        "score": 0.864930272102356,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-32/clause-1/point-a",
+        "score": 0.8646148443222046,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-2/article-102",
+        "score": 0.8644450902938843,
+        "hop": null
+      }
+    ],
+    "context_chars": 5535
+  },
+  {
+    "question_id": "q151",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-151/clause-1",
+        "score": 0.8773595094680786,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-153/clause-1",
+        "score": 0.8773257732391357,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-151/clause-1/point-d",
+        "score": 0.8729171752929688,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-151",
+        "score": 0.8674413561820984,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-154/clause-9",
+        "score": 0.8664370775222778,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-154/clause-8",
+        "score": 0.8659459352493286,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-157",
+        "score": 0.8648919463157654,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-IV/section-3/article-25/clause-1",
+        "score": 0.864648699760437,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-154/clause-7",
+        "score": 0.8642401695251465,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XI/section-3/article-154/clause-4",
+        "score": 0.863927960395813,
+        "hop": null
+      }
+    ],
+    "context_chars": 2935
+  },
+  {
+    "question_id": "q153",
+    "top_nodes": [
+      {
+        "node_id": "doc-08/chapter-III/article-40",
+        "score": 0.8663992881774902,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-III/article-40/clause-1",
+        "score": 0.8614799976348877,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-XI/article-139",
+        "score": 0.8588330745697021,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-IV/section-3/article-25/clause-3",
+        "score": 0.8559846878051758,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-XI/article-141",
+        "score": 0.8557279109954834,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-3/article-115/clause-1/point-c",
+        "score": 0.8552775382995605,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-III/article-40/clause-1/point-c",
+        "score": 0.8547115325927734,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-3/point-c",
+        "score": 0.8544763326644897,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-IV/section-3/article-25/clause-1",
+        "score": 0.8544480800628662,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-III/article-24",
+        "score": 0.8532035946846008,
+        "hop": null
+      }
+    ],
+    "context_chars": 11172
+  },
+  {
+    "question_id": "q155",
+    "top_nodes": [
+      {
+        "node_id": "doc-04/article-5",
+        "score": 0.867182731628418,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-3/clause-2",
+        "score": 0.8662832975387573,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-3/clause-3/point-a",
+        "score": 0.8653131723403931,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-3",
+        "score": 0.8639945387840271,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-3/clause-3/point-d",
+        "score": 0.8629518151283264,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-3/clause-3",
+        "score": 0.8628942966461182,
+        "hop": null
+      },
+      {
+        "node_id": "doc-04/article-3/clause-3/point-%C4%91",
+        "score": 0.8625004887580872,
+        "hop": null
+      },
+      {
+        "node_id": "doc-04/article-3/clause-1",
+        "score": 0.8609996438026428,
+        "hop": null
+      },
+      {
+        "node_id": "doc-04/article-3/clause-3/point-b",
+        "score": 0.8603861331939697,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VI/article-91",
+        "score": 0.8590810894966125,
+        "hop": null
+      }
+    ],
+    "context_chars": 7703
+  },
+  {
+    "question_id": "q157",
+    "top_nodes": [
+      {
+        "node_id": "doc-08/chapter-III/article-39",
+        "score": 0.8636305332183838,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11",
+        "score": 0.862111508846283,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-39/clause-1/point-%C4%91",
+        "score": 0.8607932925224304,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-39/clause-1/point-e",
+        "score": 0.8585631251335144,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11/clause-1/point-b",
+        "score": 0.8584067821502686,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-41",
+        "score": 0.8579196333885193,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11/clause-1",
+        "score": 0.8574845790863037,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-39/clause-1/point-a",
+        "score": 0.8568406105041504,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-39/clause-1/point-d",
+        "score": 0.8566737174987793,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-39/clause-1/point-c",
+        "score": 0.8551328182220459,
+        "hop": null
+      }
+    ],
+    "context_chars": 11753
+  },
+  {
+    "question_id": "q159",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55",
+        "score": 0.8778709173202515,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-60",
+        "score": 0.8697722554206848,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-57",
+        "score": 0.866897702217102,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-60/clause-4",
+        "score": 0.8652300834655762,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-61",
+        "score": 0.863416314125061,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-1/article-107/clause-2",
+        "score": 0.8628996014595032,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-55/clause-1",
+        "score": 0.861545205116272,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-62",
+        "score": 0.8599831461906433,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-1/article-107/clause-3/point-d",
+        "score": 0.8598494529724121,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-62/clause-1",
+        "score": 0.859703540802002,
+        "hop": null
+      }
+    ],
+    "context_chars": 11859
+  },
+  {
+    "question_id": "q161",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-54",
+        "score": 0.865090548992157,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-54/clause-1/point-b",
+        "score": 0.8610923290252686,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VI/article-96/clause-2",
+        "score": 0.8575505018234253,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-54/clause-1",
+        "score": 0.8536754846572876,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-7",
+        "score": 0.8519470691680908,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-54/clause-2",
+        "score": 0.8504005670547485,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-01/chapter-VI/article-96",
+        "score": 0.8501340746879578,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-57",
+        "score": 0.8500354290008545,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-54/clause-1/point-c",
+        "score": 0.845859169960022,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-2/article-57/clause-2/point-c",
+        "score": 0.8452432155609131,
+        "hop": null
+      }
+    ],
+    "context_chars": 11936
+  },
+  {
+    "question_id": "q163",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VIII/article-71",
+        "score": 0.8876014947891235,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-71/clause-2/point-a",
+        "score": 0.8832818269729614,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-71/clause-2",
+        "score": 0.8761423826217651,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-71/clause-2/point-b",
+        "score": 0.8624029159545898,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-71/clause-2/point-c",
+        "score": 0.8603259325027466,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-71/clause-4",
+        "score": 0.8568955659866333,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-72",
+        "score": 0.8556391000747681,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-72/clause-1",
+        "score": 0.851548433303833,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-71/clause-3",
+        "score": 0.8481384515762329,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-VIII/article-72/clause-3",
+        "score": 0.847347617149353,
+        "hop": null
+      }
+    ],
+    "context_chars": 7740
+  },
+  {
+    "question_id": "q165",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-V/section-1/article-63",
+        "score": 0.8736538887023926,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-39/clause-1",
+        "score": 0.8686562776565552,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-37/clause-2/point-d",
+        "score": 0.868556797504425,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-37/clause-2/point-c",
+        "score": 0.8684127330780029,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-37",
+        "score": 0.8677422404289246,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-V/section-1/article-63/clause-2/point-a",
+        "score": 0.8674763441085815,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-39/clause-4",
+        "score": 0.8663648366928101,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-39",
+        "score": 0.8661158680915833,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-01/chapter-V/section-1/article-63/clause-2",
+        "score": 0.8658083081245422,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-V/section-1/article-37/clause-4",
+        "score": 0.8655823469161987,
+        "hop": null
+      }
+    ],
+    "context_chars": 7475
+  },
+  {
+    "question_id": "q167",
+    "top_nodes": [
+      {
+        "node_id": "doc-06/chapter-II/article-8",
+        "score": 0.8850579857826233,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-8/clause-2/point-a",
+        "score": 0.8791773319244385,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-8/clause-1/point-a",
+        "score": 0.8774721026420593,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-8/clause-1",
+        "score": 0.8714975118637085,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-III/article-39",
+        "score": 0.8698126673698425,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-39/clause-1/point-d",
+        "score": 0.8673218488693237,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-39/clause-1/point-e",
+        "score": 0.8666909337043762,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-41",
+        "score": 0.8662919998168945,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-8/clause-2",
+        "score": 0.8662382960319519,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-39/clause-1/point-%C4%91",
+        "score": 0.8657369613647461,
+        "hop": null
+      }
+    ],
+    "context_chars": 10439
+  },
+  {
+    "question_id": "q169",
+    "top_nodes": [
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-18",
+        "score": 0.8748474717140198,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-75",
+        "score": 0.8649537563323975,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-18/clause-2",
+        "score": 0.8640910387039185,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-10",
+        "score": 0.8631240129470825,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-80/clause-1",
+        "score": 0.8619161248207092,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-1/article-18/clause-1",
+        "score": 0.8617848753929138,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-75/clause-3",
+        "score": 0.8603046536445618,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-3/article-115",
+        "score": 0.8574420809745789,
+        "hop": 2
+      }
+    ],
+    "context_chars": 11998
+  },
+  {
+    "question_id": "q171",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-X/article-89/clause-1",
+        "score": 0.8836066722869873,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-7/clause-2",
+        "score": 0.8807001113891602,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-7/clause-2/point-b",
+        "score": 0.880692720413208,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-12",
+        "score": 0.8803240060806274,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-12/clause-1",
+        "score": 0.8800340294837952,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-7/clause-1/point-b",
+        "score": 0.8798045516014099,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-7/clause-2/point-a",
+        "score": 0.878464937210083,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-3/article-45/clause-1",
+        "score": 0.8747990131378174,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-X/article-89/clause-1/point-d",
+        "score": 0.8739660382270813,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-3/article-45",
+        "score": 0.8719378113746643,
+        "hop": null
+      }
+    ],
+    "context_chars": 11887
+  },
+  {
+    "question_id": "q172",
+    "top_nodes": [
+      {
+        "node_id": "doc-08/chapter-II/article-18",
+        "score": 0.8774614334106445,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-18/clause-1/point-b",
+        "score": 0.8670386075973511,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17",
+        "score": 0.8650461435317993,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-18/clause-3/point-b",
+        "score": 0.863723874092102,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-21",
+        "score": 0.8633236885070801,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-18/clause-4/point-d",
+        "score": 0.8613947033882141,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-18/clause-4",
+        "score": 0.8611224889755249,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-18/clause-1",
+        "score": 0.8610225319862366,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-18/clause-4/point-%C4%91",
+        "score": 0.8608968257904053,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-59/clause-1/point-c",
+        "score": 0.8579221963882446,
+        "hop": null
+      }
+    ],
+    "context_chars": 11970
+  },
+  {
+    "question_id": "q173",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-128",
+        "score": 0.8764173984527588,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11",
+        "score": 0.8696509599685669,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-128/clause-2",
+        "score": 0.8671382069587708,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-128/clause-1",
+        "score": 0.8669177889823914,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-128/clause-4",
+        "score": 0.8620290160179138,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VIII/section-1/article-128/clause-3",
+        "score": 0.8604413270950317,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-17",
+        "score": 0.8600509166717529,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11/clause-2/point-c",
+        "score": 0.8591529130935669,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XVI/article-217/clause-2",
+        "score": 0.8564567565917969,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11/clause-2/point-a",
+        "score": 0.8562411069869995,
+        "hop": null
+      }
+    ],
+    "context_chars": 11457
+  },
+  {
+    "question_id": "q178",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-XIV/section-5/article-206",
+        "score": 0.8844186663627625,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-5/article-206/clause-1",
+        "score": 0.8821178078651428,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-5/article-205/clause-1",
+        "score": 0.8763984441757202,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-5/article-205",
+        "score": 0.8762880563735962,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-5/article-205/clause-2",
+        "score": 0.8696936964988708,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-II/article-11",
+        "score": 0.8695799112319946,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-5/article-205/clause-3",
+        "score": 0.868180513381958,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-5/article-206/clause-2",
+        "score": 0.8665990233421326,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-4",
+        "score": 0.8654553890228271,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-5/article-203/clause-3/point-b",
+        "score": 0.8643307089805603,
+        "hop": null
+      }
+    ],
+    "context_chars": 8748
+  },
+  {
+    "question_id": "q182",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VI/section-1/article-51/clause-1/point-a",
+        "score": 0.8783621788024902,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VI/article-92/clause-2",
+        "score": 0.8736790418624878,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-VI/article-92",
+        "score": 0.8685803413391113,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-1/article-51/clause-1/point-b",
+        "score": 0.8683937788009644,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-1/article-53/clause-1",
+        "score": 0.8663256168365479,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-1/article-51",
+        "score": 0.8655633926391602,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-1/article-51/clause-3",
+        "score": 0.8643006086349487,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-1/article-49/clause-2",
+        "score": 0.8634999990463257,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-1/article-49",
+        "score": 0.8631694912910461,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-02/chapter-VI/section-1/article-53/clause-3",
+        "score": 0.8619858622550964,
+        "hop": null
+      }
+    ],
+    "context_chars": 5180
+  },
+  {
+    "question_id": "q184",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-87/clause-2",
+        "score": 0.9086298942565918,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-III/section-2/article-21",
+        "score": 0.9000482559204102,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-86/clause-1",
+        "score": 0.8999029397964478,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-86/clause-1/point-a",
+        "score": 0.8982313871383667,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-33",
+        "score": 0.8975403308868408,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-89",
+        "score": 0.897491455078125,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-86/clause-1/point-b",
+        "score": 0.8965173363685608,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-3/article-110/clause-4/point-b",
+        "score": 0.8964641094207764,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-3/article-110/clause-4/point-a",
+        "score": 0.8962423801422119,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-89/clause-2/point-b",
+        "score": 0.8960912823677063,
+        "hop": null
+      }
+    ],
+    "context_chars": 10111
+  },
+  {
+    "question_id": "q186",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-XIV/section-2/article-190/clause-1",
+        "score": 0.9039191007614136,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-2/article-188/clause-2",
+        "score": 0.9032555818557739,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-2/article-188",
+        "score": 0.8939307332038879,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-2/article-188/clause-1/point-a",
+        "score": 0.8865023851394653,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-2/article-188/clause-1/point-c",
+        "score": 0.8857249021530151,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-2/article-188/clause-1/point-b",
+        "score": 0.8841586112976074,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-2/article-188/clause-1/point-e",
+        "score": 0.8837485313415527,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-2/article-188/clause-7",
+        "score": 0.8827388286590576,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-2/article-188/clause-7/point-a",
+        "score": 0.8817055225372314,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-XIV/section-2/article-190",
+        "score": 0.8812921047210693,
+        "hop": 1
+      }
+    ],
+    "context_chars": 5541
+  },
+  {
+    "question_id": "q188",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-II/article-12/clause-2",
+        "score": 0.8594319224357605,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-I/article-4",
+        "score": 0.858583927154541,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-1/article-25/clause-1",
+        "score": 0.8553225994110107,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-II/article-12/clause-3",
+        "score": 0.48729790002107615,
+        "hop": 2
+      }
+    ],
+    "context_chars": 11728
+  },
+  {
+    "question_id": "q191",
+    "top_nodes": [
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-75",
+        "score": 0.8679851293563843,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-75/clause-4",
+        "score": 0.8657420873641968,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-VI/article-40/clause-1/point-a",
+        "score": 0.8612314462661743,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-3/article-115/clause-2",
+        "score": 0.8579501509666443,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-XI/article-141",
+        "score": 0.8571873903274536,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-81",
+        "score": 0.8565293550491333,
+        "hop": 2
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-70",
+        "score": 0.8561687469482422,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-75/clause-2/point-b",
+        "score": 0.8516379594802856,
+        "hop": 1
+      }
+    ],
+    "context_chars": 11980
+  },
+  {
+    "question_id": "q192",
+    "top_nodes": [
+      {
+        "node_id": "doc-02/chapter-VII/article-62",
+        "score": 0.8624616861343384,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-62/clause-1",
+        "score": 0.8616700768470764,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-62/clause-1/point-a",
+        "score": 0.8597344160079956,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-62/clause-1/point-b",
+        "score": 0.8590172529220581,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-61",
+        "score": 0.8424017429351807,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-62/clause-2",
+        "score": 0.8402101993560791,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-61/clause-3",
+        "score": 0.8323150277137756,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-VII/section-1/article-107",
+        "score": 0.8312360048294067,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-II/article-4/clause-3",
+        "score": 0.8308891654014587,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-VII/article-62/clause-3",
+        "score": 0.8299286365509033,
+        "hop": null
+      }
+    ],
+    "context_chars": 5012
+  },
+  {
+    "question_id": "q193",
+    "top_nodes": [
+      {
+        "node_id": "doc-08/chapter-II/article-38/clause-1",
+        "score": 0.8470666408538818,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-IV/section-2/article-33/clause-1",
+        "score": 0.8449198007583618,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-66",
+        "score": 0.8441610336303711,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-38/clause-1/point-b",
+        "score": 0.8438606262207031,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-38/clause-1/point-c",
+        "score": 0.8434711694717407,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-38",
+        "score": 0.8431911468505859,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-38/clause-1/point-a",
+        "score": 0.8418283462524414,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-VI/section-2/article-99/clause-1/point-b",
+        "score": 0.8414490222930908,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-3/article-66/clause-1/point-b",
+        "score": 0.8395969867706299,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-I/article-2/clause-1",
+        "score": 0.8394192457199097,
+        "hop": null
+      }
+    ],
+    "context_chars": 7927
+  },
+  {
+    "question_id": "q195",
+    "top_nodes": [
+      {
+        "node_id": "doc-08/chapter-II/article-22",
+        "score": 0.8355666399002075,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-21",
+        "score": 0.8347153663635254,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-04/article-5/clause-4",
+        "score": 0.8259645104408264,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-21/clause-4/point-d",
+        "score": 0.8200880289077759,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-21/clause-4",
+        "score": 0.8195923566818237,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-21/clause-4/point-%C4%91",
+        "score": 0.8184404969215393,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-21/clause-4/point-c",
+        "score": 0.8176864385604858,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-II/article-21/clause-4/point-b",
+        "score": 0.8154525756835938,
+        "hop": null
+      },
+      {
+        "node_id": "doc-08/chapter-V/section-1/article-51/clause-1",
+        "score": 0.5264069831371307,
+        "hop": 1
+      },
+      {
+        "node_id": "doc-08/chapter-V/section-1/article-51/clause-3",
+        "score": 0.5264069831371307,
+        "hop": 1
+      }
+    ],
+    "context_chars": 11748
+  },
+  {
+    "question_id": "q197",
+    "top_nodes": [
+      {
+        "node_id": "doc-01/chapter-III/section-3/article-47",
+        "score": 0.8649516105651855,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-3",
+        "score": 0.8630592823028564,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-05/chapter-XI/article-141",
+        "score": 0.8629938364028931,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-IV/article-24/clause-1",
+        "score": 0.8624601364135742,
+        "hop": 0
+      },
+      {
+        "node_id": "doc-06/chapter-IV/article-23/clause-1/point-b",
+        "score": 0.8604430556297302,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-86/clause-2/point-b",
+        "score": 0.860109269618988,
+        "hop": null
+      },
+      {
+        "node_id": "doc-05/chapter-V/section-4/article-89",
+        "score": 0.8592448234558105,
+        "hop": null
+      },
+      {
+        "node_id": "doc-01/chapter-III/section-3/article-47/clause-1",
+        "score": 0.8592278957366943,
+        "hop": null
+      },
+      {
+        "node_id": "doc-06/chapter-IV/article-23/clause-1/point-d",
+        "score": 0.8583911061286926,
+        "hop": null
+      },
+      {
+        "node_id": "doc-02/chapter-III/section-2/article-8/clause-2",
+        "score": 0.8580886125564575,
+        "hop": 1
+      }
+    ],
+    "context_chars": 11736
+  }
+]

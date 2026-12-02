@@ -13637,7 +13637,7 @@
     1,
     1
   ],
-  "encode_seconds_this_session": 167.4255338370001,
+  "encode_seconds_this_session": 166.6516280389999,
   "resumed_from_batch": 0,
   "batch_count": 284,
   "max_batch_tokens": 16384

@@ -149,3 +149,40 @@ def test_loading_relations_preserves_evidence_and_is_idempotent():
         if edge.type == "DETAILS":
             key = (graph.source_hash, edge.source, edge.target, edge.type)
             assert driver.edge_properties[key] == edge.properties
+
+
+def _clause_with_points_graph():
+    article = {"type": "article", "number": "98", "title": "Tiền lương làm thêm giờ"}
+    clause = {"type": "clause", "number": "1",
+              "title": "1. Người lao động được trả lương như sau:\na) Vào ngày thường, 150%;\nb) Vào ngày nghỉ, 200%."}
+    plain = {"type": "clause", "number": "2", "title": "2. Làm việc ban đêm được trả thêm 30%."}
+    return build_graph([
+        row("pa", structure_path=[article, clause, {"type": "point", "number": "a", "title": "a) Vào ngày thường, 150%;"}]),
+        row("pb", chunk_index=2, structure_path=[article, clause, {"type": "point", "number": "b", "title": "b) Vào ngày nghỉ, 200%."}]),
+        row("k2", chunk_index=3, structure_path=[article, plain]),
+    ])
+
+
+def test_neo4j_clause_title_keeps_only_its_own_text_when_points_are_separate_nodes():
+    graph = _clause_with_points_graph()
+    before = graph.to_dict()
+    driver = Driver()
+    load_graph(graph, driver)
+    base = "doc-01/article-98"
+    clause = driver.nodes[(graph.source_hash, f"{base}/clause-1")]["properties"]
+    assert clause["title"] == "1. Người lao động được trả lương như sau:"
+    assert clause["full_text"].endswith("b) Vào ngày nghỉ, 200%.")
+    plain = driver.nodes[(graph.source_hash, f"{base}/clause-2")]["properties"]
+    assert plain["title"] == "2. Làm việc ban đêm được trả thêm 30%." and "full_text" not in plain
+    point = driver.nodes[(graph.source_hash, f"{base}/clause-1/point-a")]["properties"]
+    assert point["title"] == "a) Vào ngày thường, 150%;"
+    assert graph.to_dict() == before  # graph JSON and graph_hash are untouched
+
+
+def test_own_text_uses_earliest_child_regardless_of_edge_order():
+    from legal_kg.repository import own_text_titles
+    graph = _clause_with_points_graph()
+    reordered = type(graph)(graph.source_hash, graph.nodes, tuple(reversed(graph.edges)), graph.warnings,
+                            graph.schema_version)
+    titles = own_text_titles(reordered)
+    assert titles == {"doc-01/article-98/clause-1": "1. Người lao động được trả lương như sau:"}

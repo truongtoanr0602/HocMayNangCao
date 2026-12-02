@@ -97,3 +97,31 @@ def test_check_run_rejects_other_question_sets(tmp_path):
     run = write_run(tmp_path / "s", "s", {q["question_id"]: ["a"] for q in QUESTIONS}, questions=QUESTIONS[:1])
     with pytest.raises(ValueError, match="different question set"):
         check_run(run, QUESTIONS)
+
+
+def test_cross_document_questions_are_derived_from_labels_and_reported(tmp_path):
+    from legal_kg.retrieval_eval import is_cross_document
+    law_and_decree = question("x", [("doc-01/article-98",), ("doc-02/article-57",)], kind="multi")
+    same_document = question("y", [("doc-01/article-98",), ("doc-01/article-107",)], kind="multi")
+    assert is_cross_document(law_and_decree) and not is_cross_document(same_document)
+    assert not is_cross_document(QUESTIONS[2])
+    questions = [law_and_decree, same_document]
+    run = write_run(tmp_path / "r", "r", {"x": ["doc-01/article-98"], "y": ["doc-01/article-98"]}, questions)
+    report = compare(questions, [run])
+    assert report["runs"]["r"]["cross_document"]["answerable_questions"] == 1
+    assert report["runs"]["r"]["cross_document"]["by_k"]["5"]["group_recall_macro"] == .5
+    assert "## Câu cần bằng chứng từ ≥ 2 văn bản" in render_markdown(report, questions, "Thử")
+    single = [same_document]
+    assert compare(single, [write_run(tmp_path / "s", "s", {"y": []}, single)])["runs"]["s"]["cross_document"] is None
+
+
+def test_results_are_split_by_question_source_when_drafts_are_present(tmp_path):
+    questions = [dict(question("t", [("doc-01/a",)]), question_source="team"),
+                 dict(question("d", [("doc-01/b",)]), question_source="llm_draft_confirmed")]
+    run = write_run(tmp_path / "r", "r", {"t": ["doc-01/a"], "d": ["z"]}, questions)
+    report = compare(questions, [run])
+    by_source = report["runs"]["r"]["by_source"]
+    assert by_source["team"]["by_k"]["5"]["group_recall_macro"] == 1.0
+    assert by_source["llm_draft_confirmed"]["by_k"]["5"]["group_recall_macro"] == 0.0
+    assert "## Theo nguồn câu hỏi" in render_markdown(report, questions, "Thử")
+    assert compare(questions[:1], [write_run(tmp_path / "s", "s", {"t": []}, questions[:1])])["runs"]["s"]["by_source"] is None

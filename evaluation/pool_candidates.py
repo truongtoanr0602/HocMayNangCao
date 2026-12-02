@@ -37,7 +37,10 @@ def collect(questions, pools, nodes, existing):
     rows = []
     for q in questions:
         labelled = {n for g in q['evidence_groups'] for n in g['acceptable_node_ids']}
-        candidates = sorted(by_question.get(q['question_id'], set()) - labelled)
+        # Rows that already carry a decision are always kept: a node judged relevant is already in
+        # acceptable_node_ids after build_questions, and dropping its row would drop that label.
+        reviewed = {node for (qid, node), row in existing.items() if qid == q['question_id'] and row.get('decision')}
+        candidates = sorted((by_question.get(q['question_id'], set()) - labelled) | reviewed)
         random.Random(fingerprint([q['question_id'], candidates])).shuffle(candidates)
         for node_id in candidates:
             previous = existing.get((q['question_id'], node_id), {})

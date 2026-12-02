@@ -102,3 +102,12 @@ def test_colab_bundle_refuses_vectors_from_another_environment(tmp_path, monkeyp
         json.dumps({"config": {"device": "cpu", "revision": "r2"}}), encoding="utf-8")
     with pytest.raises(SystemExit, match="GPU"):
         bundle.bundle_files(frozen)
+
+
+def test_rerunning_the_pool_after_a_build_keeps_rows_already_judged_relevant():
+    qs = questions()
+    qs[0]["evidence_groups"][0]["acceptable_node_ids"] = ["gold", "n1"]  # n1 was added by an earlier review
+    existing = {("q1", "n1"): {"decision": "relevant", "group_index": 0, "evidence_quote": "nghỉ 05 ngày"}}
+    rows = pool_candidates.collect(qs, [{"nodes": {"q1": ["gold", "n1", "n2"]}}], NODES, existing)
+    assert {(r["question_id"], r["node_id"], r["decision"]) for r in rows} == {("q1", "n1", "relevant"),
+                                                                              ("q1", "n2", None)}

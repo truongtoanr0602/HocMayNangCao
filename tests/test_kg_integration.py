@@ -79,3 +79,49 @@ def test_real_neo4j_vectors_are_idempotent_and_snapshot_scoped():
                 session.run(f"DROP INDEX {vector_index_name(model_key)} IF EXISTS").consume()
                 session.run("MATCH (n:KGNode) WHERE n.snapshot_id IN $ids DETACH DELETE n", ids=snapshots).consume()
                 session.run("MATCH (s:KGSnapshot) WHERE s.id IN $ids DELETE s", ids=snapshots).consume()
+
+
+@pytest.mark.skipif(os.environ.get("LEGAL_KG_INTEGRATION") != "1", reason="Neo4j integration is opt-in")
+def test_real_neo4j_reasoning_trace_is_replaceable_and_leaves_the_kg_alone():
+    from neo4j import GraphDatabase
+    from legal_kg.reasoning_trace import build_trace, delete_traces, list_traces, write_trace
+
+    password = os.environ["NEO4J_PASSWORD"]
+    database = os.environ.get("NEO4J_TEST_DATABASE", "neo4j")
+    unique_doc = "test-" + uuid.uuid4().hex
+    path = [{"type": "article", "number": "1", "title": "Điều một"}, {"type": "clause", "number": "1", "title": "1. Khoản"}]
+    graph = build_graph([row(document_id=unique_doc, structure_path=path)])
+    clause, article = f"{unique_doc}/article-1/clause-1", f"{unique_doc}/article-1"
+    provenance = {clause: {"hop": 0, "seed": 0, "parent": None, "rel": None, "direction": None},
+                  article: {"hop": 1, "seed": 0, "parent": clause, "rel": "PARENT_ARTICLE", "direction": "up"}}
+    trace = build_trace("Câu hỏi thử?", model="m", pipeline="khop", hops=1, snapshot_id=graph.source_hash,
+                        seeds=[(clause, .9)], ranked=[(clause, .9, "dense"), (article, .8, "KG")],
+                        provenance=provenance, expected=[article],
+                        supporting={(clause, article, "PARENT_ARTICLE", "up")})
+    with GraphDatabase.driver(os.environ.get("NEO4J_URI", "bolt://localhost:7687"),
+                              auth=(os.environ.get("NEO4J_USER", "neo4j"), password)) as driver:
+        driver.verify_connectivity()
+        try:
+            load_graph(graph, driver, database=database)
+            count_kg = ("MATCH (:KGNode {snapshot_id: $id})-[r]->(:KGNode) WHERE type(r) <> 'INFERRED' "
+                        "RETURN count(r) AS count")
+            with driver.session(database=database) as session:
+                before = session.run(count_kg, id=graph.source_hash).single()["count"]
+            write_trace(driver, trace, database=database)
+            written = write_trace(driver, trace, database=database)
+            assert written["replaced"] and written["counts"]["steps"] == 1
+            assert [t["id"] for t in list_traces(driver, graph.source_hash, database=database)] == [trace["id"]]
+            with driver.session(database=database) as session:
+                drawn = session.run(written["cypher"]).single()
+                assert len(drawn["links"]) == 4 and len(drawn["steps"]) == 1
+                assert len(drawn["structure"]) == 1  # CONTAINS path Article -> Clause
+            assert delete_traces(driver, graph.source_hash, database=database) == 1
+            with driver.session(database=database) as session:
+                assert session.run(count_kg, id=graph.source_hash).single()["count"] == before
+                assert session.run("MATCH ()-[r:INFERRED {trace_id: $t}]->() RETURN count(r) AS c",
+                                   t=trace["id"]).single()["c"] == 0
+        finally:
+            with driver.session(database=database) as session:
+                session.run("MATCH (t:ReasoningTrace {snapshot_id: $id}) DETACH DELETE t", id=graph.source_hash).consume()
+                session.run("MATCH (n:KGNode {snapshot_id: $id}) DETACH DELETE n", id=graph.source_hash).consume()
+                session.run("MATCH (s:KGSnapshot {id: $id}) DELETE s", id=graph.source_hash).consume()

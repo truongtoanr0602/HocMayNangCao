@@ -1,0 +1,21 @@
+{
+  "name": "e5-base/khop-k2-bfs",
+  "question_set_hash": "c9d7c1d326329b3cf87fcd48f1f936bc5142bd6aa1f7744f0ff07bc412c43a6a",
+  "dense_run": "e5-base",
+  "snapshot_id": "1d10ded4d2cfbf1b63efa639a7d8e36499eb0f99cf053e8ceefd3b1077b471c1",
+  "graph_hash": "ca845a6b36a110807cac7881c688270721b74bc20a99410f121b26bdac85ee1f",
+  "parameters": {
+    "seeds": 5,
+    "decay": 0.9,
+    "max_nodes": 10,
+    "max_chars": 12000,
+    "k": 2,
+    "dedup": true,
+    "order": "bfs",
+    "max_fanout": 15,
+    "rel_weights": {}
+  },
+  "relabelled_from": [
+    "b4e6054f5284575fb1d2f880b5ec1817c2db9f20f5050b3e15c24bb7b136d53e"
+  ]
+}

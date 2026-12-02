@@ -61,6 +61,14 @@ def question_scores(question: dict, ranking: list[str], ks=KS) -> dict:
     return {"by_k": by_k, "reciprocal_rank": reciprocal}
 
 
+def is_cross_document(question: dict) -> bool:
+    """Evidence groups whose primary nodes lie in two or more documents (e.g. a Law and its guiding Decree).
+
+    Derived from the labels, not stored, so it never changes the question-set hash.
+    """
+    return len({g["primary_node_id"].split("/")[0] for g in question.get("evidence_groups", [])}) >= 2
+
+
 def _mean(values):
     return sum(values) / len(values)
 
@@ -183,6 +191,8 @@ def compare(questions: list[dict], runs: list[dict], *, metric=PRIMARY_METRIC,
         raise ValueError("Run names must be unique")
     kinds = sorted({q["type"] for q in questions if q["answerable"]})
     flagged = [q for q in questions if q["answerable"] and q.get("evidence_in_table_or_appendix")]
+    cross = [q for q in questions if q["answerable"] and is_cross_document(q)]
+    sources = sorted({q.get("question_source", "team") for q in questions if q["answerable"]})
     report = {"question_set_hash": fingerprint(questions), "question_count": len(questions),
               "splits": sorted({q.get("split") for q in questions}), "primary_metric": list(metric),
               "runs": {}, "pairwise": []}
@@ -199,6 +209,9 @@ def compare(questions: list[dict], runs: list[dict], *, metric=PRIMARY_METRIC,
             "path": run["path"], "metrics": evaluate(questions, rankings),
             "by_type": {kind: evaluate([q for q in questions if q["type"] == kind], rankings) for kind in kinds},
             "table_or_appendix": evaluate(flagged, rankings) if flagged else None,
+            "cross_document": evaluate(cross, rankings) if cross else None,
+            "by_source": ({source: evaluate([q for q in questions if q.get("question_source", "team") == source], rankings)
+                           for source in sources} if len(sources) > 1 else None),
             "per_question": values[run["name"]], "abstention": abstention,
             "manifest": ({k: run["meta"]["manifest"].get(k) for k in
                           ("window_count", "multiwindow_nodes", "max_content_tokens", "peak_rss_mb",
@@ -252,6 +265,20 @@ def render_markdown(report: dict, questions: list[dict], title: str) -> str:
             m = run["table_or_appendix"]
             lines.append(f"| {run_name} | {m['answerable_questions']} | {_fmt(m['by_k']['5']['group_recall_macro'])} | "
                          f"{_fmt(m['by_k']['5']['primary_group_recall_macro'])} |")
+    if any(run.get("cross_document") for run in report["runs"].values()):
+        lines += ["", "## Câu cần bằng chứng từ ≥ 2 văn bản", "",
+                  "| Cấu hình | Số câu | Recall nhóm @5 | Đủ mọi nhóm @5 |", "|---|---:|---:|---:|"]
+        for run_name, run in report["runs"].items():
+            m = run["cross_document"]
+            lines.append(f"| {run_name} | {m['answerable_questions']} | {_fmt(m['by_k']['5']['group_recall_macro'])} | "
+                         f"{_fmt(m['by_k']['5']['all_groups_hit_rate'])} |")
+    if any(run.get("by_source") for run in report["runs"].values()):
+        lines += ["", "## Theo nguồn câu hỏi (team / nháp LLM đã duyệt)", "",
+                  "| Cấu hình | Nguồn | Số câu | Recall nhóm @5 | Đủ mọi nhóm @5 |", "|---|---|---:|---:|---:|"]
+        for run_name, run in report["runs"].items():
+            for source, m in (run.get("by_source") or {}).items():
+                lines.append(f"| {run_name} | {source} | {m['answerable_questions']} | "
+                             f"{_fmt(m['by_k']['5']['group_recall_macro'])} | {_fmt(m['by_k']['5']['all_groups_hit_rate'])} |")
     lines += ["", "## Từ chối trả lời theo điểm top-1", "",
               "Từ chối khi cosine top-1 < ngưỡng. Ngưỡng chọn trên dev: tối đa hóa từ chối đúng với ràng buộc "
               "từ chối nhầm câu có đáp án ≤ giới hạn; `—` nghĩa là không từ chối.", "",

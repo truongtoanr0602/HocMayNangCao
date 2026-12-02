@@ -10,6 +10,7 @@ import tempfile
 
 from .build import build_graph, inspect_chunk
 from .models import GraphPayload
+from .reasoning_trace import delete_traces, list_traces
 from .repository import LoadError, fetch_by_title, fetch_context, load_embeddings, load_graph, vector_search
 from .titles import TitleIndex
 
@@ -33,10 +34,30 @@ def _read_graph(path: Path) -> GraphPayload:
     return GraphPayload.from_dict(json.loads(path.read_text(encoding="utf-8-sig")))
 
 
+def load_neo4j_env(path: Path = Path(".env")) -> None:
+    """Fill missing NEO4J_* settings from a dotenv file; values already in the process env win.
+
+    Only NEO4J_* keys are read, so other secrets in the file never enter this process.
+    """
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = (part.strip() for part in line.split("=", 1))
+        if key.startswith("export "):
+            key = key[len("export "):].strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        if key.startswith("NEO4J_") and value:
+            os.environ.setdefault(key, value)
+
+
 def _connect(args):
     password = os.environ.get("NEO4J_PASSWORD", "")
     if not password:
-        raise ValueError("Set NEO4J_PASSWORD in the process environment before connecting")
+        raise ValueError("Set NEO4J_PASSWORD in .env (repo root) or in the process environment")
     try:
         from neo4j import GraphDatabase
     except ImportError as exc:
@@ -92,6 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
+    load_neo4j_env()  # before argparse, whose --uri/--user/--database defaults read the environment
     parser = argparse.ArgumentParser(description="Build/inspect/load structural legal KG without an LLM")
     commands = parser.add_subparsers(dest="command", required=True)
     build = commands.add_parser("build", help="Build graph JSON without Neo4j")
@@ -122,7 +144,12 @@ def main(argv: list[str] | None = None) -> int:
     ann.add_argument("--k", type=int, default=10)
     ann.add_argument("--overfetch", type=int, default=10)
     ann.add_argument("--output", type=Path, help="Optional JSON report path")
-    for command in (load, lookup, search_db, load_embeddings_cmd, ann):
+    traces = commands.add_parser("traces", help="List k-hop reasoning traces stored by `ask --neo4j`")
+    traces.add_argument("--snapshot", required=True)
+    clear_traces = commands.add_parser("clear-traces", help="Delete reasoning traces; the KG itself is untouched")
+    clear_traces.add_argument("--snapshot", required=True)
+    clear_traces.add_argument("--trace-id", help="Delete only this trace (default: every trace of the snapshot)")
+    for command in (load, lookup, search_db, load_embeddings_cmd, ann, traces, clear_traces):
         command.add_argument("--uri", default=os.environ.get("NEO4J_URI", "bolt://localhost:7687"))
         command.add_argument("--user", default=os.environ.get("NEO4J_USER", "neo4j"))
         command.add_argument("--database", default=os.environ.get("NEO4J_DATABASE", "neo4j"))
@@ -167,6 +194,12 @@ def main(argv: list[str] | None = None) -> int:
                                          model_key=info["model_key"], model_id=info["model_id"],
                                          revision=info["revision"], text_version=info["text_version"],
                                          database=args.database, batch_size=args.batch_size)
+        elif args.command == "traces":
+            with _connect(args) as driver:
+                result = list_traces(driver, args.snapshot, database=args.database)
+        elif args.command == "clear-traces":
+            with _connect(args) as driver:
+                result = {"deleted": delete_traces(driver, args.snapshot, args.trace_id, database=args.database)}
         elif args.command == "check-ann":
             with _connect(args) as driver:
                 result = check_ann(driver, args.run, database=args.database, k=args.k, overfetch=args.overfetch)

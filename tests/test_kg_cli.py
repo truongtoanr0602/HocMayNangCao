@@ -47,3 +47,19 @@ def test_windows_legacy_console_can_print_vietnamese_context(tmp_path):
     assert process.returncode == 0, process.stderr.decode("utf-8", errors="replace")
     result = json.loads(process.stdout.decode("utf-8"))
     assert result["chunk"]["properties"]["text"] == "Nội dung nguồn"
+
+
+def test_neo4j_settings_come_from_dotenv_but_process_env_wins(tmp_path, monkeypatch):
+    from legal_kg.cli import load_neo4j_env
+    dotenv = tmp_path / ".env"
+    dotenv.write_text("# comment\nNEO4J_PASSWORD='from-file'\nNEO4J_USER = admin\n"
+                      "NEO4J_URI=bolt://example:7687\nOTHER_SECRET=x\n\n", encoding="utf-8")
+    for key in ("NEO4J_PASSWORD", "NEO4J_USER", "NEO4J_URI", "OTHER_SECRET"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("NEO4J_URI", "bolt://shell:7687")
+    load_neo4j_env(dotenv)
+    assert os.environ["NEO4J_PASSWORD"] == "from-file"
+    assert os.environ["NEO4J_USER"] == "admin"
+    assert os.environ["NEO4J_URI"] == "bolt://shell:7687"
+    assert "OTHER_SECRET" not in os.environ
+    load_neo4j_env(tmp_path / "missing.env")  # absent file is not an error
