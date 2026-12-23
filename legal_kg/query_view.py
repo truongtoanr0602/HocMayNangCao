@@ -15,8 +15,7 @@ SEMANTIC = ("REFERS_TO", "GUIDES", "DETAILS")
 LABEL_NAMES = {"LegalDocument": "Văn bản", "Part": "Phần", "Chapter": "Chương", "Section": "Mục",
                "Article": "Điều", "Clause": "Khoản", "Point": "Điểm", "Appendix": "Phụ lục", "Table": "Bảng"}
 EDGE_NAMES = {"REFERS_TO": "dẫn chiếu", "GUIDES": "hướng dẫn", "DETAILS": "quy định chi tiết"}
-STEP_NAMES = {**EDGE_NAMES, "PARENT_ARTICLE": "Điều cha"}
-SOURCE_NAMES = {"dense": "vector", "KG": "mở rộng KG", "router": "router"}
+SOURCE_NAMES = {"dense": "vector", "KG": "mở rộng KG"}
 
 
 class KGTree:
@@ -62,37 +61,10 @@ class KGTree:
         return next((p for p in reversed(self.path(node)[:-1]) if self.nodes[p].label == "Article"), None)
 
 
-def explain(node: str, source: str, seeds: list[str], tree: KGTree, provenance: dict | None = None) -> str:
-    """Why a node is in the result: its dense rank, the KG step that added it, or the router.
-
-    With k-hop ``provenance`` the whole chain is shown, e.g.
-    "hạt #2 → dẫn chiếu BLLĐ 2019 › Điều 98 ← hướng dẫn · hop 2" (← : the other node points here).
-    """
-    if source == "router":
-        return "router: địa chỉ Điều/Khoản/Điểm ghi rõ trong câu hỏi"
+def explain(node: str, source: str, seeds: list[str], tree: KGTree) -> str:
+    """Identify the P2 seed and edge that added a graph result."""
     if source != "KG":
         return ""
-    if provenance and node in provenance and provenance[node].get("rule"):
-        from .ontology import RULES
-        rules, current = [], node
-        while provenance[current]["parent"] is not None:
-            rules.append(f"{provenance[current]['rule']} {RULES[provenance[current]['rule']].name}")
-            current = provenance[current]["parent"]
-        return (f"hạt #{provenance[node]['seed'] + 1} → " + " → ".join(reversed(rules))
-                + f" · hop {provenance[node]['hop']}: {provenance[node]['conclusion']}")
-    if provenance and node in provenance:
-        chain, current = [], node
-        while provenance[current]["parent"] is not None:
-            chain.append(current)
-            current = provenance[current]["parent"]
-        text = f"hạt #{provenance[node]['seed'] + 1}"
-        for i, step_node in enumerate(reversed(chain)):
-            step = provenance[step_node]
-            arrow = "←" if step["direction"] == "in" else "→"
-            text += f" {arrow} {STEP_NAMES.get(step['rel'], step['rel'])}"
-            if i < len(chain) - 1:
-                text += f" {tree.address(step_node)}"
-        return f"{text} · hop {provenance[node]['hop']}"
     for i, seed in enumerate(seeds, 1):
         if tree.article(seed) == node:
             return f"Điều cha của hạt #{i}"
@@ -103,17 +75,36 @@ def explain(node: str, source: str, seeds: list[str], tree: KGTree, provenance: 
     return "mở rộng KG"
 
 
+def rule_explanations(result, tree):
+    """Show actual routes even when a retrieved provision was folded into an Article."""
+    if not result or "inference" not in result:
+        return {}
+    chains = result["inference"]["evidence"]
+    explanations = {}
+    for item in result["context"]["items"]:
+        lines = []
+        for node in item["covers"]:
+            if node not in chains:
+                continue
+            chain = chains[node]
+            path = tree.address(chain[0]["parent"])
+            for step in chain:
+                path += f' → {step["rule"]} {step["name"]} → {tree.address(step["node"])}'
+            lines.append(f"{len(chain)} bước · {path}")
+        if lines:
+            explanations[item["node_id"]] = lines
+    return explanations
+
+
 def model_view(name: str, ranked: list[tuple[str, float, str]], seeds: list[str], tree: KGTree, *,
                expected: list[str], body: dict[str, str], top1: float, threshold: float | None,
-               refused: bool, provenance: dict | None = None, supporting=()) -> dict:
-    """``supporting``: (parent, node, relation, direction) edges on provenance paths to expected answers."""
-    hits = {n: {"rank": i, "score": s, "source": src, "why": explain(n, src, seeds, tree, provenance),
-                "hop": (provenance or {}).get(n, {}).get("hop")}
+               refused: bool, routes=None) -> dict:
+    hits = {n: {"rank": i, "score": s, "source": src, "why": explain(n, src, seeds, tree)}
             for i, (n, s, src) in enumerate(ranked, 1)}
-    support = {node for edge in supporting for node in edge[:2]}
-    shown = set(support)
-    for node in support:
-        shown.update(tree.path(node))
+    for n, paths in (routes or {}).items():
+        if n in hits:
+            hits[n]["why"] = " | ".join(paths)
+    shown = set()
     for node in list(hits) + list(expected):
         shown.update(tree.path(node))
     edges = {}
@@ -122,7 +113,7 @@ def model_view(name: str, ranked: list[tuple[str, float, str]], seeds: list[str]
                         "in_result": hits.get(other, {}).get("rank"), "quote": quote}
                        for kind, d, other, quote in tree.semantic[node][:8] if other in tree.nodes]
     return {"name": name, "top1": top1, "threshold": threshold, "refused": refused, "hits": hits,
-            "expected": expected, "edges": edges, "shown": shown, "body": body, "support": support}
+            "expected": expected, "edges": edges, "shown": shown, "body": body}
 
 
 def _node_html(node: str, view: dict, tree: KGTree) -> str:
@@ -130,10 +121,6 @@ def _node_html(node: str, view: dict, tree: KGTree) -> str:
     expected = node in view["expected"]
     n = tree.nodes[node]
     classes = ["node", n.label.lower()] + (["hit", hit["source"].lower()] if hit else []) + (["expected"] if expected else [])
-    if hit and hit.get("hop"):
-        classes.append(f"hop{min(hit['hop'], 3)}")
-    if node in view.get("support", ()):
-        classes.append("support")
     head = f'<span class="tag">{html.escape(tree.name(node))}</span>'
     if tree.title(node):
         head += f' <span class="title">{html.escape(tree.title(node))}</span>'
@@ -195,9 +182,9 @@ PAGE = """<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <title>Truy vấn trên cây KG</title>
 <style>
 :root { --bg:#f6f7f9; --surface:#fff; --fg:#18212c; --muted:#5b6675; --line:#d9dee5; --accent:#1d5f8a; --accent-soft:#e3eef6;
-  --kg:#7a4fa8; --kg-soft:#f0e8f8; --router:#9a5b13; --router-soft:#f6ecdf; --ok:#2f7d4f; --ok-soft:#e4f2ea; --bad:#b3261e; --bad-soft:#f9e3e1; }
+  --kg:#7a4fa8; --kg-soft:#f0e8f8; --ok:#2f7d4f; --ok-soft:#e4f2ea; --bad:#b3261e; --bad-soft:#f9e3e1; }
 @media (prefers-color-scheme: dark) { :root { --bg:#11161c; --surface:#18202a; --fg:#e3e8ee; --muted:#9aa6b4; --line:#2b3542;
-  --accent:#79b3dc; --accent-soft:#1b2e3d; --kg:#c29ae8; --kg-soft:#2c2138; --router:#e0a65c; --router-soft:#332616;
+  --accent:#79b3dc; --accent-soft:#1b2e3d; --kg:#c29ae8; --kg-soft:#2c2138;
   --ok:#74c597; --ok-soft:#183024; --bad:#f08b83; --bad-soft:#3a1d1b; color-scheme: dark; } }
 body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
 main { max-width:1400px; margin:0 auto; padding:24px max(16px, env(safe-area-inset-left)); display:grid; gap:28px; }
@@ -217,13 +204,11 @@ li { margin:3px 0; }
 .title { color:var(--muted); }
 .legaldocument > .row .tag { color:var(--accent); }
 .hit > .row { background:var(--accent-soft); border-radius:6px; padding:2px 6px; margin-left:-6px; }
-.hit.kg > .row { background:var(--kg-soft); } .hit.router > .row { background:var(--router-soft); }
+.hit.kg > .row { background:var(--kg-soft); }
 .badge { font:12px/1.6 ui-monospace, Consolas, monospace; background:var(--accent); color:var(--surface); padding:0 6px; border-radius:4px; white-space:nowrap; }
-.kg > .row .badge { background:var(--kg); } .router > .row .badge { background:var(--router); }
+.kg > .row .badge { background:var(--kg); }
 .badge.small { background:var(--muted); }
 .why { font-size:.8rem; color:var(--kg); }
-.hit.kg.hop2 > .row { box-shadow:inset 3px 0 0 var(--kg); } .hit.kg.hop3 > .row { box-shadow:inset 6px 0 0 var(--kg); }
-.support > .row { outline:2px solid var(--ok); border-radius:6px; }
 .exp { font-size:.8rem; font-weight:600; color:var(--ok); }
 .expected:not(.hit) > .row .exp { color:var(--bad); }
 .expected:not(.hit) > .row { outline:1px dashed var(--bad); border-radius:6px; padding:2px 6px; margin-left:-6px; }
@@ -236,7 +221,7 @@ details.text p { margin:4px 0; white-space:pre-wrap; max-width:80ch; }
 @media (max-width:520px) { .cards { grid-template-columns:1fr; } }
 </style></head><body><main>
 <header><h1>Truy vấn trên cây KG</h1>
-<p class="legend"><span>Snapshot __SNAPSHOT__…</span><span>Nền xanh: node do tìm kiếm vector lấy</span><span>Nền tím: node do mở rộng KG thêm vào (lý do ghi bên cạnh)</span><span>Vạch trái tím: node ở hop 2 / hop 3</span><span>Viền xanh lá: nằm trên đường suy diễn tới đáp án mong đợi</span><span>Nền cam: router</span><span>Viền đỏ: đáp án mong đợi nhưng không được lấy</span><span>Di chuột lên cạnh dẫn chiếu để xem câu trích làm bằng chứng</span></p></header>
+<p class="legend"><span>Snapshot __SNAPSHOT__…</span><span>Nền xanh: node do tìm kiếm vector lấy</span><span>Nền tím: node do mở rộng KG thêm vào (lý do ghi bên cạnh)</span><span>Viền đỏ: đáp án mong đợi nhưng không được lấy</span><span>Di chuột lên cạnh dẫn chiếu để xem câu trích làm bằng chứng</span></p></header>
 __BODY__
 </main></body></html>
 """

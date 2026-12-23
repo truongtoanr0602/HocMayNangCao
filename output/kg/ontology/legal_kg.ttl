@@ -5,7 +5,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <urn:hocmaynangcao:legal-onto> a owl:Ontology ;
-    owl:versionInfo "legal-onto-v1" ;
+    owl:versionInfo "legal-onto-v2" ;
     rdfs:label "Ontology cấu trúc văn bản pháp luật lao động và BHXH"@vi .
 
 :LegalDocument a owl:Class ; rdfs:label "Văn bản"@vi .
@@ -38,11 +38,11 @@
 
 :R1 a owl:NamedIndividual, :InferenceRule ;
     :ruleName "Thuộc về"@vi ;
-    rdfs:comment "Khoản/Điểm thuộc Điều (partOf, bắc cầu): đọc kèm toàn Điều."@vi ;
+    rdfs:comment "Khoản hoặc Điểm thuộc Điều cha."@vi ;
     :ruleWeight "1.0"^^xsd:decimal ;
     :reverseStep "false"^^xsd:boolean ;
     :terminalStep "false"^^xsd:boolean ;
-    :conclusionTemplate "{cur} là một phần của {new}; đọc kèm toàn Điều."@vi .
+    :conclusionTemplate "{cur} thuộc {new}."@vi .
 :R2 a owl:NamedIndividual, :InferenceRule ;
     :ruleName "Được hướng dẫn"@vi ;
     rdfs:comment "Văn bản dưới luật hướng dẫn hoặc quy định chi tiết quy định đang xét (GUIDES/DETAILS, chiều vào)."@vi ;
@@ -59,18 +59,18 @@
     :conclusionTemplate "{cur} {verb} {new}."@vi .
 :R2c a owl:NamedIndividual, :InferenceRule ;
     :ruleName "Kế thừa hướng dẫn"@vi ;
-    rdfs:comment "Văn bản hướng dẫn Điều cha thì cũng áp dụng cho Khoản/Điểm của Điều đó."@vi ;
+    rdfs:comment "Tìm văn bản hướng dẫn Điều cha để đối chiếu phạm vi của từng Khoản, Điểm."@vi ;
     :ruleWeight "1.0"^^xsd:decimal ;
     :reverseStep "false"^^xsd:boolean ;
     :terminalStep "false"^^xsd:boolean ;
-    :conclusionTemplate "{new} {verb} {article}, nên áp dụng cho {cur}."@vi .
+    :conclusionTemplate "{new} {verb} {article}. Cần kiểm tra phạm vi đối với {cur}."@vi .
 :R3 a owl:NamedIndividual, :InferenceRule ;
     :ruleName "Viện dẫn"@vi ;
-    rdfs:comment "Quy định đang xét viện dẫn quy định khác (REFERS_TO, chiều ra): cần đọc kèm."@vi ;
+    rdfs:comment "Đi theo quan hệ viện dẫn đến quy định được nhắc tới."@vi ;
     :ruleWeight "0.9"^^xsd:decimal ;
     :reverseStep "false"^^xsd:boolean ;
     :terminalStep "false"^^xsd:boolean ;
-    :conclusionTemplate "{cur} viện dẫn {new}; cần đọc kèm."@vi .
+    :conclusionTemplate "{cur} viện dẫn {new}."@vi .
 :R4 a owl:NamedIndividual, :InferenceRule ;
     :ruleName "Được viện dẫn"@vi ;
     rdfs:comment "Quy định khác viện dẫn quy định đang xét (REFERS_TO, chiều vào), trừ nghị định xử phạt."@vi ;
@@ -79,19 +79,19 @@
     :terminalStep "false"^^xsd:boolean ;
     :conclusionTemplate "{new} viện dẫn {cur}."@vi .
 :R5 a owl:NamedIndividual, :InferenceRule ;
-    :ruleName "Chế tài"@vi ;
-    rdfs:comment "Điều của nghị định xử phạt viện dẫn quy định của luật: vi phạm quy định đó bị xử phạt theo điều này."@vi ;
+    :ruleName "Tra cứu chế tài"@vi ;
+    rdfs:comment "Tìm điều khoản của nghị định xử phạt có viện dẫn luật."@vi ;
     :ruleWeight "0.9"^^xsd:decimal ;
     :reverseStep "false"^^xsd:boolean ;
     :terminalStep "false"^^xsd:boolean ;
-    :conclusionTemplate "Vi phạm {cur} bị xử phạt theo {new}."@vi .
+    :conclusionTemplate "{new} viện dẫn {cur}. Cần kiểm tra hành vi và điều kiện xử phạt."@vi .
 :R6 a owl:NamedIndividual, :InferenceRule ;
     :ruleName "Chế tài (khớp tên)"@vi ;
-    rdfs:comment "Hành vi vi phạm trong nghị định xử phạt chứa nguyên cụm tên Điều luật (cạnh suy ra, đã được duyệt mẫu)."@vi ;
+    rdfs:comment "Hành vi vi phạm trong nghị định xử phạt chứa nguyên cụm tên Điều luật (cạnh suy ra, đã được duyệt mẫu); Khoản/Điểm kế thừa từ Điều cha."@vi ;
     :ruleWeight "0.7"^^xsd:decimal ;
     :reverseStep "false"^^xsd:boolean ;
     :terminalStep "true"^^xsd:boolean ;
-    :conclusionTemplate "Hành vi “{phrase}” trong {new} liên quan tới {cur}."@vi .
+    :conclusionTemplate "Cụm “{phrase}” trong {new} khớp tiêu đề {article} (nơi có {cur})."@vi .
 
 :doc_01 a owl:NamedIndividual, :BoLuat ;
     rdfs:label "Bộ luật Lao động 2019"@vi ;

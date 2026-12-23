@@ -10,7 +10,6 @@ import tempfile
 
 from .build import build_graph, inspect_chunk
 from .models import GraphPayload
-from .reasoning_trace import delete_traces, list_traces
 from .repository import LoadError, fetch_by_title, fetch_context, load_embeddings, load_graph, vector_search
 from .titles import TitleIndex
 
@@ -90,20 +89,21 @@ def _run_vectors(run: Path) -> dict:
             "ids": config["candidate_ids"], "vectors": vectors}
 
 
-def check_ann(driver, run: Path, *, database: str, k: int = 10, overfetch: int = 10) -> dict:
+def check_ann(driver, run: Path, *, database: str, k: int = 10, overfetch: int = 10, model_key=None) -> dict:
     """Overlap@k between Neo4j ANN and the run's exact offline cosine ranking, per question."""
     info = _run_vectors(run)
+    model_key = model_key or info["model_key"]
     query_ids = json.loads((run / "query_ids.json").read_text(encoding="utf-8"))
     queries = info["np"].load(run / "query_vectors.npy", allow_pickle=False)
     offline = {p["question_id"]: [n["node_id"] for n in p["top_nodes"][:k]]
                for p in json.loads((run / "predictions.json").read_text(encoding="utf-8"))}
     overlaps = {}
     for question_id, vector in zip(query_ids, queries):
-        ann = [hit["id"] for hit in vector_search(driver, info["snapshot_id"], info["model_key"], vector, k,
+        ann = [hit["id"] for hit in vector_search(driver, info["snapshot_id"], model_key, vector, k,
                                                   database=database, overfetch=overfetch)]
         overlaps[question_id] = len(set(ann) & set(offline[question_id])) / k
     mean = sum(overlaps.values()) / len(overlaps)
-    return {"model_key": info["model_key"], "snapshot_id": info["snapshot_id"], "k": k, "overfetch": overfetch,
+    return {"model_key": model_key, "snapshot_id": info["snapshot_id"], "k": k, "overfetch": overfetch,
             "mean_overlap": mean, "exact_match_questions": sum(v == 1 for v in overlaps.values()),
             "questions": len(overlaps), "per_question": overlaps}
 
@@ -138,18 +138,15 @@ def main(argv: list[str] | None = None) -> int:
     load_embeddings_cmd = commands.add_parser("load-embeddings",
                                               help="Write a benchmark run's node vectors and a vector index to Neo4j")
     load_embeddings_cmd.add_argument("--run", type=Path, required=True)
+    load_embeddings_cmd.add_argument("--model-key", help="Separate vector property, e.g. vn-embedding-v2")
     load_embeddings_cmd.add_argument("--batch-size", type=int, default=500)
     ann = commands.add_parser("check-ann", help="Compare Neo4j vector-index top-k with the offline ranking")
     ann.add_argument("--run", type=Path, required=True)
+    ann.add_argument("--model-key", help="Vector property selected at load time")
     ann.add_argument("--k", type=int, default=10)
     ann.add_argument("--overfetch", type=int, default=10)
     ann.add_argument("--output", type=Path, help="Optional JSON report path")
-    traces = commands.add_parser("traces", help="List k-hop reasoning traces stored by `ask --neo4j`")
-    traces.add_argument("--snapshot", required=True)
-    clear_traces = commands.add_parser("clear-traces", help="Delete reasoning traces; the KG itself is untouched")
-    clear_traces.add_argument("--snapshot", required=True)
-    clear_traces.add_argument("--trace-id", help="Delete only this trace (default: every trace of the snapshot)")
-    for command in (load, lookup, search_db, load_embeddings_cmd, ann, traces, clear_traces):
+    for command in (load, lookup, search_db, load_embeddings_cmd, ann):
         command.add_argument("--uri", default=os.environ.get("NEO4J_URI", "bolt://localhost:7687"))
         command.add_argument("--user", default=os.environ.get("NEO4J_USER", "neo4j"))
         command.add_argument("--database", default=os.environ.get("NEO4J_DATABASE", "neo4j"))
@@ -191,18 +188,13 @@ def main(argv: list[str] | None = None) -> int:
             info = _run_vectors(args.run)
             with _connect(args) as driver:
                 result = load_embeddings(driver, info["snapshot_id"], info["ids"], info["vectors"].tolist(),
-                                         model_key=info["model_key"], model_id=info["model_id"],
+                                         model_key=args.model_key or info["model_key"], model_id=info["model_id"],
                                          revision=info["revision"], text_version=info["text_version"],
                                          database=args.database, batch_size=args.batch_size)
-        elif args.command == "traces":
-            with _connect(args) as driver:
-                result = list_traces(driver, args.snapshot, database=args.database)
-        elif args.command == "clear-traces":
-            with _connect(args) as driver:
-                result = {"deleted": delete_traces(driver, args.snapshot, args.trace_id, database=args.database)}
         elif args.command == "check-ann":
             with _connect(args) as driver:
-                result = check_ann(driver, args.run, database=args.database, k=args.k, overfetch=args.overfetch)
+                result = check_ann(driver, args.run, database=args.database, k=args.k, overfetch=args.overfetch,
+                                   model_key=args.model_key)
             if args.output:
                 _write_atomic(args.output, result)
             result = {k: v for k, v in result.items() if k != "per_question"}

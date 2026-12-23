@@ -29,3 +29,6 @@ output/kg/embedding_benchmark/**/*.npz
 /colab_test_bundle.zip
 /colab_test_results.zip
 /output/kg/ask/
+/output/kg/study/
+/legalqa-review*.json
+/output/kg/archives/

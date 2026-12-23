@@ -61,6 +61,46 @@ def question_scores(question: dict, ranking: list[str], ks=KS) -> dict:
     return {"by_k": by_k, "reciprocal_rank": reciprocal}
 
 
+def passage_matches(item, requirement):
+    """Match the same legal path and literal excerpt, not just a metadata hit."""
+    node = requirement["node_id"]
+    version = requirement.get("version_id", item["version_id"])
+    quote = requirement["quote"]
+    return bool(quote and version == item["version_id"]
+                and (node == item["node_id"] or node.startswith(item["node_id"] + "/"))
+                and quote in item["body"])
+
+
+def issue_coverage(issues, items):
+    """For each issue require a whole alternative, e.g. (A and B) or C."""
+    return {issue["issue_id"]: any(
+        bool(option) and all(any(passage_matches(p, req) for p in items) for req in option)
+        for option in issue["alternatives"]) for issue in issues}
+
+
+def context_groups(question, items):
+    issues = []
+    for i, group in enumerate(question["evidence_groups"]):
+        pooled = {a["node_id"]: a["evidence_quote"] for a in group.get("pooled_additions", [])}
+        alternatives = [[{"node_id": n, "version_id": question["snapshot_id"],
+                          "quote": pooled.get(n, group["evidence_quote"])}]
+                        for n in group["acceptable_node_ids"]]
+        issues.append({"issue_id": i, "alternatives": alternatives})
+    return {i for i, hit in issue_coverage(issues, items).items() if hit}
+
+
+def stage_hits(question, result):
+    groups = question["evidence_groups"]
+    stages = {key: result[key] for key in ("dense_top", "union", "candidates")}
+    stages.update(before5=result["ranking"][:5], before10=result["ranking"][:10],
+                  budget5=[n["node_id"] for n in result["top_nodes"][:5]],
+                  budget10=[n["node_id"] for n in result["top_nodes"]])
+    hits = {k: {i for i, g in enumerate(groups) if set(v).intersection(g["acceptable_node_ids"])}
+            for k, v in stages.items()}
+    hits["context"] = context_groups(question, result["context"]["items"])
+    return hits
+
+
 def is_cross_document(question: dict) -> bool:
     """Evidence groups whose primary nodes lie in two or more documents (e.g. a Law and its guiding Decree).
 
@@ -73,6 +113,23 @@ def _mean(values):
     return sum(values) / len(values)
 
 
+def node_scores(question, ranking, k):
+    """Binary node relevance. Missing slots and repeated IDs receive zero gain."""
+    if k < 1:
+        raise ValueError("K must be positive")
+    relevant = {n for g in question["evidence_groups"] for n in g["acceptable_node_ids"]}
+    if not relevant:
+        raise ValueError("Missing relevance labels")
+    weights = [1 / math.log2(i + 2) for i in range(k)]
+    remaining = relevant.copy()
+    gain = 0.0
+    for weight, node in zip(weights, ranking):
+        if node in remaining:
+            gain += weight
+            remaining.remove(node)
+    return (len(relevant) - len(remaining)) / k, gain / sum(weights[:len(relevant)])
+
+
 def evaluate(questions: list[dict], rankings: dict[str, list[str]], ks=KS) -> dict:
     """Macro-average metrics over answerable questions; unanswerable ones are only counted."""
     answerable = [q for q in questions if q["answerable"]]
@@ -83,7 +140,10 @@ def evaluate(questions: list[dict], rankings: dict[str, list[str]], ks=KS) -> di
               "unanswerable_questions": len(questions) - len(answerable), "by_k": {}}
     for k in ks:
         rows = [s["by_k"][str(k)] for s in scored]
+        precision, ndcg = zip(*(node_scores(q, rankings[q["question_id"]], k) for q in answerable))
         output["by_k"][str(k)] = {
+            "precision_macro": _mean(precision),
+            "ndcg_macro": _mean(ndcg),
             "group_recall_macro": _mean([r["group_recall"] for r in rows]),
             "primary_group_recall_macro": _mean([r["primary_recall"] for r in rows]),
             "all_groups_hit_rate": _mean([r["all_groups"] for r in rows]),

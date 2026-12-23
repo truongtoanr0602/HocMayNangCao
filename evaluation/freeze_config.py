@@ -23,7 +23,7 @@ def main(argv=None):
     parser.add_argument('--selected-model', required=True, help='Model M chosen on dev')
     parser.add_argument('--models', nargs='+', required=True, help='Every model reported on test')
     parser.add_argument('--text-version', required=True, choices=['node-text-v1', 'node-text-v2'])
-    parser.add_argument('--pipeline', required=True, choices=['p1', 'p2', 'router-p2'])
+    parser.add_argument('--pipeline', required=True, choices=['p1', 'p2'])
     parser.add_argument('--comparisons', type=Path, nargs='+', required=True,
                         help='Dev comparison JSON files from legal_kg.retrieval_eval (thresholds)')
     parser.add_argument('--benchmark', type=Path, default=ROOT / 'output/kg/embedding_benchmark')

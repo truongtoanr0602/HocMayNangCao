@@ -1,7 +1,7 @@
 import pytest
 
 from legal_kg.build import build_graph
-from legal_kg.onto_reasoner import OntologyNeighbourhood, expand_onto, reasoning_chain
+from legal_kg.onto_reasoner import OntologyNeighbourhood, expand_onto
 from test_kg_build import row
 
 LAW = dict(document_id="doc-01", title="Bộ luật Lao động 2019", document_number="45/2019/QH14", short_title="BLLĐ")
@@ -61,11 +61,11 @@ def test_steps_are_licensed_by_rules_with_evidence_and_conclusions(graph):
     steps = {s["node"]: s for s in nbh.steps(K2)}
     assert by_rule(steps.values()) == {("R1", A98), ("R4", D58), ("R2c", D57), ("R6", S17)}
     assert steps[D58]["evidence"] == "Xem khoản ban đêm"
-    assert steps[D57]["conclusion"] == "NĐ 145 › Điều 57 hướng dẫn BLLĐ › Điều 98, nên áp dụng cho BLLĐ › Điều 98 › Khoản 2."
-    assert steps[S17]["conclusion"].startswith("Hành vi “tiền lương làm thêm giờ” trong NĐ 12 › Điều 17 › Khoản 2 liên quan tới BLLĐ › Điều 98")
+    assert steps[D57]["conclusion"] == "NĐ 145 › Điều 57 hướng dẫn BLLĐ › Điều 98. Cần kiểm tra phạm vi đối với BLLĐ › Điều 98 › Khoản 2."
+    assert steps[S17]["conclusion"].startswith("Cụm “tiền lương làm thêm giờ” trong NĐ 12 › Điều 17 › Khoản 2 khớp tiêu đề BLLĐ › Điều 98")
     # A law provision cited by the sanction decree: R5, not R4.
     assert by_rule(nbh.steps(A99)) == {("R5", S17)}
-    assert nbh.steps(A99)[0]["conclusion"] == "Vi phạm BLLĐ › Điều 99 bị xử phạt theo NĐ 12 › Điều 17 › Khoản 2."
+    assert nbh.steps(A99)[0]["conclusion"] == "NĐ 12 › Điều 17 › Khoản 2 viện dẫn BLLĐ › Điều 99. Cần kiểm tra hành vi và điều kiện xử phạt."
     assert ("R6", S17) not in by_rule(OntologyNeighbourhood(graph, derived=TITLE, disabled=("R6",)).steps(K2))
     with pytest.raises(ValueError):
         OntologyNeighbourhood(graph, disabled=("R9",))
@@ -81,34 +81,56 @@ def test_two_reverse_steps_are_never_chained_and_terminal_nodes_are_not_expanded
     assert prov[S17]["rule"] == "R6" and "doc-08/article-17" not in prov  # nothing expanded after R6
 
 
-def test_scores_merge_and_alternative_paths(graph):
+def test_direct_links_precede_inherited_guidance_and_keep_alternative_paths(graph):
     nbh = OntologyNeighbourhood(graph, disabled=("R6",))
     dense = [(K2, .9), (A99, .7)]
-    merged, prov = expand_onto(dense, nbh, k=1, seeds=1, candidates=UNITS)
-    assert [n for n, _ in merged] == [K2, A98, D57, A99, D58]
-    assert dict(merged)[D58] == pytest.approx(.9 * .9 * .7) and dict(merged)[A98] == pytest.approx(.81)
-    plain, _ = expand_onto(dense, nbh, k=1, seeds=1, candidates=UNITS, merge=False)
-    assert [n for n, _ in plain] == [K2, A98, D57, D58, A99]  # k-hop order: inferred before the dense tail
-    uniform, _ = expand_onto(dense, nbh, k=1, seeds=1, candidates=UNITS, weights={"R4": 1.0})
-    assert dict(uniform)[D58] == pytest.approx(.81)
+    ranked, prov = expand_onto(dense, nbh, k=1, seeds=1, candidates=UNITS)
+    assert [n for n, _ in ranked] == [K2, A98, D58, D57, A99]
+    assert dict(ranked)[D58] == pytest.approx(.9 * .9 * .7) and dict(ranked)[A98] == pytest.approx(.81)
     _, prov = expand_onto([(K1A, .9), (K2, .8)], nbh, k=1, seeds=2, candidates=UNITS)
     assert prov[A98]["parent"] == K1A and prov[A98]["rule"] == "R1"
     assert [(a["parent"], a["rule"]) for a in prov[A98]["alternatives"]] == [(K2, "R1")]
-    assert [s["rule"] for s in reasoning_chain(A98, prov)] == ["R1"]
-    assert reasoning_chain(K1A, prov) == []
+    assert [s["rule"] for s in prov[A98]["chain"]] == ["R1"]
+    assert prov[K1A]["chain"] == []
 
 
 def test_two_hop_chain_reads_as_a_sequence_of_conclusions(graph):
     # Without R2c the guiding decree is reached in two steps: up to the Article, then its guidance.
     nbh = OntologyNeighbourhood(graph, disabled=("R2c", "R6"))
     _, prov = expand_onto([(K1A, .9)], nbh, k=2, seeds=1, candidates=UNITS)
-    chain = reasoning_chain(D57, prov)
+    chain = prov[D57]["chain"]
     assert [(step["rule"], step["hop"]) for step in chain] == [("R1", 1), ("R2", 2)]
     assert [step["conclusion"] for step in chain] == [
-        "BLLĐ › Điều 98 › Khoản 1 › Điểm a là một phần của BLLĐ › Điều 98; đọc kèm toàn Điều.",
+        "BLLĐ › Điều 98 › Khoản 1 › Điểm a thuộc BLLĐ › Điều 98.",
         "NĐ 145 › Điều 57 hướng dẫn BLLĐ › Điều 98."]
     assert chain[1]["evidence"] == "Hướng dẫn chi tiết"
     assert prov[D57]["score"] == pytest.approx(.9 * .9 * .9)
     # With R2c the same decree is one step away.
     _, prov = expand_onto([(K1A, .9)], OntologyNeighbourhood(graph), k=2, seeds=1, candidates=UNITS)
     assert prov[D57]["hop"] == 1 and prov[D57]["rule"] == "R2c"
+
+
+@pytest.mark.parametrize("hops", [-1, 0, 4, True])
+def test_bounded_depth(graph, hops):
+    with pytest.raises(ValueError, match="hop limit"):
+        expand_onto([(K2, .8)], OntologyNeighbourhood(graph), candidates=UNITS, k=hops)
+
+
+def test_fanout_and_filtered_title_matches(graph):
+    hood = OntologyNeighbourhood(graph, derived=TITLE, max_fanout=1)
+    assert by_rule(hood.steps(K2)) == {("R1", A98)}
+    full = OntologyNeighbourhood(graph, derived=TITLE)
+    _, paths = expand_onto([(A98, .9)], full, candidates=UNITS, allow_title_match=False)
+    assert S17 not in paths
+    _, paths = expand_onto([(A98, .9)], full, candidates=UNITS, allow_title_match=True)
+    assert paths[S17]["rule"] == "R6"
+
+
+def test_three_hops_and_no_cycles(graph):
+    hood = OntologyNeighbourhood(graph, disabled=("R2c", "R6"))
+    for limit in (1, 2, 3):
+        ranked, paths = expand_onto([(D58, .9)], hood, candidates=UNITS, k=limit)
+        assert len(ranked) == len(set(n for n, _ in ranked))
+        assert (D57 in paths) == (limit == 3)
+        assert max(p["hop"] for p in paths.values()) <= limit
+    assert [s["rule"] for s in paths[D57]["chain"]] == ["R3", "R1", "R2"]

@@ -1,47 +1,38 @@
-"""Ontology reasoner: expand dense seeds only along steps licensed by a named rule (pipeline ``onto``).
-
-Every step carries the rule that licensed it (``legal_kg.ontology.RULES``), the verbatim evidence and
-a Vietnamese conclusion. The traversal is breadth-first by hop like ``expand_k``; when several steps
-reach a node at the same hop, the highest-scoring one is the primary path and the others are kept as
-``alternatives`` (all shortest paths). Rule chaining constraints: two reverse steps (R4) are never
-chained, and nothing is expanded from a node reached only by a terminal rule (R6).
-
-Score of an inferred node = seed score × Π(rule weight × decay) along the path. With ``merge`` the
-inferred and dense nodes are ranked together by score (a node keeps the larger of its cosine and its
-inferred score); without it the order is that of k-hop: seeds, inferred nodes, remaining dense nodes.
-"""
+"""Fixed-depth traversal for P2. Rule paths guide retrieval, never legal conclusions."""
 from __future__ import annotations
 
 from collections import defaultdict
-import math
+import re
 
-from .kg_expansion import PARENT, KHopNeighbourhood
+from .kg_expansion import DEFAULTS, PARENT, OneHopPaths
 from .models import GraphPayload
 from .ontology import INHERITED, RULES, TITLE_MATCH, VERBS, classify, conclusion
 from .query_view import KGTree
+from .ontology_derive import approved_matches
 
-ONTO_DEFAULTS = {"k": 2, "seeds": 5, "decay": 0.9, "max_fanout": 15}
-EVIDENCE_LIMIT = 400
-
-
-def _evidence(quotes) -> str:
-    text = " | ".join(" ".join(q.split()) for q in quotes)
-    return text if len(text) <= EVIDENCE_LIMIT else text[:EVIDENCE_LIMIT - 1] + "…"
+DEFAULT_HOPS = 2
+MAX_HOPS = 3
+MAX_FANOUT = 15
+SANCTIONS = re.compile(r"\b(?:phạt|chế tài|xử lý vi phạm|(?:nghị định|nđ)\s+(?:số\s+)?12(?:/2022)?)\b", re.I)
 
 
-class OntologyNeighbourhood:
-    """Rule-licensed steps out of a node; reuses KHopNeighbourhood for edges, quotes and folding."""
+class OntologyNeighbourhood(OneHopPaths):
+    """Shared graph topology for baseline P2 and the rule-guided P2 traversal."""
 
-    def __init__(self, graph: GraphPayload, *, derived=(), dedup: bool = True,
-                 max_fanout: int | None = ONTO_DEFAULTS["max_fanout"], disabled=()):
+    def __init__(self, graph: GraphPayload, *, records=None, derived=(), tree=None,
+                 max_fanout=MAX_FANOUT, disabled=()):
+        super().__init__(graph)
         unknown = set(disabled) - set(RULES)
         if unknown:
             raise ValueError(f"Unknown rules: {sorted(unknown)}")
-        self.hood = KHopNeighbourhood(graph, dedup=dedup, max_fanout=max_fanout)
-        self.tree = KGTree(graph)
-        self.labels = self.hood.labels
+        if max_fanout < 1:
+            raise ValueError("Invalid fanout")
+        self.tree = tree or KGTree(graph)
         self.max_fanout = max_fanout
         self.disabled = set(disabled)
+        self.review = {"enabled": False}
+        if records is not None:
+            derived, self.review = approved_matches(graph, records, self)
         self.title_matches = defaultdict(list)
         for edge in derived:
             self.title_matches[edge["source"]].append(edge)
@@ -59,31 +50,40 @@ class OntologyNeighbourhood:
         text = conclusion(rule, cur=self.address(node), new=self.address(other), kind=extra.get("verb_kind", kind),
                           article=self.address(extra["article"]) if extra.get("article") else "",
                           phrase=extra.get("phrase", ""))
-        return {"node": other, "rel": kind, "direction": direction, "rule": rule, "evidence": evidence,
-                "conclusion": text}
+        source, target = (other, node) if direction == "in" else (node, other)
+        if kind == PARENT:
+            source, target = other, node
+        elif kind in (INHERITED, TITLE_MATCH):
+            # The underlying match concerns the Article, even for a Clause seed.
+            source, target = other, extra["article"]
+        return {"node": other, "parent": node, "source": source, "target": target,
+                "rel": kind, "direction": direction, "rule": rule, "evidence": evidence,
+                "conclusion": text, **extra}
 
     def _compute(self, node: str) -> list[dict]:
         found = []
-        for other, kind, direction in self.hood.steps(node):
+        article = node if self.labels[node] == "Article" else self.article(node)
+        if article and node != article and "R1" not in self.disabled:
+            found.append(self._step(node, article, PARENT, "up", "R1", "CONTAINS"))
+        for other, link in self.links.get(node, ()):
+            kind, direction = link["rel"], link["direction"]
             rule = classify(kind, direction, node, other)
-            if rule is None or rule in self.disabled:
+            if not rule or rule in self.disabled or other == node:
                 continue
-            evidence = (f"{self.address(node)} thuộc {self.address(other)} (cấu trúc văn bản)" if kind == PARENT
-                        else _evidence(self.hood.quotes.get((node, other), ())))
-            found.append(self._step(node, other, kind, direction, rule, evidence))
+            quotes = [e["quote"] for e in link["evidence"]]
+            found.append(self._step(node, other, kind, direction, rule, " | ".join(quotes)))
         seen = {s["node"] for s in found} | {node}
         extra = []
-        if "R2c" not in self.disabled and self.labels.get(node) in {"Clause", "Point"}:
-            article = self.hood.article(node)
-            for other, kind, direction in (self.hood.steps(article) if article else ()):
-                if kind in VERBS and direction == "in" and other not in seen:
+        if "R2c" not in self.disabled and article and node != article:
+            for other, link in self.links.get(article, ()):
+                kind = link["rel"]
+                if kind in VERBS and link["direction"] == "in" and other not in seen:
                     seen.add(other)
-                    extra.append(self._step(node, other, INHERITED, "in", "R2c",
-                                            _evidence(self.hood.quotes.get((article, other), ())),
+                    quotes = [e["quote"] for e in link["evidence"]]
+                    extra.append(self._step(node, other, INHERITED, "in", "R2c", " | ".join(quotes),
                                             verb_kind=kind, article=article))
         if "R6" not in self.disabled:
             # Title matches belong to an Article; its Clauses/Points inherit them (as R2c does for guidance).
-            article = node if self.labels.get(node) == "Article" else self.hood.article(node)
             by_target = defaultdict(list)  # one step per sanction provision, all matched phrases together
             for edge in self.title_matches.get(article, ()) if article else ():
                 by_target[edge["target"]].append(edge)
@@ -92,77 +92,69 @@ class OntologyNeighbourhood:
                     seen.add(target)
                     phrases = "”, “".join(dict.fromkeys(e["phrase"] for e in edges))
                     quotes = list(dict.fromkeys(e["evidence_quote"] for e in edges))
-                    extra.append(self._step(node, target, TITLE_MATCH, "in", "R6", _evidence(quotes), phrase=phrases,
+                    extra.append(self._step(node, target, TITLE_MATCH, "in", "R6", " | ".join(quotes), phrase=phrases,
                                             article=article))
-        extra = extra[:self.max_fanout] if self.max_fanout else extra
-        return found + extra
+        # Apply a single bound even when many inherited or title matches are available.
+        ordered = sorted(found + extra, key=lambda s: (
+            s["rule"] != "R1", -RULES[s["rule"]].weight, s["rule"] == "R6", s["node"], s["rel"]))
+        return ordered[:self.max_fanout]
 
 
-def _allowed(previous: str | None, rule: str) -> bool:
-    return not (previous and RULES[previous].reverse and RULES[rule].reverse)
-
-
-def expand_onto(dense: list[tuple[str, float]], nbh: OntologyNeighbourhood, *, k: int = ONTO_DEFAULTS["k"],
-                seeds: int = ONTO_DEFAULTS["seeds"], decay: float = ONTO_DEFAULTS["decay"], candidates: set[str],
-                weights: dict[str, float] | None = None, merge: bool = True
-                ) -> tuple[list[tuple[str, float]], dict[str, dict]]:
-    """(ranked nodes, provenance). Provenance keeps the k-hop keys (hop, seed, parent, rel, direction,
-    alternatives) and adds rule, evidence, conclusion and score."""
-    if k < 0:
-        raise ValueError("Invalid k")
-    weight = {rid: rule.weight for rid, rule in RULES.items()}
-    weight.update(weights or {})
+def expand_onto(dense, nbh, *, candidates, k=DEFAULT_HOPS, seeds=DEFAULTS["seeds"],
+                decay=DEFAULTS["decay"], primary_slots=0, allow_title_match=True):
+    """Keep the strongest licensed shortest route per seed and traversal state."""
+    if type(k) is not int or not 1 <= k <= MAX_HOPS:
+        raise ValueError("Invalid P2 hop limit")
     head = dense[:seeds]
-    provenance = {node: {"hop": 0, "seed": i, "parent": None, "rel": None, "direction": None, "rule": None,
-                         "evidence": None, "conclusion": None, "score": score, "alternatives": []}
-                  for i, (node, score) in enumerate(head)}
-    added = []
-    frontier = [(node, score, i, None) for i, (node, score) in enumerate(head)]
+    provenance = {n: {"hop": 0, "seed": i, "seed_id": n, "rule": None, "score": score,
+                      "chain": [], "alternatives": []} for i, (n, score) in enumerate(head)}
+    frontier = list(provenance.items())
     for hop in range(1, k + 1):
         arrivals = defaultdict(list)
-        order = 0
-        for current, current_score, seed, previous in frontier:
-            for step in nbh.steps(current):
-                node = step["node"]
-                if node in provenance or not _allowed(previous, step["rule"]):
+        for current, prev in frontier:
+            for edge in nbh.steps(current):
+                node, rule = edge["node"], RULES[edge["rule"]]
+                if not allow_title_match and rule.id == "R6":
                     continue
-                arrivals[node].append((current_score * decay * weight[step["rule"]], order,
-                                       {"parent": current, "rel": step["rel"], "direction": step["direction"],
-                                        "rule": step["rule"], "evidence": step["evidence"],
-                                        "conclusion": step["conclusion"], "seed": seed}))
-                order += 1
-        following = []
-        for node, options in sorted(arrivals.items(), key=lambda item: item[1][0][1]):
-            best = max(options, key=lambda option: (option[0], -option[1]))
-            provenance[node] = {"hop": hop, **best[2], "score": best[0],
-                                "alternatives": [option[2] for option in options if option is not best]}
-            open_ = [option for option in options if not RULES[option[2]["rule"]].terminal]
-            if open_:
-                basis = max(open_, key=lambda option: (option[0], -option[1]))
-                following.append((node, basis[0], basis[2]["seed"], basis[2]["rule"]))
-            if node in candidates:
-                added.append((best[0], best[2]["seed"], hop, best[1], node))
-        frontier = following
-    if merge:
-        position = {node: i for i, (node, _) in enumerate(dense)}
-        scores = dict(dense)
-        for score, *_, node in added:
-            scores[node] = max(scores.get(node, -math.inf), score)
-        discovered = {node: len(dense) + i for i, (*_, node) in enumerate(added)}
-        ranked = sorted(scores.items(), key=lambda item: (-item[1], position.get(item[0], discovered.get(item[0]))))
-        return ranked, provenance
-    added.sort(key=lambda item: (-item[0], item[1], item[2], item[3]))
-    seen = {node for node, _ in head} | {node for *_, node in added}
-    tail = [(node, score) for node, score in dense[seeds:] if node not in seen]
-    return head + [(node, score) for score, *_, node in added] + tail, provenance
+                if node not in candidates or node in provenance:
+                    continue
+                if prev["rule"] and rule.reverse and RULES[prev["rule"]].reverse:
+                    continue
+                step = {**edge, "hop": hop, "name": rule.name}
+                arrivals[node].append({**step, "seed": prev["seed"], "seed_id": prev["seed_id"],
+                                       "score": prev["score"] * decay * rule.weight,
+                                       "chain": prev["chain"] + [step]})
+        frontier = []
+        for node, choices in arrivals.items():
+            choices.sort(key=lambda step: (-step["score"], step["seed"]))
+            provenance[node] = {**choices[0], "alternatives": choices[1:]}
+            states = set()
+            for choice in choices:
+                rule = RULES[choice["rule"]]
+                state = (choice["seed"], rule.reverse)
+                if rule.terminal or state in states:
+                    continue
+                states.add(state)
+                frontier.append((node, choice))
+        if not frontier:
+            break
 
+    # Preserve the P2 seed order and explicit one-hop links. Within a seed the
+    # parent comes first, then neighbours in ID order, as in the original P2.
+    direct = [n for n, step in provenance.items()
+              if step["hop"] == 1 and step["rule"] not in {"R2c", "R6"}]
+    direct.sort(key=lambda n: (provenance[n]["seed"], provenance[n]["rule"] != "R1", n))
+    first = head + [(n, provenance[n]["score"]) for n in direct]
+    seen = {n for n, _ in first}
 
-def reasoning_chain(node: str, provenance: dict[str, dict]) -> list[dict]:
-    """Primary path from the seed to ``node``: [{rule, name, conclusion, evidence, hop}]."""
-    chain = []
-    while node is not None and provenance[node]["parent"] is not None:
-        step = provenance[node]
-        chain.append({"rule": step["rule"], "name": RULES[step["rule"]].name, "conclusion": step["conclusion"],
-                      "evidence": step["evidence"], "hop": step["hop"]})
-        node = step["parent"]
-    return chain[::-1]
+    # Protect a dense candidate for each issue when a folded source frees a slot.
+    for node, score in dense:
+        if len(first) >= primary_slots:
+            break
+        if node not in seen:
+            first.append((node, score))
+            seen.add(node)
+    inferred = [(n, step["score"]) for n, step in provenance.items() if n not in seen]
+    inferred.sort(key=lambda pair: -pair[1])
+    tail = [pair for pair in dense if pair[0] not in seen and pair[0] not in provenance]
+    return first + inferred + tail, provenance

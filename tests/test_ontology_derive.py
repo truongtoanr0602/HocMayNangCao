@@ -79,3 +79,20 @@ def test_rule_r6_is_enabled_only_after_enough_reviewed_samples_reach_the_precisi
     write(derived, [{"snapshot_id": "other", "graph_hash": graph.graph_hash, "ontology_version": "legal-onto-v1"}])
     with pytest.raises(ValueError, match="another snapshot"):
         load_derived(graph, derived)
+
+
+def test_active_title_rules_need_distinct_current_reviews(tmp_path, graph):
+    from legal_kg.kg_expansion import Neighbourhood
+    from legal_kg.ontology_derive import approved_matches
+
+    hood = Neighbourhood(graph)
+    records = {S2: {"node_id": S2, "document_id": "doc-08", "body_text": TEXT}}
+    path = tmp_path / "sample.jsonl"
+    rows = [dict(e, decision="correct") for e in derive(graph, records)]
+    assert len(rows) == 2
+    write(path, rows)
+    assert len(approved_matches(graph, records, hood, path)[0]) == 2
+    write(path, [rows[0], rows[0]])
+    assert not approved_matches(graph, records, hood, path)[0]
+    write(path, [rows[0], dict(rows[1], evidence_quote="different")])
+    assert not approved_matches(graph, records, hood, path)[0]

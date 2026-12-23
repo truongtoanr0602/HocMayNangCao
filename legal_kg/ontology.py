@@ -1,4 +1,4 @@
-"""Structural legal ontology with named inference rules (legal-onto-v1).
+"""Structural legal ontology with named inference rules (legal-onto-v2).
 
 The ontology formalises the KG that already exists: document roles, legal units, part-of and
 citation relations. On top of it sit named rules: each traversal step of the ontology reasoner
@@ -14,7 +14,7 @@ import argparse
 from dataclasses import dataclass
 from pathlib import Path
 
-ONTOLOGY_VERSION = "legal-onto-v1"
+ONTOLOGY_VERSION = "legal-onto-v2"
 NAMESPACE = "urn:hocmaynangcao:legal-onto#"
 
 LAW_ROLES = ("BoLuat", "Luat")
@@ -63,23 +63,23 @@ class Rule:
 
 
 RULES = {r.id: r for r in (
-    Rule("R1", "Thuộc về", "Khoản/Điểm thuộc Điều (partOf, bắc cầu): đọc kèm toàn Điều.", 1.0,
-         "{cur} là một phần của {new}; đọc kèm toàn Điều."),
+    Rule("R1", "Thuộc về", "Khoản hoặc Điểm thuộc Điều cha.", 1.0,
+         "{cur} thuộc {new}."),
     Rule("R2", "Được hướng dẫn", "Văn bản dưới luật hướng dẫn hoặc quy định chi tiết quy định đang xét "
          "(GUIDES/DETAILS, chiều vào).", 1.0, "{new} {verb} {cur}."),
     Rule("R2b", "Hướng dẫn", "Quy định đang xét hướng dẫn hoặc quy định chi tiết một quy định khác "
          "(GUIDES/DETAILS, chiều ra).", 1.0, "{cur} {verb} {new}."),
-    Rule("R2c", "Kế thừa hướng dẫn", "Văn bản hướng dẫn Điều cha thì cũng áp dụng cho Khoản/Điểm của Điều đó.",
-         1.0, "{new} {verb} {article}, nên áp dụng cho {cur}."),
-    Rule("R3", "Viện dẫn", "Quy định đang xét viện dẫn quy định khác (REFERS_TO, chiều ra): cần đọc kèm.", 0.9,
-         "{cur} viện dẫn {new}; cần đọc kèm."),
+    Rule("R2c", "Kế thừa hướng dẫn", "Tìm văn bản hướng dẫn Điều cha để đối chiếu phạm vi của từng Khoản, Điểm.",
+         1.0, "{new} {verb} {article}. Cần kiểm tra phạm vi đối với {cur}."),
+    Rule("R3", "Viện dẫn", "Đi theo quan hệ viện dẫn đến quy định được nhắc tới.", 0.9,
+         "{cur} viện dẫn {new}."),
     Rule("R4", "Được viện dẫn", "Quy định khác viện dẫn quy định đang xét (REFERS_TO, chiều vào), trừ "
          "nghị định xử phạt.", 0.7, "{new} viện dẫn {cur}.", reverse=True),
-    Rule("R5", "Chế tài", "Điều của nghị định xử phạt viện dẫn quy định của luật: vi phạm quy định đó bị "
-         "xử phạt theo điều này.", 0.9, "Vi phạm {cur} bị xử phạt theo {new}."),
+    Rule("R5", "Tra cứu chế tài", "Tìm điều khoản của nghị định xử phạt có viện dẫn luật.", 0.9,
+         "{new} viện dẫn {cur}. Cần kiểm tra hành vi và điều kiện xử phạt."),
     Rule("R6", "Chế tài (khớp tên)", "Hành vi vi phạm trong nghị định xử phạt chứa nguyên cụm tên Điều luật "
          "(cạnh suy ra, đã được duyệt mẫu); Khoản/Điểm kế thừa từ Điều cha.", 0.7,
-         "Hành vi “{phrase}” trong {new} liên quan tới {article} (nơi có {cur}).", terminal=True),
+         "Cụm “{phrase}” trong {new} khớp tiêu đề {article} (nơi có {cur}).", terminal=True),
 )}
 
 
@@ -94,7 +94,7 @@ def role_of(node: str) -> str | None:
 def classify(kind: str, direction: str, current: str, new: str) -> str | None:
     """The rule that licenses a step from ``current`` to ``new``, or None when no rule applies.
 
-    ``direction`` follows KHopNeighbourhood: ``out`` = current → new in the KG, ``in`` = new → current.
+    ``direction`` follows the KG: ``out`` = current → new in the KG, ``in`` = new → current.
     """
     if kind == PARENT:
         return "R1"

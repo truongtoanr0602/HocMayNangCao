@@ -10,28 +10,23 @@ pipeline, abstention threshold).
     python -m legal_kg.ask            # interactive: one question per line, empty line to quit
     python -m legal_kg.ask "…" --html output/kg/ask/query.html --open   # see the query on the KG tree
     python -m legal_kg.ask "…" --cypher                                  # same subgraph for Neo4j Browser
-    python -m legal_kg.ask "…" --pipeline khop --hops 2 --expect "Điều 98 BLLĐ 2019" --open   # k-hop provenance
+    python -m legal_kg.ask --pipeline p2 --dev-id q135
 """
 from __future__ import annotations
 
 import argparse
 import json
-import os
 from pathlib import Path
 import sys
-from types import SimpleNamespace
 
-from .kg_expansion import (DEFAULTS, KHOP_DEFAULTS, KHopNeighbourhood, Neighbourhood, apply_budget, expand,
-                           expand_k, supporting_edges)
+from .kg_expansion import DEFAULTS, Neighbourhood, apply_budget, expand
 from .models import GraphPayload
-from .cli import _connect, load_neo4j_env
-from .query_view import KGTree, cypher, explain, model_view, render_html
-from .reasoning_trace import build_trace, write_trace
-from .repository import LoadError
+from .query_view import KGTree, cypher, model_view, render_html, rule_explanations
+from .onto_reasoner import DEFAULT_HOPS, MAX_HOPS, OntologyNeighbourhood
 from .retrieval_eval import read_jsonl
 from .router import DirectRouter
 
-PIPELINES = ("p1", "p2", "router-p2", "khop", "onto")
+PIPELINES = ("p1", "p2")
 
 
 def address_of(record: dict) -> tuple[str, str]:
@@ -45,46 +40,19 @@ def matches(node: str, expected: list[str]) -> bool:
     return any(node == e or node.startswith(e + "/") for e in expected)
 
 
-def rank(dense: list[tuple[str, float]], pipeline: str, *, question: str, neighbourhood: Neighbourhood,
-         router: DirectRouter, chars: dict[str, int], max_nodes: int, max_chars: int,
-         khop: KHopNeighbourhood | None = None, hops: int = 2,
-         provenance: dict | None = None, onto=None) -> list[tuple[str, float, str]]:
-    """Ranked (node, score, source) under the same budget as the benchmark pipelines.
-
-    For ``khop`` and ``onto`` the expansion's provenance is copied into ``provenance`` when a dict is given.
-    """
-    source = {n: "dense" for n, _ in dense}
-    items = dense
-    if pipeline == "onto":
-        from .onto_reasoner import expand_onto
-        items, found = expand_onto(dense, onto, k=hops, seeds=DEFAULTS["seeds"], decay=DEFAULTS["decay"],
-                                   candidates=set(chars))
-        source.update({n: "KG" for n, step in found.items() if step["hop"] > 0})
-        if provenance is not None:
-            provenance.update(found)
-    if pipeline == "khop":
-        items, found = expand_k(dense, khop, k=hops, seeds=DEFAULTS["seeds"], decay=DEFAULTS["decay"],
-                                candidates=set(chars))
-        source.update({n: "KG" for n, step in found.items() if step["hop"] > 0})
-        if provenance is not None:
-            provenance.update(found)
-    if pipeline in ("p2", "router-p2"):
-        items = expand(dense, neighbourhood, seeds=DEFAULTS["seeds"], decay=DEFAULTS["decay"], candidates=set(chars))
-        # Mirror expand(): a node reached from a seed is a KG addition even if it also ranks lower in dense.
-        seen = {n for n, _ in dense[:DEFAULTS["seeds"]]}
-        for seed, _ in dense[:DEFAULTS["seeds"]]:
-            for node in neighbourhood.expansions(seed):
-                if node in chars and node not in seen:
-                    seen.add(node)
-                    source[node] = "KG"
-    if pipeline == "router-p2":
-        routed = [n for n in router.route(question) if n in chars]
-        source.update({n: "router" for n in routed})
-        items = [(n, dense[0][1]) for n in routed] + items
-    kept = apply_budget(items, chars, max_nodes=max_nodes, max_chars=max_chars)
+def rank(dense: list[tuple[str, float]], pipeline: str, *, neighbourhood: Neighbourhood,
+         chars: dict[str, int], max_nodes: int, max_chars: int) -> list[tuple[str, float, str]]:
+    """Rank a single text version for P1 or the one-hop P2 baseline."""
     if pipeline == "p1":
-        kept = dense[:max_nodes]
-    return [(n, s, source[n]) for n, s in kept]
+        return [(n, score, "dense") for n, score in dense[:max_nodes]]
+    if pipeline != "p2":
+        raise ValueError("Unknown retrieval method")
+    seeds = dense[:DEFAULTS["seeds"]]
+    ranked = expand(dense, neighbourhood, seeds=len(seeds), decay=DEFAULTS["decay"], candidates=chars.keys())
+    added = {node for seed, _ in seeds for node in neighbourhood.expansions(seed)}
+    added.difference_update(n for n, _ in seeds)
+    kept = apply_budget(ranked, chars, max_nodes=max_nodes, max_chars=max_chars)
+    return [(n, score, "KG" if n in added else "dense") for n, score in kept]
 
 
 class Retriever:
@@ -102,7 +70,9 @@ class Retriever:
         manifest = json.loads((benchmark / model / "manifest.json").read_text(encoding="utf-8"))
         config = manifest["config"]
         self.ids = config["candidate_ids"]
-        self.vectors = np.load(benchmark / model / "node_vectors.npy", allow_pickle=False)
+        # In verified QA the validated search matrix already exists. Only the
+        # encoder is used there, so avoid eagerly loading a second copy.
+        self.vectors = np.load(benchmark / model / "node_vectors.npy", allow_pickle=False, mmap_mode="r")
         if self.vectors.shape[0] != len(self.ids):
             raise ValueError(f"{model}: node vectors and candidate IDs differ in length")
         model_id, _, self.query_prefix = MODELS[model]
@@ -117,31 +87,31 @@ class Retriever:
         self.model = SentenceTransformer(path, device=device, trust_remote_code=False)
         self.snapshot = (config["snapshot_id"], config["graph_hash"])
 
+    def encode(self, question: str):
+        text = self.query_prefix + question
+        if len(self.model.tokenizer.encode(text, truncation=False)) > self.model.max_seq_length:
+            raise ValueError("Question exceeds the embedding model's token limit")
+        return self.model.encode([text], normalize_embeddings=True, convert_to_numpy=True)[0]
+
     def dense(self, question: str, depth: int = 20) -> list[tuple[str, float]]:
         import numpy as np
-        query = self.model.encode([self.query_prefix + question], normalize_embeddings=True, convert_to_numpy=True)[0]
+        query = self.encode(question)
         scores = self.vectors @ query
         order = np.argsort(-scores, kind="stable")[:depth]
         return [(self.ids[i], float(scores[i])) for i in order]
 
 
-def _onto_context(graph: GraphPayload, args) -> dict:
-    """OntologyNeighbourhood for --pipeline onto; rule R6 only when its sample review passed."""
-    if args.pipeline != "onto":
-        return {"onto": None, "onto_title_rule": False}
-    from .onto_reasoner import OntologyNeighbourhood
-    from .ontology_derive import DERIVED_PATH, load_derived, title_match_status
-    status = title_match_status()
-    derived = load_derived(graph, DERIVED_PATH) if DERIVED_PATH.exists() else []
-    enabled = bool(derived) and (status["enabled"] or args.allow_unreviewed)
-    if not enabled:
-        print(f"! Luật R6 (chế tài khớp tên) đang tắt: {status['reason'] if derived else 'chưa chạy legal_kg.ontology_derive'}"
-              " (thêm --allow-unreviewed để thử)")
-    return {"onto": OntologyNeighbourhood(graph, derived=derived, max_fanout=args.max_fanout,
-                                          disabled=() if enabled else ("R6",)), "onto_title_rule": enabled}
-
-
 def answer(question: str, *, retrievers: dict, records: dict, context: dict, args, thresholds: dict) -> dict:
+    from .privacy_filter import PARTIAL, local_guard
+    from .answer_formatter import stopped
+    guard = local_guard(question)
+    if guard.stopped:
+        notice = stopped(guard.action)
+        print(notice["text"])
+        return {"question": "", "models": {}, "views": [], "answer": notice, "security": guard.public()}
+    if guard.action == "PARTIAL_BLOCK":
+        print(PARTIAL)
+    question = guard.question
     expected = [n for n in context["router"].route(args.expect) if n in records] if args.expect else []
     if args.expect and not expected:
         print(f"! Không xác định được địa chỉ trong --expect: {args.expect!r} "
@@ -149,66 +119,67 @@ def answer(question: str, *, retrievers: dict, records: dict, context: dict, arg
     report = {"question": question, "expected": expected, "models": {}}
     views = []
     for name, retriever in retrievers.items():
-        dense = retriever.dense(question)
-        provenance = {}
-        ranked = rank(dense, args.pipeline, question=question, neighbourhood=context["neighbourhood"],
-                      router=context["router"], chars=context["chars"], max_nodes=args.k, max_chars=args.max_chars,
-                      khop=context["khop"], hops=args.hops, provenance=provenance, onto=context.get("onto"))
-        run_name = {"p1": name, "khop": f"{name}/khop-k{args.hops}"}.get(args.pipeline, f"{name}/{args.pipeline}")
-        if args.pipeline == "onto" and not context["onto_title_rule"]:
-            run_name += " (chưa bật R6)"
+        mapped = context.get("full_text")
+        result = None
+        if mapped:
+            from .qa_index import Settings
+            from .qa_retrieval import search
+            cfg = Settings(model=name, variant="B", max_nodes=args.k, max_chars=args.max_chars,
+                           limit=max(30, args.k))
+            result = search(question, retriever.encode(question), cfg, retriever.ids, records,
+                            retriever.vectors, context["neighbourhood"], name, full_text=mapped,
+                            local_scores=False, hops=args.hops)
+            seeds, top1 = result["seeds"], result["top1_dense"]
+            ranked = [(n, result["trace"][n]["score"], "KG" if result["trace"][n]["hop"] else "dense")
+                      for n in (p["node_id"] for p in result["context"]["items"])]
+        else:
+            dense = retriever.dense(question)
+            ranked = rank(dense, args.pipeline, neighbourhood=context["neighbourhood"],
+                          chars=context["chars"], max_nodes=args.k, max_chars=args.max_chars)
+            seeds, top1 = [n for n, _ in dense[:DEFAULTS["seeds"]]], dense[0][1]
+        run_name = name if args.pipeline == "p1" else f"{name}/p2"
         kept = [n for n, _, _ in ranked]
-        supporting = supporting_edges(provenance, [n for n in kept if matches(n, expected)])
         threshold = thresholds.get(run_name, thresholds.get(name))
-        refused = threshold is not None and dense[0][1] < threshold
-        hit = next((i for i, (n, _, _) in enumerate(ranked, 1) if matches(n, expected)), None)
-        views.append(model_view(run_name, ranked, [n for n, _ in dense[:DEFAULTS["seeds"]]], context["tree"],
-                                expected=expected, body={n: records[n]["body_text"] for n, _, _ in ranked},
-                                top1=dense[0][1], threshold=threshold, refused=refused,
-                                provenance=provenance or None, supporting=supporting))
-        report["models"][name] = {"top1": dense[0][1], "threshold": threshold, "refused": refused,
+        refused = threshold is not None and top1 < threshold
+        covers = {s["node_id"]: s["covers"] for s in result["context"]["items"]} if result else {}
+        hit = next((i for i, (n, _, _) in enumerate(ranked, 1)
+                    if any(matches(k, expected) for k in covers.get(n, [n]))), None)
+        view_records = mapped or records
+        routes = rule_explanations(result, context["tree"])
+        views.append(model_view(run_name, ranked, seeds, context["tree"],
+                                expected=expected, body={n: view_records[n]["body_text"] for n, _, _ in ranked},
+                                top1=top1, threshold=threshold, refused=refused, routes=routes))
+        report["models"][name] = {"top1": top1, "threshold": threshold, "refused": refused,
                                   "expected_rank": hit, "nodes": kept,
-                                  "hops": {n: provenance[n]["hop"] for n in kept if n in provenance},
-                                  "supporting_edges": sorted(map(list, supporting))}
-        print(f"\n== {run_name}  ·  cosine top-1 {dense[0][1]:.3f}"
+                                  "hops": {}, "supporting_edges": []}
+        if result:
+            report["models"][name].update({k: result[k] for k in
+                ("dense_version", "context_version", "pruned", "ranking", "context")})
+            if "inference" in result:
+                info = result["inference"]
+                chains = info["evidence"]
+                report["models"][name].update(inference=info, hops={n: len(c) for n, c in chains.items()},
+                                               supporting_edges=[s for c in chains.values() for s in c])
+                print(f'Ontology {info["ontology"]} · tối đa {args.hops} bước')
+            print(f"P2 · Text v2 → Text v1 · {len(result['pruned'])} liên kết yếu đã lọc")
+        print(f"\n== {run_name}  ·  cosine top-1 {top1:.3f}"
               + (f"  ·  ngưỡng {threshold:.3f}" if threshold is not None else ""))
         print("   → TỪ CHỐI: không đủ bằng chứng trong corpus" if refused else "   → Trả lời dựa trên các điều sau")
         if expected:
             print(f"   Đáp án mong đợi: {'hạng ' + str(hit) if hit else 'KHÔNG có trong top ' + str(args.k)}")
         for i, (node, score, source) in enumerate(ranked, 1):
-            record = records[node]
+            record = view_records[node]
             document, address = address_of(record)
-            mark = " ✓" if matches(node, expected) else ""
+            mark = " ✓" if any(matches(k, expected) for k in covers.get(node, [node])) else ""
             body = " ".join(record["body_text"].split())
             snippet = body if len(body) <= args.chars else body[:args.chars].rsplit(" ", 1)[0] + " …"
             print(f"{i:>3}. [{score:.3f} {source}] {document} › {address}{mark}")
-            if source == "KG" and provenance.get(node, {}).get("rule"):
-                from .onto_reasoner import reasoning_chain
-                for step in reasoning_chain(node, provenance):
-                    print(f"     ↳ [{step['rule']} {step['name']}] {step['conclusion']}")
-            elif source == "KG" and provenance:
-                print(f"     ↳ {explain(node, source, [], context['tree'], provenance)}")
+            for route in routes.get(node, ()):
+                print(f"     {route}")
             print(f"     {snippet}")
         if args.cypher:
             print("\n   Cypher cho Neo4j Browser (dán vào ô lệnh rồi Ctrl+Enter):\n"
                   + cypher(context["snapshot"], [n for n, _, _ in ranked] + expected))
-        if context.get("neo4j"):
-            driver, database = context["neo4j"]
-            trace = build_trace(question, model=name, pipeline=args.pipeline, hops=args.hops,
-                                snapshot_id=context["snapshot"], seeds=dense[:DEFAULTS["seeds"]], ranked=ranked,
-                                provenance=provenance, expected=expected, supporting=supporting)
-            try:
-                written = write_trace(driver, trace, database=database)
-            except LoadError as exc:
-                raise SystemExit(f"Không ghi được trace vào Neo4j: {exc}") from exc
-            report["models"][name]["trace_id"] = written["trace_id"]
-            counts = written["counts"]
-            alternatives = sum(not step["first"] for step in trace["steps"])
-            print(f"\n   Neo4j: trace {written['trace_id']}{' (thay bản cũ)' if written['replaced'] else ''} · "
-                  f"{counts['seeds']} seed · {counts['steps'] - alternatives} bước suy diễn chính + "
-                  f"{alternatives} đường phụ cùng hop · {counts['returned']} node kết quả")
-            print("   Dán vào Neo4j Browser (Ctrl+Enter); đặt caption INFERRED = rel/hop, KGNode = title:\n"
-                  + "\n".join("   " + line for line in written["cypher"].splitlines()))
     report["views"] = views
     return report
 
@@ -226,10 +197,9 @@ def main(argv=None) -> int:
     parser.add_argument("--pipeline", choices=PIPELINES, default=frozen.get("pipeline", "p1"))
     parser.add_argument("--expect", help="Địa chỉ đáp án mong đợi, ví dụ 'Điều 113 Bộ luật Lao động 2019'")
     parser.add_argument("--k", type=int, help="Số node trả về (ngân sách node); mặc định 5 cho p1, "
-                        f"{DEFAULTS['max_nodes']} cho p2/router-p2/khop (như benchmark)")
-    parser.add_argument("--hops", type=int, default=2, help="Số bước mở rộng KG cho --pipeline khop")
-    parser.add_argument("--max-fanout", type=int, default=KHOP_DEFAULTS["max_fanout"])
+                        f"{DEFAULTS['max_nodes']} cho p2 và hỏi đáp Gemini")
     parser.add_argument("--max-chars", type=int, default=DEFAULTS["max_chars"])
+    parser.add_argument("--text-version", choices=("v1", "v2"), help="Mặc định P1 dùng v1, P2 dùng v2")
     parser.add_argument("--chars", type=int, default=300, help="Độ dài trích đoạn in ra cho mỗi node")
     parser.add_argument("--device", default="cpu", choices=["cpu", "cuda"])
     parser.add_argument("--json", type=Path, help="Ghi kết quả ra file JSON")
@@ -237,58 +207,100 @@ def main(argv=None) -> int:
     parser.add_argument("--open", action="store_true",
                         help="Mở trang cây KG trong trình duyệt (mặc định ghi vào output/kg/ask/query.html)")
     parser.add_argument("--cypher", action="store_true", help="In câu Cypher để xem subgraph trong Neo4j Browser")
-    parser.add_argument("--allow-unreviewed", action="store_true",
-                        help="Pipeline onto: dùng luật R6 (khớp tên Điều) khi mẫu chưa được duyệt đủ (chỉ để thử)")
-    parser.add_argument("--neo4j", action="store_true",
-                        help="Ghi đồ thị suy diễn (ReasoningTrace + INFERRED) vào Neo4j; cần --pipeline khop, "
-                             "snapshot đã load và NEO4J_* trong .env")
     parser.add_argument("--benchmark", type=Path, default=Path("output/kg/embedding_benchmark"))
     parser.add_argument("--graph", type=Path, default=Path("output/kg/structural_graph.json"))
-    parser.add_argument("--corpus", type=Path, default=Path("output/kg/embedding_text/node_texts.jsonl"))
+    parser.add_argument("--corpus", type=Path, help="Đường dẫn văn bản nút tương ứng phiên bản Text")
+    parser.add_argument("--corpus-v1", type=Path, default=Path("output/kg/embedding_text/node_texts.jsonl"),
+                        help="Nội dung đầy đủ để ánh xạ kết quả P2 từ v2 sang v1")
+    traversal = parser.add_mutually_exclusive_group()
+    traversal.add_argument("--hops", type=int, choices=range(1, MAX_HOPS + 1),
+                           help=f"Giới hạn bước suy diễn ontology cho P2 v2 → v1 (mặc định {DEFAULT_HOPS})")
+    traversal.add_argument("--p2-one-hop", action="store_true",
+                           help="Đối chứng P2 ánh xạ v1 với một bước đồ thị, tắt luật ontology")
+    traversal.add_argument("--p2-native", action="store_true", help="Đối chứng P2 với nội dung v2 gốc, bỏ qua lọc và ánh xạ")
+    parser.add_argument("--dev-id", help="Tra cứu câu DEV bằng vector đã lưu")
+    parser.add_argument("--gemini", action="store_true", help="Sinh câu trả lời có kiểm chứng từ P1 hoặc P2")
+    parser.add_argument("--neo4j", action="store_true", help="Tìm vector bằng Neo4j rồi suy diễn trên đồ thị cục bộ")
+    parser.add_argument("--neo4j-key", help="Tên chỉ mục theo model_key của Neo4j, mặc định lấy theo model")
+    parser.add_argument("--event-date", help="Ngày xảy ra sự việc, YYYY-MM-DD, khi dùng --gemini")
+    parser.add_argument("--gemini-model", help="Tên model Gemini, mặc định lấy từ GEMINI_MODEL")
     args = parser.parse_args(argv)
-    if args.k is None:  # with 5 nodes an expanding pipeline would keep only its 5 seeds
-        args.k = 5 if args.pipeline == "p1" else DEFAULTS["max_nodes"]
-    if args.hops < 0 or args.max_fanout < 1:
-        parser.error("--hops must be >= 0 and --max-fanout >= 1")
-    if args.neo4j and args.pipeline not in ("khop", "onto"):
-        parser.error("--neo4j ghi đồ thị suy diễn; dùng kèm --pipeline khop hoặc --pipeline onto")
+    if args.expect:
+        from .privacy_filter import redact
+        args.expect = redact(args.expect)[0]
+    if args.pipeline not in PIPELINES:
+        parser.error("Chỉ hỗ trợ P1 và P2")
+    if (args.event_date or args.gemini_model) and not args.gemini:
+        parser.error("--event-date và --gemini-model chỉ dùng cùng --gemini")
+    if args.dev_id and args.question:
+        parser.error("Chọn câu hỏi hoặc --dev-id")
+    if args.gemini and (args.cypher or args.expect):
+        parser.error("Tắt --gemini khi cần chẩn đoán KG hoặc so sánh địa chỉ")
+    if (args.k is not None and args.k < 1) or args.max_chars < 1:
+        parser.error("Ngân sách phải lớn hơn 0")
+    args.text_version = args.text_version or ("v1" if args.pipeline == "p1" else "v2")
+    if args.p2_native and (args.pipeline != "p2" or args.text_version != "v2"):
+        parser.error("--p2-native chỉ dùng với P2 và Text v2")
+    guided = args.pipeline == "p2" and args.text_version == "v2" and not args.p2_native
+    if (args.p2_one_hop or args.hops is not None) and not guided:
+        parser.error("--hops và --p2-one-hop chỉ dùng với P2 tìm trên Text v2 và lấy toàn văn v1")
+    args.hops = (args.hops or DEFAULT_HOPS) if guided and not args.p2_one_hop else None
+    if args.text_version == "v2" and args.benchmark.name != "text-v2":
+        args.benchmark = args.benchmark / "text-v2"
+    if args.corpus is None:
+        folder = "embedding_text_v2" if args.text_version == "v2" else "embedding_text"
+        args.corpus = Path("output/kg") / folder / "node_texts.jsonl"
     if args.open and args.html is None:
         args.html = Path("output/kg/ask/query.html")
-    driver = None
-    if args.neo4j:  # connect before loading models, so a wrong password fails fast
-        load_neo4j_env()
-        target = SimpleNamespace(uri=os.environ.get("NEO4J_URI", "bolt://localhost:7687"),
-                                 user=os.environ.get("NEO4J_USER", "neo4j"))
+    if args.neo4j_key and not args.neo4j:
+        parser.error("--neo4j-key cần --neo4j")
+    if args.gemini or args.dev_id or args.neo4j:
+        from .qa_cli import run_qa
+        from .llm_client import GeminiError
         try:
-            driver = _connect(target)
-        except Exception as exc:
-            raise SystemExit(f"Không kết nối được Neo4j ({type(exc).__name__}: {exc}); "
-                             "kiểm tra NEO4J_URI/NEO4J_PASSWORD trong .env và Neo4j đang chạy") from exc
-    try:
-        return _run(args, frozen, driver)
-    finally:
-        if driver is not None:
-            driver.close()
+            return run_qa(args, Retriever)
+        except (OSError, ValueError, GeminiError) as exc:
+            raise SystemExit(str(exc)) from exc
+    if args.k is None:
+        args.k = 5 if args.pipeline == "p1" else DEFAULTS["max_nodes"]
+    return _run(args, frozen)
 
 
-def _run(args, frozen: dict, driver) -> int:
-
+def _run(args, frozen: dict) -> int:
+    from .qa_index import aligned_records, p2_sources
+    from .kg_expansion import OneHopPaths, UNIT_LABELS
     graph = GraphPayload.from_dict(json.loads(args.graph.read_text(encoding="utf-8")))
-    records = {r["node_id"]: r for r in read_jsonl(args.corpus)}
-    if {(r["snapshot_id"], r["graph_hash"]) for r in records.values()} != {(graph.source_hash, graph.graph_hash)}:
-        raise SystemExit("Node texts and graph come from different snapshots")
+    snapshot = graph.source_hash, graph.graph_hash
+    ids = sorted(n.id for n in graph.nodes if n.label in UNIT_LABELS)
+    try:
+        full_text = p2_sources(args, args.model[0], ids, snapshot)
+        if full_text is not None:
+            records, _ = aligned_records(args.benchmark / args.model[0], args.corpus, ids, snapshot, "node-text-v2")
+        else:
+            records = {r["node_id"]: r for r in read_jsonl(args.corpus)}
+            if {(r["snapshot_id"], r["graph_hash"]) for r in records.values()} != {snapshot}:
+                raise ValueError("Node texts and graph come from different snapshots")
+            if any(r["embedding_version"] != "node-text-" + args.text_version for r in records.values()):
+                raise ValueError("Node text version mismatch")
+    except (OSError, ValueError) as exc:
+        raise SystemExit(str(exc)) from exc
     print(f"Đang nạp {', '.join(args.model)} …", flush=True)
     retrievers = {m: Retriever(m, args.benchmark, args.device) for m in args.model}
     for name, retriever in retrievers.items():
-        if retriever.snapshot != (graph.source_hash, graph.graph_hash):
+        if retriever.snapshot != snapshot:
             raise SystemExit(f"{name}: vectors belong to a different snapshot; re-run the benchmark")
-    context = {"neighbourhood": Neighbourhood(graph), "router": DirectRouter(graph),
-               "khop": KHopNeighbourhood(graph, dedup=KHOP_DEFAULTS["dedup"], max_fanout=args.max_fanout),
-               **_onto_context(graph, args),
+        if full_text is not None and sorted(retriever.ids) != ids:
+            raise SystemExit(f"{name}: vector IDs do not match the graph")
+    tree = KGTree(graph)
+    if args.hops:
+        neighbourhood = OntologyNeighbourhood(graph, records=records, tree=tree)
+    else:
+        neighbourhood = OneHopPaths(graph) if full_text else Neighbourhood(graph)
+    context = {"neighbourhood": neighbourhood,
+               "full_text": full_text, "router": DirectRouter(graph),
                "chars": {n: len(r["body_text"]) for n, r in records.items()},
-               "tree": KGTree(graph), "snapshot": graph.source_hash,
-               "neo4j": (driver, os.environ.get("NEO4J_DATABASE", "neo4j")) if driver is not None else None}
-    thresholds = frozen.get("abstention_thresholds", {})
+               "tree": tree, "snapshot": graph.source_hash}
+    thresholds = frozen.get("abstention_thresholds", {}) if args.text_version == "v1" else {}
     questions = [args.question] if args.question else None
     reports = []
     while True:
@@ -316,6 +328,7 @@ def _run(args, frozen: dict, driver) -> int:
                 webbrowser.open(args.html.resolve().as_uri())
     if args.json:
         plain = [{k: v for k, v in r.items() if k != "views"} for r in reports]
+        args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(plain, ensure_ascii=False, indent=2), encoding="utf-8")
     return 0
 

@@ -23,7 +23,7 @@ import random
 import re
 import unicodedata
 
-from .kg_expansion import KHopNeighbourhood
+from .kg_expansion import Neighbourhood
 from .models import GraphPayload
 from .ontology import ONTOLOGY_VERSION
 from .query_view import KGTree
@@ -85,15 +85,17 @@ def find_matches(text: str, index: dict[str, str]) -> list[tuple[int, int, str]]
         return []
     found = []
     for phrase in sorted(index, key=len, reverse=True):
+        if phrase not in lowered:
+            continue
         for match in re.finditer(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", lowered):
             if all(match.end() <= s or match.start() >= e for s, e, _ in found):
                 found.append((match.start(), match.end(), phrase))
     return sorted(found)
 
 
-def derive(graph: GraphPayload, records: dict[str, dict]) -> list[dict]:
+def derive(graph: GraphPayload, records: dict[str, dict], *, hood=None) -> list[dict]:
     index = phrase_index(graph)
-    hood = KHopNeighbourhood(graph, dedup=True)
+    hood = hood or Neighbourhood(graph)
     labels = {n.id: n.label for n in graph.nodes}
     groups = defaultdict(list)
     for node_id, record in sorted(records.items()):
@@ -105,14 +107,15 @@ def derive(graph: GraphPayload, records: dict[str, dict]) -> list[dict]:
             line_end = text.find("\n", end)
             quote = text[line_start:line_end if line_end >= 0 else len(text)].strip()
             groups[(index[phrase], text[start:end], quote)].append(node_id)
-    tree = KGTree(graph)
+    titles = {n.id: n.properties.get('title', '') for n in graph.nodes if n.label == 'Article'}
+    graph_hash = graph.graph_hash
     edges = []
     for (article, phrase, quote), nodes in sorted(groups.items()):
         target = hood.common_unit(nodes) if len(nodes) > 1 else nodes[0]
         target = target if target is not None and target.startswith(SANCTION_DOCUMENT) else nodes[0]
         edges.append({"source": article, "target": target, "rule": "R6", "phrase": phrase,
-                      "evidence_quote": quote, "law_title": tree.nodes[article].properties.get("title", ""),
-                      "snapshot_id": graph.source_hash, "graph_hash": graph.graph_hash,
+                      "evidence_quote": quote, "law_title": titles[article],
+                      "snapshot_id": graph.source_hash, "graph_hash": graph_hash,
                       "ontology_version": ONTOLOGY_VERSION})
     unique = {(e["source"], e["target"], e["phrase"]): e for e in edges}
     return [unique[key] for key in sorted(unique)]
@@ -138,6 +141,8 @@ def review_sample(edges: list[dict], graph: GraphPayload, *, size: int, seed: in
     for edge in sample:
         key = (edge["source"], edge["target"], edge["phrase"])
         old = previous.get(key, {})
+        if any(old.get(k) != edge[k] for k in ("evidence_quote", "law_title")):
+            old = {}
         rows.append({"source": edge["source"], "target": edge["target"], "phrase": edge["phrase"],
                      "law_address": tree.address(edge["source"]), "law_title": edge["law_title"],
                      "sanction_address": tree.address(edge["target"]), "evidence_quote": edge["evidence_quote"],
@@ -163,10 +168,30 @@ def title_match_status(review_path: Path = REVIEW_PATH, *, required: int = REVIE
             "reason": "đạt" if enabled else f"độ chính xác {precision:.2f} < {min_precision}"}
 
 
+def approved_matches(graph, records, hood, review_path=REVIEW_PATH):
+    """Regenerate R6 on this corpus only. Verify distinct, unchanged review items."""
+    if not review_path.exists():
+        return [], {"enabled": False, "reason": "missing_review"}
+    edges = derive(graph, records, hood=hood)
+    def key(e):
+        return tuple(e[k] for k in ("source", "target", "phrase", "law_title", "evidence_quote"))
+    existing = {key(e) for e in edges}
+    rows = _read_jsonl(review_path)
+    reviewed = {key(r) for r in rows if r.get("decision")}
+    if not edges or len(reviewed) < min(REVIEW_REQUIRED, len(edges)) or not reviewed <= existing:
+        return [], {"enabled": False, "reason": "review_mismatch"}
+    status = title_match_status(review_path)
+    if not status["enabled"] or len(reviewed) != status["reviewed"]:
+        return [], {**status, "enabled": False}
+    excluded = {key(r) for r in rows if r.get("decision") == "incorrect"}
+    return [e for e in edges if key(e) not in excluded], status
+
+
 def load_derived(graph: GraphPayload, path: Path = DERIVED_PATH) -> list[dict]:
     edges = _read_jsonl(path)
+    graph_hash = graph.graph_hash
     if any((e["snapshot_id"], e["graph_hash"], e["ontology_version"]) !=
-           (graph.source_hash, graph.graph_hash, ONTOLOGY_VERSION) for e in edges):
+           (graph.source_hash, graph_hash, ONTOLOGY_VERSION) for e in edges):
         raise ValueError(f"{path} belongs to another snapshot or ontology version; rerun legal_kg.ontology_derive")
     return edges
 

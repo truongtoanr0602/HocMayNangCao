@@ -42,7 +42,7 @@ def test_windows_legacy_console_can_print_vietnamese_context(tmp_path):
     graph = tmp_path / "graph.json"
     graph.write_text(json.dumps(build_graph([row()]).to_dict(), ensure_ascii=False), encoding="utf-8")
     process = subprocess.run([sys.executable, "-m", "legal_kg.cli", "inspect", "--input", str(graph),
-                              "--chunk-id", "c1"], capture_output=True,
+                              "--chunk-id", "c1"], capture_output=True, stdin=subprocess.DEVNULL,
                              env={**os.environ, "PYTHONIOENCODING": "cp1252"})
     assert process.returncode == 0, process.stderr.decode("utf-8", errors="replace")
     result = json.loads(process.stdout.decode("utf-8"))

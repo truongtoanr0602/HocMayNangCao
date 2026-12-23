@@ -35,7 +35,7 @@ def test_rules_carry_weights_constraints_and_vietnamese_conclusions():
     assert [r for r in RULES if RULES[r].reverse] == ["R4"] and [r for r in RULES if RULES[r].terminal] == ["R6"]
     assert conclusion("R2", cur="BLLĐ › Điều 98", new="NĐ 145 › Điều 57", kind="DETAILS") == (
         "NĐ 145 › Điều 57 quy định chi tiết BLLĐ › Điều 98.")
-    assert conclusion("R5", cur="BLLĐ › Điều 98", new="NĐ 12 › Điều 17") == "Vi phạm BLLĐ › Điều 98 bị xử phạt theo NĐ 12 › Điều 17."
+    assert conclusion("R5", cur="BLLĐ › Điều 98", new="NĐ 12 › Điều 17") == "NĐ 12 › Điều 17 viện dẫn BLLĐ › Điều 98. Cần kiểm tra hành vi và điều kiện xử phạt."
     assert "“tiền lương làm thêm giờ”" in conclusion("R6", cur="K3", new="NĐ 12", article="Điều 98",
                                                        phrase="tiền lương làm thêm giờ")
 

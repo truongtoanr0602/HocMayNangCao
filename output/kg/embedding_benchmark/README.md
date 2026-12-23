@@ -3,6 +3,12 @@
 Phạm vi: chỉ KG + embedding node Điều/Khoản/Điểm (4534 node); không BM25, không embed chunk.
 Quy trình đầy đủ (E0–E9) và các lệnh: `evaluation/README.md`.
 
+## Phạm vi hiện tại
+
+Bốn thư mục mô hình chính dùng cùng 99 câu DEV. Dữ liệu MiniLM cũ chỉ có 20 câu DEV đã được lưu riêng.
+Thư mục `pool/` giữ kết quả dùng để duyệt. Các bảng dưới đây mô tả thí nghiệm trước khi có bước ánh xạ Text v2 sang Text v1.
+Xem [kết quả P1 và P2 hiện tại](../../../BaoCao/P2_Ontology_KHop.md).
+
 ## Trạng thái (2026-12-01)
 
 Bộ câu hỏi đã mở rộng lên **197 câu** (dev 99 / test 98) và toàn bộ 4359 dòng pooling mù đã được duyệt (nhãn **v2**,
@@ -38,7 +44,7 @@ phiên bản thư viện trong `colab_env.txt`) để so sánh công bằng; rev
 - vn-embedding hơn bge-m3, e5-base và e5-small có ý nghĩa thống kê (CI 95% paired bootstrap của chênh lệch Recall@5:
   [+0.047, +0.194], [+0.088, +0.235], [+0.120, +0.284]).
 - Text Điều v2 kém v1 ở cả 4 model (vn-embedding 0.884 → 0.810). P2, router+P2, k-hop và ontology không tăng Recall@5;
-  chi tiết trong `pipelines.md`, `text_versions.md`, `khop_onto_dev.md`.
+  các bảng `pipelines.md` và `text_versions.md` giữ số liệu cũ. Bảng `khop_onto_dev.md` đã chuyển vào bản lưu.
 - Thứ hạng có thể đảo khi cosine của hai node chỉ chênh khoảng 0.001 (ví dụ khi nâng phiên bản thư viện).
 - `minilm` (`paraphrase-multilingual-MiniLM-L12-v2`, cửa sổ 128 token) chỉ chạy trên CPU ngoài môi trường chung, cho
   40 câu đầu, nên không vào bảng so sánh; top-10 của nó chỉ được dùng để mở rộng pool duyệt.
@@ -58,11 +64,11 @@ khớp hoàn toàn). Các model khác mới được đo trên 20 câu dev cũ: 
 | `comparison.md/.json` | So sánh 4 model (P1, text v1, nhãn v2), CI bootstrap, ngưỡng từ chối, thông tin encode |
 | `pipelines.md/.json` | P1-budget / P2 / router+P2 cho từng model |
 | `text_versions.md/.json` | Text Điều v1 và v2 |
-| `<model>/` (gồm cả `minilm/`, chỉ dùng cho pool) | `manifest.json`, `results.json`, `predictions.json` (top-20/câu), `query_ids.json`, `ann_check.json`; `node_vectors.npy`, `query_vectors.npy` (gitignore) |
-| `<model>/p1-budget`, `p2`, `router-p2` | Run sinh bởi `legal_kg.kg_expansion`; `expansion_report.json` ghi kết quả router |
+| `<model>/` | `manifest.json`, `results.json`, `predictions.json` (top-20/câu), `query_ids.json`, `ann_check.json`; `node_vectors.npy`, `query_vectors.npy` (gitignore) |
+| `<model>/p1-budget`, `p2` | Kết quả do `legal_kg.kg_expansion` tạo. Thí nghiệm router cũ chỉ còn trong báo cáo và bản lưu DEV, dữ liệu TEST giữ nguyên |
 | `text-v2/<model>/` | Run với text Điều v2 |
 | `test/`, `text-v2/test/` | Run test của lần chốt hiện tại và báo cáo `test/comparison.md`, `pipelines.md`, `text_versions.md`; `test_runs.json` đếm số lần chạy |
 | `REPORT.md` | Báo cáo cuối (issue #11) |
 | `pool/{dev,test}/<model>/pool.json` | Top-10 node ID theo thứ tự chữ cái, không điểm, để duyệt pooling mù |
 
-Vector `.npy` không vào git; bản đầy đủ nằm trong `colab_results.zip` (gitignore) — nên giữ lại file này.
+Vector `.npy` được giữ trên máy. Gói Colab cũ nằm dưới `output/kg/archives/`. Tránh giải nén đè dữ liệu hiện tại vì nhãn và mã nguồn đã thay đổi.
