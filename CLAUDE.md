@@ -36,6 +36,7 @@ python -m legal_kg.ask "câu hỏi" --expect "Điều 113 Bộ luật Lao độn
 python -m legal_kg.relabel_runs --old <old dev.jsonl>  # after a label-only change: rehash dev runs, recompute metrics
 python -m legal_kg.kg_expansion --run output/kg/embedding_benchmark/e5-small   # P1-budget and one-hop P2
 python -m legal_kg.ask --pipeline p2 --dev-id q135
+python -m streamlit run app.py                       # chat demo (requirements-ui.txt); engine in legal_kg/chat.py
 python -m evaluation.study.p2_compare                # offline comparison on DEV
 python evaluation/build_questions.py                  # regenerates evaluation/*.jsonl from SEEDS + confirmed drafts (+ pooling review)
 # Full evaluation protocol (pooling, freeze, single test run): evaluation/README.md
@@ -105,7 +106,8 @@ row with cells joined by ` | `) → `clean` → `parse` (builds the Điều/Kho�
   `onto_reasoner.py` for fixed-depth inference from five seeds (default two hops).
   `--p2-one-hop` selects the prior mapped baseline. R6 relies on the preserved review sample.
   The TTL export describes the rules executed in Python.
-  `qa_retrieval.py` uses Text v1 for P1. P2 uses Text v2, prunes weak branches and resolves
+  `qa_retrieval.py` uses Text v1 for P1 and folds packed sources repeated verbatim in
+  another one (`context_builder.fold`; ranking unchanged). P2 uses Text v2, prunes weak branches and resolves
   IDs to full Text v1 evidence with `p2_context.py`. `router.py` resolves explicit addresses for
   `--expect`. `qa_answer.py` handles optional Gemini generation and verification.
 - Test split discipline: the benchmark and scorer refuse `evaluation/test.jsonl` unless

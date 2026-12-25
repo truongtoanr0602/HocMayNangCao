@@ -4,7 +4,7 @@ Dự án tra cứu 8 văn bản DOCX bằng hai phương pháp. P1 là lựa ch�
 
 | Phương pháp | Truy xuất mặc định | Nguồn dùng để trả lời |
 |---|---|---|
-| P1 | So sánh cosine trên Text v1 | Text v1 |
+| P1 | So sánh cosine trên Text v1 | Text v1, gộp nguồn đã nằm nguyên văn trong nguồn khác |
 | P2 | So sánh cosine trên Text v2, suy diễn theo ontology từ 5 nút đầu, tối đa 2 bước rồi tỉa nhánh yếu | Text v1 theo cùng `node_id`, gộp phần trùng |
 
 Lệnh hỏi đáp chạy cục bộ khi chưa bật `--gemini`. P2 chỉ tìm bằng vector một lần.
@@ -40,6 +40,13 @@ Hệ thống kiểm tra trích dẫn và quyền riêng tư trước khi trả k
 
 ```powershell
 python -m legal_kg.ask "Nghỉ hằng năm được bao nhiêu ngày?" --pipeline p2 --gemini
+```
+
+Để mở giao diện chat, cài `requirements-ui.txt` rồi chạy lệnh dưới đây. Trang cho phép chọn P1, P2 hoặc so sánh,
+và tắt Gemini để chỉ xem điều luật. Khi Gemini gặp sự cố, trang tự chuyển sang hiển thị điều luật tìm được.
+
+```powershell
+python -m streamlit run app.py
 ```
 
 - Dùng `--event-date YYYY-MM-DD` cùng `--gemini` để chỉ định ngày sự việc.
