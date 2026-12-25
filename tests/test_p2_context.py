@@ -6,12 +6,15 @@ import numpy as np
 import pytest
 
 from legal_kg.answer_formatter import citation_address
+from legal_kg.citation_check import quote_sources
+from legal_kg.context_builder import fold, pack, source
 from legal_kg.kg_expansion import PARENT
 from legal_kg.p2_context import mapped_context, prune
 from legal_kg.qa_answer import CHECKS, generate
 from legal_kg.qa_index import Settings
 from legal_kg.qa_retrieval import _positions, retrieve
 from legal_kg.security_guard import Prepared
+from legal_kg.support_scorer import version_ok
 from legal_kg.privacy_filter import Guard
 
 A = "doc-01/article-1"
@@ -158,3 +161,51 @@ def test_distant_reverse_citations_need_more_than_a_generic_phrase():
     assert reasons == {unrelated: "weak_reverse_citation"}
     assert kept == [ranked[0], ranked[2]]
     assert prune("nghỉ hằng năm Điều 2", [], ranked, [seed], links, records, cfg)[1] == {}
+
+
+def p1_result(order=(A, C, P, B)):
+    """P1 over a fake index whose cosine order is exactly `order`."""
+    _, full = corpus()
+    ids = list(order)
+    matrix = np.eye(len(ids))
+    query = np.arange(len(ids), 0, -1, dtype=float)
+    query /= np.linalg.norm(query)
+    index = SimpleNamespace(ids=ids, v1=full, x1=matrix, nb=None, model=Settings().model)
+    return retrieve(index, QUESTION, query, Settings(), issues=[ISSUE]), full
+
+
+@pytest.mark.parametrize("order", [(A, C, P, B), (P, B, C, A)])
+def test_p1_folds_repeated_sources_without_losing_text_or_changing_rank(order):
+    result, full = p1_result(order)
+    items = result["context"]["items"]
+    assert result["ranking"] == list(order) == [n["node_id"] for n in result["top_nodes"]]
+    assert [s["node_id"] for s in items] == [A, B] and [s["id"] for s in items] == ["E01", "E02"]
+    assert set(items[0]["covers"]) == {A, C, P}
+    assert all(any(full[n]["body_text"] in s["body"] for s in items) for n in order)
+    assert result["trace"][P]["evidence_id"] == "E01" and result["context"]["reasons"][P] == "covered"
+    claims = [{"quote_evidence_ids": ["E01"], "quotes": [QUOTE]}]
+    assert citation_address(items[0], claims) == "Điều 1 > Khoản 1 > Điểm a"
+
+
+def test_fold_keeps_child_whose_text_is_missing_from_parent():
+    _, full = corpus()
+    full[P]["body_text"] = "a) Nội dung chỉ có ở điểm."
+    packed = pack([A, P], full, max_nodes=2, max_chars=500)
+    assert [s["node_id"] for s in fold(packed)["items"]] == [A, P]
+
+
+def test_quotes_shared_by_nested_sources_use_the_deepest_one():
+    _, full = corpus()
+    evidence = {k: source(full[n]) for k, n in (("E01", A), ("E02", P), ("E03", B))}
+    assert quote_sources(["E01", "E02"], [QUOTE, "2. Ngoại lệ khác."], evidence) == ["E02", "E01"]
+    assert quote_sources(["E01", "E02"], [QUOTE, QUOTE], evidence) == ["E02", "E02"]
+    assert quote_sources(["E01", "E02"], ["2. Ngoại lệ khác."] * 2, evidence) is None  # E02 unsupported
+    assert quote_sources(["E01", "E03"], [QUOTE, QUOTE], evidence) is None  # E03 unsupported
+    evidence["E03"]["body"] += QUOTE
+    assert quote_sources(["E01", "E03"], [QUOTE, QUOTE], evidence) is None  # unrelated provisions
+
+
+def test_other_law_version_is_not_accepted_as_evidence():
+    law = {"document": "Văn bản: Bộ luật Lao động 2019 · Số hiệu: 45/2019/QH14"}
+    assert not version_ok("Điều 113 Bộ luật Lao động 2012 quy định gì?", law)
+    assert version_ok("Điều 113 Bộ luật Lao động 2019 quy định gì?", law)

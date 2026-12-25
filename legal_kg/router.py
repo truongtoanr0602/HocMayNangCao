@@ -17,6 +17,10 @@ from .titles import normalize_title, title_properties
 _UNIT = re.compile(r"(?P<kind>[đd]ieu|khoan|[đd]iem)\s+(?P<number>\d+[a-z]?|[a-zđ])(?![\w])")
 
 
+# A year or number written right after a document name: "2012", "năm 2014", "số 58/2014/QH13".
+_VERSION = re.compile(r"[\s(]*(?:(?:ban hanh|nam|so)\s+)*(?:\d+/)?((?:19|20)\d{2})(?!\d)")
+
+
 def _strip_marks_keep_d(text: str) -> str:
     """Casefold and drop accents but keep 'đ', which numbers points (điểm đ ≠ điểm d)."""
     text = unicodedata.normalize("NFD", text.casefold())
@@ -52,6 +56,8 @@ class DirectRouter:
             keys[bare].add(doc.id)
             if doc.properties.get("short_title"):
                 keys[re.sub(r"\s+\d{4}$", "", normalize_title(doc.properties["short_title"]))].add(doc.id)
+        self.years = {doc.id: re.findall(r"(?<!\d)(?:19|20)\d{2}(?!\d)", " ".join(
+            (doc.properties["title"], doc.properties["document_number"]))) for doc in documents}
         # Keys naming several documents (e.g. a bare law name shared by two versions) are unusable.
         self.document_keys = sorted(((k, next(iter(v))) for k, v in keys.items() if len(v) == 1 and k),
                                     key=lambda item: -len(item[0]))
@@ -59,7 +65,13 @@ class DirectRouter:
 
     def document(self, question: str) -> str | None:
         text = normalize_title(question)
-        found = {doc for key, doc in self.document_keys if self._patterns[key].search(text)}
+        found = set()
+        for key, doc in self.document_keys:
+            for match in self._patterns[key].finditer(text):
+                version = _VERSION.match(text, match.end())
+                if version and version[1] not in self.years[doc]:
+                    return None  # Another version is named; this snapshot does not hold it.
+                found.add(doc)
         return next(iter(found)) if len(found) == 1 else None
 
     def _child(self, parent: str, label: str, number: str) -> str | None:

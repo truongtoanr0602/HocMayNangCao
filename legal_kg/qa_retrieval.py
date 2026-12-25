@@ -4,7 +4,7 @@ from time import perf_counter
 import numpy as np
 
 from .answer_gate import assess
-from .context_builder import pack
+from .context_builder import fold, pack
 from .issue_extractor import extract_issues
 from .kg_expansion import DEFAULTS, apply_budget, expand
 from .p2_context import mapped_context, prune
@@ -81,6 +81,8 @@ def search(question, query, settings, ids, records, matrix, neighbourhood, model
         context["reasons"].update(removed)
     else:
         context = pack(order, records, max_nodes=settings.max_nodes, max_chars=settings.max_chars)
+        if settings.variant == "A":
+            context = fold(context)
     context_ms = (perf_counter() - start) * 1000
     # Generation runs its own verified gate on the prepared issues. Local scores
     # are only useful for offline diagnostics and calibration.

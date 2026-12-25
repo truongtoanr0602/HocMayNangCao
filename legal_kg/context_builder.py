@@ -59,6 +59,55 @@ def finish(packed, reasons):
             "body_chars": sum(len(p["body"]) for p in packed), "reasons": reasons}
 
 
+def contains_source(parent, child):
+    """Hierarchy alone cannot prove coverage, particularly in amending provisions."""
+    return (child["node_id"].startswith(parent["node_id"] + "/")
+            and child["version_id"] == parent["version_id"]
+            and child["file"] == parent["file"]
+            and child["body"] in parent["body"]
+            and all(line in parent["lead"] + "\n" + parent["body"]
+                    for line in child["lead"].splitlines()))
+
+
+def mark_spans(items, units, positions):
+    """Order covered nodes by rank and record where each one sits in its containing source."""
+    for item in items:
+        item["covers"].sort(key=positions.get)
+        spans = []
+        for n in item["covers"]:
+            if n == item["node_id"]:
+                continue
+            child = units[n]
+            if item["body"].count(child["body"]) == 1:
+                start = item["body"].index(child["body"])
+                spans.append({"node_id": n, "address": child["address"],
+                              "start": start, "end": start + len(child["body"])})
+        if spans:
+            item["covered_spans"] = spans
+    items.sort(key=lambda item: positions[item["covers"][0]])
+
+
+def fold(context):
+    """Merge sources repeated verbatim inside another packed source.
+
+    Only packed text is merged: nothing is added and no passage is lost, so evidence
+    coverage is unchanged while each quotation has a single source to point to.
+    """
+    units = {item["node_id"]: item for item in context["items"]}
+    positions = {n: i for i, n in enumerate(units)}
+    reasons, kept = dict(context["reasons"]), []
+    # Containing provisions come first because a parent ID is a prefix of its children.
+    for n in sorted(units, key=lambda n: (n.count("/"), positions[n])):
+        parent = next((other for other in kept if contains_source(other, units[n])), None)
+        if parent:
+            parent["covers"].append(n)
+            reasons[n] = "covered"
+        else:
+            kept.append({**units[n], "covers": [n]})
+    mark_spans(kept, units, positions)
+    return finish(kept, reasons)
+
+
 def omit_signatures(context):
     """Remove only two known trailing signature forms. Keep a literal source prefix."""
     changed = []

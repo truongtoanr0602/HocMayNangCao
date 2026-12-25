@@ -264,3 +264,30 @@ def test_calibration_sweep_requires_reviews_and_counts_partial_errors():
     assert last["refuse"] == 1 and last["exact_actions"]["count"] == 1
     with pytest.raises(ValueError):
         sweep(data, [review, review])
+
+
+DECREE = {**SOURCE, "document": "Văn bản: Nghị định 293/2025/NĐ-CP · Số hiệu: 293/2025/NĐ-CP",
+          "address": "Điều 5: Hiệu lực > Khoản 1", "body": "Có hiệu lực từ ngày 01 tháng 01 năm 2026."}
+
+
+@pytest.mark.parametrize("text,question,error", [
+    ("Nghị định 293/2025/NĐ-CP có hiệu lực từ ngày 01 tháng 01 năm 2026.", "Khi nào có hiệu lực?", None),
+    ("Nghị định 293/2025 có hiệu lực từ ngày 01 tháng 01 năm 2026.", "Khi nào có hiệu lực?", None),
+    ("Thông báo trước 2 ngày là chưa đủ.", "Báo trước 02 ngày có đúng không?", None),
+    # Other documents, bare parts of the official number and changed units still need a citation.
+    ("Nghị định 145/2020/NĐ-CP có hiệu lực từ năm 2026.", "Khi nào có hiệu lực?", "unsupported_number"),
+    ("Được nghỉ 293 ngày.", "Được nghỉ mấy ngày?", "unsupported_number"),
+    ("Có hiệu lực từ năm 2025.", "Khi nào có hiệu lực?", "unsupported_number"),
+    ("Phải báo trước 2 tháng.", "Báo trước 2 ngày có đúng không?", "unsupported_number"),
+    ("Báo trước 2 ngày, chậm nhất 2 tháng.", "Báo trước 2 ngày có đúng không?", "unsupported_number"),
+])
+def test_number_check_accepts_document_names_and_restated_facts(text, question, error):
+    claim = {**CLAIM, "text": text, "quotes": [DECREE["body"]]}
+    assert validate_claim(claim, ["I1"], {"E01": DECREE}, question) == error
+
+
+def test_number_check_accepts_law_title_with_or_without_nam():
+    source = {**DECREE, "document": "Văn bản: Bộ luật Lao động 2019 · Số hiệu: 45/2019/QH14"}
+    for name in ("Bộ luật Lao động 2019", "Bộ luật Lao động năm 2019", "Bộ luật số 45/2019/QH14"):
+        claim = {**CLAIM, "text": name + " quy định nội dung này.", "quotes": [source["body"]]}
+        assert validate_claim(claim, ["I1"], {"E01": source}, "Quy định thế nào?") is None

@@ -64,6 +64,8 @@ def test_budget_limits_nodes_and_characters_and_skips_oversized_nodes():
     ("Khoản 1 Điều 10 01/2026 nói gì?", [CLAUSE_10]),
     ("Điều 10 NĐ 02/2026 quy định gì?", [OTHER]),
     ("Điều 10 Nghị định khác quy định gì?", [OTHER]),
+    ("Điều 10 Nghị định khác năm 2026", [OTHER]),
+    ("Điều 10 NĐ 02/2026 áp dụng năm 2030 ra sao?", [OTHER]),  # event year, not a version
     ("Khoản 9 Điều 10 Văn bản", [ARTICLE_10]),
     ("Điều 10 và Điều 11 Văn bản", [ARTICLE_10, ARTICLE_11]),
 ])
@@ -76,6 +78,10 @@ def test_router_resolves_explicit_addresses(graph, question, expected):
     "Điều 99 Văn bản",                            # article missing
     "Điều 10 Văn bản và NĐ 02/2026",              # two documents
     "Người lao động được nghỉ mấy ngày?",         # no address
+    "Điều 10 Nghị định khác 2019",                # another version of a known document
+    "Điều 10 Nghị định khác năm 2019",
+    "Điều 10 Nghị định khác số 05/2019/NĐ-CP",
+    "Điều 10 Nghị định khác 2019 và Nghị định khác 2026",
 ])
 def test_router_returns_nothing_when_unsure(graph, question):
     assert DirectRouter(graph).route(question) == []

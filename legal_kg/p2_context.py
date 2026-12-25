@@ -2,7 +2,7 @@
 from collections import defaultdict
 import re
 
-from .context_builder import finish, size, source
+from .context_builder import contains_source, finish, mark_spans, size, source
 from .kg_expansion import PARENT
 from .support_scorer import features
 
@@ -48,16 +48,6 @@ def prune(question, issues, ranked, dense, paths, records, settings):
     return kept[:settings.limit], removed
 
 
-def _covers(parent, child):
-    """Hierarchy alone cannot prove coverage, particularly in amending provisions."""
-    return (child["node_id"].startswith(parent["node_id"] + "/")
-            and child["version_id"] == parent["version_id"]
-            and child["file"] == parent["file"]
-            and child["body"] in parent["body"]
-            and all(line in parent["lead"] + "\n" + parent["body"]
-                    for line in child["lead"].splitlines()))
-
-
 def mapped_context(order, records, full_text, *, max_nodes, max_chars, issues=()):
     """Reserve room for exact units before folding them into their containing Articles."""
     units, reasons = {}, {}
@@ -82,12 +72,12 @@ def mapped_context(order, records, full_text, *, max_nodes, max_chars, issues=()
     def include(node):
         nonlocal used
         item = lookup(node)
-        parent = next((other for other in kept if _covers(other, item)), None)
+        parent = next((other for other in kept if contains_source(other, item)), None)
         if parent:
             parent["covers"].append(node)
             reasons[node] = "covered"
             return
-        children = [other for other in kept if _covers(item, other)]
+        children = [other for other in kept if contains_source(item, other)]
         cost = size(item) - sum(size(other) for other in children)
         if used + cost > max_chars:
             reasons[node] = "char_budget"
@@ -138,20 +128,7 @@ def mapped_context(order, records, full_text, *, max_nodes, max_chars, issues=()
             elif match:
                 pending.remove(match)
 
-    for item in kept:
-        item["covers"].sort(key=positions.get)
-        spans = []
-        for n in item["covers"]:
-            if n == item["node_id"]:
-                continue
-            child = units[n]
-            if item["body"].count(child["body"]) == 1:
-                start = item["body"].index(child["body"])
-                spans.append({"node_id": n, "address": child["address"],
-                              "start": start, "end": start + len(child["body"])})
-        if spans:
-            item["covered_spans"] = spans
-    kept.sort(key=lambda item: positions[item["covers"][0]])
+    mark_spans(kept, units, positions)
     for n in order:
         reasons.setdefault(n, "node_budget")
     return finish(kept, reasons)
