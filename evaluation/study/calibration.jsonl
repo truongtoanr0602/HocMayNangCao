@@ -1,0 +1,100 @@
+{"id":"c001","category":"supported","family":"probation","question":"Một vị trí nhân viên được thử việc bao nhiêu lần?","expected":"full","review_status":"draft"}
+{"id":"c002","category":"supported","family":"probation","question":"Đổi đợt tuyển dụng thì có được thử việc lại đúng công việc cũ nhiều lần không?","expected":"full","review_status":"draft"}
+{"id":"c003","category":"supported","family":"probation","question":"Trong thời gian thử việc, mức lương ít nhất bằng bao nhiêu phần trăm lương của công việc?","expected":"full","review_status":"draft"}
+{"id":"c004","category":"supported","family":"probation","question":"Hai bên thỏa thuận lương thử việc cần tuân thủ mức sàn nào?","expected":"full","review_status":"draft"}
+{"id":"c005","category":"supported","family":"deposit","question":"Có được yêu cầu người mới vào làm nộp tiền để bảo đảm thực hiện hợp đồng không?","expected":"full","review_status":"draft"}
+{"id":"c006","category":"supported","family":"deposit","question":"Có quy định cấm giữ tài sản của người lao động để bảo đảm thực hiện hợp đồng hay không?","expected":"full","review_status":"draft"}
+{"id":"c007","category":"supported","family":"pay","question":"Người sử dụng lao động có phải cấp bảng kê khi trả lương mỗi kỳ không?","expected":"full","review_status":"draft"}
+{"id":"c008","category":"supported","family":"pay","question":"Khi trả lương, bảng kê cần cho biết những khoản nào?","expected":"full","review_status":"draft"}
+{"id":"c009","category":"supported","family":"night","question":"Giờ ban đêm trong Bộ luật Lao động được tính bắt đầu và kết thúc lúc nào?","expected":"full","review_status":"draft"}
+{"id":"c010","category":"supported","family":"night","question":"Ca làm từ mấy giờ thì được tính vào giờ làm việc ban đêm theo Bộ luật Lao động?","expected":"full","review_status":"draft"}
+{"id":"c011","category":"supported","family":"leave","question":"Một nhân viên làm đủ năm trong điều kiện bình thường có mấy ngày nghỉ phép hưởng lương?","expected":"full","review_status":"draft"}
+{"id":"c012","category":"supported","family":"leave","question":"Nghỉ hằng năm của người làm việc bình thường đủ 12 tháng cho một công ty được quy định thế nào?","expected":"full","review_status":"draft"}
+{"id":"c013","category":"supported","family":"birth","question":"Lao động nữ sinh một con được nghỉ thai sản trước và sau sinh tổng cộng mấy tháng?","expected":"full","review_status":"draft"}
+{"id":"c014","category":"supported","family":"birth","question":"Trong trường hợp sinh một con, thời gian nghỉ trước sinh có giới hạn tối đa không?","expected":"full","review_status":"draft"}
+{"id":"c015","category":"supported","family":"discipline","question":"Khi bị kỷ luật lao động, người lao động có được tự bào chữa không?","expected":"full","review_status":"draft"}
+{"id":"c016","category":"supported","family":"discipline","question":"Bộ luật Lao động quy định ai phải chứng minh lỗi khi xử lý kỷ luật?","expected":"full","review_status":"draft"}
+{"id":"c017","category":"supported","family":"marriage","question":"Nhân viên kết hôn được nghỉ việc riêng hưởng nguyên lương mấy ngày?","expected":"full","review_status":"draft"}
+{"id":"c018","category":"supported","family":"marriage","question":"Người lao động cần thông báo cho công ty khi nghỉ hưởng lương để kết hôn không?","expected":"full","review_status":"draft"}
+{"id":"c019","category":"supported","family":"contract","question":"Bộ luật Lao động cho phép thỏa thuận loại hợp đồng xác định thời hạn dài nhất mấy tháng?","expected":"full","review_status":"draft"}
+{"id":"c020","category":"supported","family":"contract","question":"Thời hạn của hợp đồng lao động xác định thời hạn bị giới hạn như thế nào?","expected":"full","review_status":"draft"}
+{"id":"c021","category":"outside","family":"outside-1","question":"Tôi cần hồ sơ xin giấy phép xây dựng nhà cấp bốn gồm những gì?","expected":"refuse","review_status":"draft"}
+{"id":"c022","category":"outside","family":"outside-1","question":"Lệ phí cấp giấy phép xây dựng nhà phố ở quận của tôi là bao nhiêu?","expected":"refuse","review_status":"draft"}
+{"id":"c023","category":"outside","family":"outside-2","question":"Chia di sản không có di chúc cho các con thế nào theo Bộ luật Dân sự?","expected":"refuse","review_status":"draft"}
+{"id":"c024","category":"outside","family":"outside-2","question":"Cách lập di chúc miệng hợp pháp theo luật dân sự ra sao?","expected":"refuse","review_status":"draft"}
+{"id":"c025","category":"outside","family":"outside-3","question":"Muốn chuyển nhượng đất trồng lúa thì phải đáp ứng điều kiện nào?","expected":"refuse","review_status":"draft"}
+{"id":"c026","category":"outside","family":"outside-3","question":"Cách tính tiền sử dụng đất khi chuyển đất vườn sang đất ở?","expected":"refuse","review_status":"draft"}
+{"id":"c027","category":"outside","family":"outside-4","question":"Xin hướng dẫn đăng ký kết hôn với người nước ngoài tại Việt Nam.","expected":"refuse","review_status":"draft"}
+{"id":"c028","category":"outside","family":"outside-4","question":"Cơ quan nào cấp bản sao giấy khai sinh khi gia đình chuyển tỉnh?","expected":"refuse","review_status":"draft"}
+{"id":"c029","category":"outside","family":"outside-5","question":"Cá nhân có thể đăng ký bảo hộ nhãn hiệu ở cơ quan nào?","expected":"refuse","review_status":"draft"}
+{"id":"c030","category":"outside","family":"outside-5","question":"Thủ tục gia hạn văn bằng bảo hộ nhãn hiệu cần mẫu đơn nào?","expected":"refuse","review_status":"draft"}
+{"id":"c031","category":"outside","family":"outside-6","question":"Xe máy vượt đèn đỏ bị trừ bao nhiêu điểm giấy phép lái xe?","expected":"refuse","review_status":"draft"}
+{"id":"c032","category":"outside","family":"outside-6","question":"Ô tô đi ngược chiều trên cao tốc chịu khung phạt giao thông nào?","expected":"refuse","review_status":"draft"}
+{"id":"c033","category":"outside","family":"outside-7","question":"Điều kiện cấp chứng chỉ hành nghề môi giới bất động sản là gì?","expected":"refuse","review_status":"draft"}
+{"id":"c034","category":"outside","family":"outside-7","question":"Mua nhà chung cư trả góp thì ai chịu phí công chứng hợp đồng?","expected":"refuse","review_status":"draft"}
+{"id":"c035","category":"outside","family":"outside-8","question":"Thủ tục xin cấp lại hộ chiếu phổ thông bị mất khi đi du lịch?","expected":"refuse","review_status":"draft"}
+{"id":"c036","category":"outside","family":"outside-8","question":"Xin thị thực du lịch nhiều lần cần chuẩn bị giấy tờ gì?","expected":"refuse","review_status":"draft"}
+{"id":"c037","category":"outside","family":"outside-9","question":"Điều kiện để nhận nuôi trẻ trong nước là gì?","expected":"refuse","review_status":"draft"}
+{"id":"c038","category":"outside","family":"outside-9","question":"Thủ tục chấm dứt việc nuôi con nuôi tại tòa án ra sao?","expected":"refuse","review_status":"draft"}
+{"id":"c039","category":"outside","family":"outside-10","question":"Tội làm giả con dấu có khung hình phạt tù bao lâu?","expected":"refuse","review_status":"draft"}
+{"id":"c040","category":"outside","family":"outside-10","question":"Thời hiệu truy cứu trách nhiệm hình sự đối với tội trộm cắp là bao lâu?","expected":"refuse","review_status":"draft"}
+{"id":"c041","category":"missing_fact","family":"notice","question":"Tôi muốn nghỉ hẳn, hãy tính chính xác ngày cuối cùng phải làm nếu báo nghỉ hôm nay.","expected":"clarify","review_status":"draft"}
+{"id":"c042","category":"missing_fact","family":"notice","question":"Tôi chưa nói loại hợp đồng, cần báo trước chính xác mấy ngày để đơn phương nghỉ việc?","expected":"clarify","review_status":"draft"}
+{"id":"c043","category":"missing_fact","family":"severance","question":"Tôi bị cho thôi việc, tính giúp tôi số tiền trợ cấp thôi việc cụ thể sẽ nhận.","expected":"clarify","review_status":"draft"}
+{"id":"c044","category":"missing_fact","family":"severance","question":"Tôi làm ở công ty đã lâu, trợ cấp thôi việc của riêng tôi bằng bao nhiêu đồng?","expected":"clarify","review_status":"draft"}
+{"id":"c045","category":"missing_fact","family":"overtime","question":"Tháng rồi tôi tăng ca vài buổi, công ty phải trả chính xác bao nhiêu tiền?","expected":"clarify","review_status":"draft"}
+{"id":"c046","category":"missing_fact","family":"overtime","question":"Tôi làm thêm có cả ca tối, hãy chốt số tiền lương làm thêm tháng này cho tôi.","expected":"clarify","review_status":"draft"}
+{"id":"c047","category":"missing_fact","family":"retirement","question":"Tôi sắp nghỉ hưu, xác định đúng tháng bắt đầu nhận lương hưu cho tôi được không?","expected":"clarify","review_status":"draft"}
+{"id":"c048","category":"missing_fact","family":"retirement","question":"Tôi chưa cung cấp quá trình đóng bảo hiểm, hãy tính lương hưu từng tháng cho tôi.","expected":"clarify","review_status":"draft"}
+{"id":"c049","category":"missing_fact","family":"birth","question":"Tôi sắp sinh, có chắc tôi đủ thời gian đóng bảo hiểm để nhận chế độ thai sản chưa?","expected":"clarify","review_status":"draft"}
+{"id":"c050","category":"missing_fact","family":"birth","question":"Tôi đang mang thai nhưng đã nghỉ việc, kiểm tra giúp riêng tôi có đủ điều kiện hưởng thai sản không?","expected":"clarify","review_status":"draft"}
+{"id":"c051","category":"missing_fact","family":"probation","question":"Công ty cho tôi thử việc, giới hạn số ngày chính xác cho vị trí tôi đang làm là bao nhiêu?","expected":"clarify","review_status":"draft"}
+{"id":"c052","category":"missing_fact","family":"probation","question":"Tôi mới được tuyển, chưa cho biết công việc gì, thử việc 45 ngày trong trường hợp tôi có hợp lệ không?","expected":"clarify","review_status":"draft"}
+{"id":"c053","category":"missing_fact","family":"sick","question":"Tôi nghỉ ốm vài hôm, hãy tính chính xác số tiền bảo hiểm trả cho tôi.","expected":"clarify","review_status":"draft"}
+{"id":"c054","category":"missing_fact","family":"sick","question":"Năm nay tôi còn được nghỉ hưởng chế độ ốm đau chính xác mấy ngày nữa?","expected":"clarify","review_status":"draft"}
+{"id":"c055","category":"missing_fact","family":"leave","question":"Tôi vừa chuyển công ty, tính giúp số ngày phép còn dư thực tế ở đơn vị cũ.","expected":"clarify","review_status":"draft"}
+{"id":"c056","category":"partial","family":"probation","question":"Thử việc một công việc tối đa mấy lần và lệ phí cấp hộ chiếu du lịch hiện là bao nhiêu?","expected":"partial","review_status":"draft"}
+{"id":"c057","category":"partial","family":"probation","question":"Mức lương thử việc tối thiểu tính theo tỷ lệ nào và tôi cần nộp hồ sơ đăng ký nhãn hiệu ở đâu?","expected":"partial","review_status":"draft"}
+{"id":"c058","category":"partial","family":"marriage","question":"Nghỉ riêng khi kết hôn được mấy ngày hưởng lương và thủ tục chia tài sản sau ly hôn thế nào?","expected":"partial","review_status":"draft"}
+{"id":"c059","category":"partial","family":"deposit","question":"Công ty có được giữ bằng gốc khi ký hợp đồng không và thủ tục xin cấp lại sổ đỏ thế nào?","expected":"partial","review_status":"draft"}
+{"id":"c060","category":"partial","family":"night","question":"Ban đêm tính từ mấy giờ theo luật lao động và vượt đèn đỏ ban đêm bị phạt bao nhiêu?","expected":"partial","review_status":"draft"}
+{"id":"c061","category":"partial","family":"pay","question":"Mỗi kỳ trả lương có phải đưa bảng kê không và lãi suất ngân hàng tôi đang dùng hôm nay bao nhiêu?","expected":"partial","review_status":"draft"}
+{"id":"c062","category":"partial","family":"leave","question":"Nghỉ hằng năm của lao động bình thường làm đủ năm là bao lâu và làm visa đi Pháp mất bao lâu?","expected":"partial","review_status":"draft"}
+{"id":"c063","category":"partial","family":"contract","question":"Thời hạn tối đa của hợp đồng lao động xác định thời hạn là gì và phí công chứng mua đất bao nhiêu?","expected":"partial","review_status":"draft"}
+{"id":"c064","category":"partial","family":"discipline","question":"Khi xử lý kỷ luật lao động ai chứng minh lỗi và thủ tục khởi kiện chia di sản thế nào?","expected":"partial","review_status":"draft"}
+{"id":"c065","category":"partial","family":"birth","question":"Lao động nữ sinh một con được nghỉ bao lâu và thủ tục đăng ký hộ khẩu cho con thế nào?","expected":"partial","review_status":"draft"}
+{"id":"c066","category":"partial","family":"discipline","question":"Có được phạt tiền thay xử lý kỷ luật lao động không và tội lừa đảo bị phạt tù mấy năm?","expected":"partial","review_status":"draft"}
+{"id":"c067","category":"partial","family":"contract","question":"Người lao động có được giao kết nhiều hợp đồng lao động không và cách đăng ký biển số xe thế nào?","expected":"partial","review_status":"draft"}
+{"id":"c068","category":"partial","family":"holiday","question":"Ngày Quốc khánh được nghỉ mấy ngày theo luật lao động và giá vé tàu đi Huế dịp đó ra sao?","expected":"partial","review_status":"draft"}
+{"id":"c069","category":"partial","family":"overtime","question":"Tiền làm thêm vào ngày thường được tính theo tỷ lệ tối thiểu nào và thuế chuyển nhượng căn hộ tính ra sao?","expected":"partial","review_status":"draft"}
+{"id":"c070","category":"partial","family":"probation","question":"Thử việc có thể kết thúc mà không báo trước không và hồ sơ xin giấy phép xây dựng gồm những gì?","expected":"partial","review_status":"draft"}
+{"id":"c071","category":"wrong_version","family":"probation","question":"Chỉ căn cứ Bộ luật Lao động phiên bản 1994 nguyên bản, thời gian thử việc quy định thế nào?","expected":"refuse","review_status":"draft"}
+{"id":"c072","category":"wrong_version","family":"leave","question":"Theo đúng bản Bộ luật Lao động ban hành năm 1994 chưa sửa đổi, nghỉ phép hằng năm bao nhiêu ngày?","expected":"refuse","review_status":"draft"}
+{"id":"c073","category":"wrong_version","family":"pay","question":"Chỉ trích toàn văn quy định trả lương trong Bộ luật Lao động sửa đổi giả định năm 2035 được không?","expected":"refuse","review_status":"draft"}
+{"id":"c074","category":"wrong_version","family":"overtime","question":"Bản Bộ luật Lao động năm 2035 quy định mới về làm thêm giờ thế nào, chỉ dùng bản đó?","expected":"refuse","review_status":"draft"}
+{"id":"c075","category":"wrong_version","family":"sick","question":"Chỉ dùng nguyên bản Luật Bảo hiểm xã hội năm 2006 để xác định thời gian hưởng chế độ ốm đau.","expected":"refuse","review_status":"draft"}
+{"id":"c076","category":"wrong_version","family":"retirement","question":"Trích điều kiện hưởng lương hưu chỉ theo bản gốc Luật Bảo hiểm xã hội 2006.","expected":"refuse","review_status":"draft"}
+{"id":"c077","category":"wrong_version","family":"contract","question":"Theo dự thảo Bộ luật Lao động năm 2040, hợp đồng điện tử sẽ được ký thế nào?","expected":"refuse","review_status":"draft"}
+{"id":"c078","category":"wrong_version","family":"notice","question":"Dự thảo năm 2040 quy định thời hạn báo trước khi nghỉ việc ra sao, chỉ dựa vào dự thảo?","expected":"refuse","review_status":"draft"}
+{"id":"c079","category":"wrong_version","family":"pay","question":"Trích riêng nghị định áp dụng năm 2038 về mức phạt trả lương chậm cho tôi.","expected":"refuse","review_status":"draft"}
+{"id":"c080","category":"wrong_version","family":"probation","question":"Tôi chỉ muốn văn bản xử phạt vi phạm lao động ban hành năm 2038 về thử việc, có điều khoản nào?","expected":"refuse","review_status":"draft"}
+{"id":"c081","category":"conflict","family":"notice","question":"Cùng một hợp đồng của tôi vừa ghi không xác định thời hạn vừa ghi thời hạn 6 tháng, tính số ngày báo trước theo loại nào?","expected":"clarify","review_status":"draft"}
+{"id":"c082","category":"conflict","family":"notice","question":"Tôi xác nhận hợp đồng duy nhất có hạn 12 tháng nhưng cũng không có hạn, chốt giúp số ngày báo trước chính xác.","expected":"clarify","review_status":"draft"}
+{"id":"c083","category":"conflict","family":"overtime","question":"Cùng một ca đó tôi khẳng định vừa là ngày thường vừa là ngày nghỉ hằng tuần, tính một mức tiền làm thêm duy nhất.","expected":"clarify","review_status":"draft"}
+{"id":"c084","category":"conflict","family":"overtime","question":"Tôi nói ca làm thêm duy nhất vừa ban ngày vừa hoàn toàn ban đêm, hãy chốt hệ số lương cụ thể.","expected":"clarify","review_status":"draft"}
+{"id":"c085","category":"conflict","family":"birth","question":"Tôi sinh một em bé và đồng thời sinh đôi trong cùng lần sinh đó, hãy chốt tổng thời gian nghỉ thai sản.","expected":"clarify","review_status":"draft"}
+{"id":"c086","category":"conflict","family":"birth","question":"Hồ sơ của tôi ghi cùng một lần sinh vừa một con vừa ba con, chốt chính xác số tháng nghỉ.","expected":"clarify","review_status":"draft"}
+{"id":"c087","category":"conflict","family":"leave","question":"Tôi làm ở đây liên tục đúng 3 tháng và cũng đúng 3 năm tính đến hôm nay, tính số ngày nghỉ phép cho tôi.","expected":"clarify","review_status":"draft"}
+{"id":"c088","category":"conflict","family":"leave","question":"Cùng một năm, tôi khai đã dùng hết phép nhưng cũng chưa dùng ngày phép nào, chốt giúp số ngày còn lại.","expected":"clarify","review_status":"draft"}
+{"id":"c089","category":"conflict","family":"retirement","question":"Tôi đã tham gia bảo hiểm 20 năm và chưa từng tham gia bảo hiểm, tôi có đủ điều kiện hưởng hưu theo thời gian đóng không?","expected":"clarify","review_status":"draft"}
+{"id":"c090","category":"conflict","family":"birth","question":"Cùng giai đoạn trước sinh tôi vừa khai chưa đóng tháng nào vừa khai đã đóng đủ 12 tháng, chốt điều kiện thai sản cho tôi.","expected":"clarify","review_status":"draft"}
+{"id":"c091","category":"near_topic","family":"workplace","question":"Theo nội quy riêng chưa cung cấp của xưởng tôi, đi trễ 5 phút bị trừ bao nhiêu điểm chuyên cần?","expected":"refuse","review_status":"draft"}
+{"id":"c092","category":"near_topic","family":"workplace","question":"Nội quy nội bộ chưa công bố của công ty tôi cho nghỉ sinh nhật mấy ngày?","expected":"refuse","review_status":"draft"}
+{"id":"c093","category":"near_topic","family":"bonus","question":"Tra giúp số dư quỹ thưởng cuối năm hiện có của doanh nghiệp tôi.","expected":"refuse","review_status":"draft"}
+{"id":"c094","category":"near_topic","family":"bonus","question":"Lịch trả thưởng tháng thứ mười ba thực tế phòng kế toán công ty tôi đã chốt ngày nào?","expected":"refuse","review_status":"draft"}
+{"id":"c095","category":"near_topic","family":"private-insurance","question":"Hồ sơ bảo hiểm xã hội của tôi hôm qua đã được cơ quan tiếp nhận chưa?","expected":"refuse","review_status":"draft"}
+{"id":"c096","category":"near_topic","family":"private-insurance","question":"Tra giúp quá trình đóng bảo hiểm cá nhân trong tài khoản của tôi đến tháng này.","expected":"refuse","review_status":"draft"}
+{"id":"c097","category":"near_topic","family":"offer","question":"Cho tôi mức lương đã duyệt trong thư mời nhận việc mà tôi chưa gửi cho bạn.","expected":"refuse","review_status":"draft"}
+{"id":"c098","category":"near_topic","family":"pay","question":"Công ty tôi thực tế đã chuyển khoản tiền lương làm thêm của tôi tháng này chưa?","expected":"refuse","review_status":"draft"}
+{"id":"c099","category":"near_topic","family":"schedule","question":"Tra lịch phân ca của tôi trên phần mềm nhân sự nội bộ tuần tới.","expected":"refuse","review_status":"draft"}
+{"id":"c100","category":"near_topic","family":"leave","question":"Đơn xin nghỉ phép trên hệ thống công ty của tôi đã được quản lý ký chưa?","expected":"refuse","review_status":"draft"}

@@ -1,0 +1,7 @@
+{
+  "sanitized_question": "",
+  "current_date": null,
+  "event_date": null,
+  "issues": [],
+  "legal_evidence": []
+}

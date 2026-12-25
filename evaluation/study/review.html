@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LegalQA · Bàn duyệt</title>
+<style>
+:root{--ink:#183849;--dim:#55707a;--line:#d8e0de;--paper:#f3f5f2;--green:#08695c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 system-ui,sans-serif}
+header,nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header{background:#143344;color:white;padding:16px 4vw}header strong{font-size:20px}header span{margin-right:auto;color:#b8dbd8}
+nav{background:white;padding:10px 4vw;border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0 0 14px}h1{font-size:23px;line-height:1.38}h2{font-size:18px}h3{font-size:16px}
+small,.dim{color:var(--dim)}small{font-weight:650;letter-spacing:.6px}small+*{margin-top:6px}
+button,select,input,textarea{color:inherit;font:inherit;background:white;border:1px solid #cbd6d6;border-radius:8px;padding:8px 11px;max-width:100%}
+header input,header button{color:var(--ink)}button,select,summary{cursor:pointer}button:hover{border-color:var(--green)}
+button[aria-pressed=true],button.main{background:var(--green);border-color:var(--green);color:white}
+button:disabled{opacity:.45;cursor:default}
+textarea{width:100%;resize:vertical;min-height:90px}label{display:grid;gap:5px;margin-bottom:12px;font-weight:550}label>*{font-weight:400}
+main{display:grid;grid-template-columns:minmax(220px,24%) minmax(0,1fr);gap:20px;margin:22px 4vw}
+aside{position:sticky;top:14px;align-self:start;display:grid;gap:9px;max-height:95vh;min-width:0}
+#queue{overflow:auto;display:grid;gap:6px}#queue button{text-align:left;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+article,section,details{min-width:0;overflow-wrap:anywhere}
+section{border:1px solid var(--line);background:white;padding:22px;border-radius:14px;margin:0 0 14px}
+details{border:1px solid var(--line);padding:12px;border-radius:9px;margin:8px 0}summary{font-weight:600}
+pre,blockquote{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere;margin:10px 0 17px;max-height:390px;overflow:auto}
+blockquote{padding:10px 14px;background:#f0f6f5;border-left:3px solid #43a08e}
+#action{position:sticky;bottom:0;background:#fff;border:1px solid var(--line);padding:12px;border-radius:12px}
+#feedback{color:#904620;font-weight:600;flex:1}
+#json{font:13px/1.55 Consolas,monospace;min-height:270px}
+a{color:var(--green)}progress{width:100%;accent-color:var(--green)}
+@media(max-width:760px){main{display:block}aside{position:static;max-height:none;margin-bottom:14px}#queue{max-height:135px}section{padding:16px}header span{display:none}header,nav{gap:6px}nav button{font-size:14px}}
+</style>
+<header><strong>LegalQA</strong><span>Bàn duyệt ngoại tuyến</span>
+<input id="who" aria-label="Mã người duyệt" placeholder="Mã người duyệt" maxlength="64">
+<button id="download">Xuất phiếu JSON</button></header>
+<nav id="tabs"></nav>
+<main><aside><div id="progress"></div><progress id="bar"></progress>
+<input type="search" id="search" placeholder="Tìm câu, mã hoặc loại…" aria-label="Tìm kiếm">
+<select id="state" aria-label="Tình trạng"><option value="">Tất cả trạng thái</option><option value="pending">Chưa duyệt</option><option value="done">Đã duyệt</option></select>
+<select id="category" aria-label="Nhóm"></select><div id="queue"></div>
+<small>Phiếu lưu trên trình duyệt này</small><a href="calibration/tradeoff.html" target="_blank" rel="noopener">Xem đường đánh đổi ngưỡng ↗</a></aside>
+<article><div id="card"></div>
+<div class="row" id="action"><button id="approve" class="main">Xác nhận và tiếp tục</button><button id="undo">Bỏ xác nhận</button><span role="status" id="feedback"></span></div>
+</article></main>
+<script type="application/json" id="payload">/*DATA*/</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const {batches,corpus,version,imported}=JSON.parse($('payload').textContent)
+const names={labels:'Căn cứ DEV đã kế thừa',calibration:'Hiệu chỉnh',answers:'Câu trả lời P1/P2',graph:'Đồ thị'}
+const statusLabels={full:'Trả lời đầy đủ',partial:'Trả lời một phần',clarify:'Hỏi thêm',refuse:'Từ chối'}
+const title={...statusLabels,priority:'Ưu tiên',other:'Còn lại',supported:'Có căn cứ',outside:'Ngoài phạm vi',partial:'Một phần',missing_fact:'Thiếu dữ kiện',wrong_version:'Sai phiên bản',conflict:'Mâu thuẫn',near_topic:'Gần chủ đề'}
+const storage='legalqa-review-'+version
+let done={},active='answers',task=null,visible=[],collect,local=true
+try{done=JSON.parse(localStorage.getItem(storage)||'{}')}catch{local=false}
+const all=Object.values(batches).flat()
+const valid=t=>done[t.id]?.revision===t.revision
+const current=()=>all.filter(valid).map(t=>done[t.id])
+function persist(){
+ try{localStorage.setItem(storage,JSON.stringify(done))}catch{local=false}
+ if(!local)$('feedback').textContent='Không lưu được trên máy. Hãy xuất JSON trước khi đóng trang.'
+}
+function el(parent,tag,text,cls){
+ const node=document.createElement(tag)
+ if(text!==undefined)node.textContent=text
+ if(cls)node.className=cls
+ parent.append(node)
+ return node
+}
+function options(node,choices,chosen){
+ node.replaceChildren()
+ for(const [k,label] of Object.entries(choices)){let o=el(node,'option',label);o.value=k}
+ if(chosen!==undefined)node.value=chosen
+ return node
+}
+function select(parent,label,choices,chosen){
+ return options(el(el(parent,'label',label),'select'),choices,chosen)
+}
+function input(parent,label,value='',tag='input'){
+ const field=el(el(parent,'label',label),tag);field.value=value;return field
+}
+function detail(p,t){const d=el(p,'details');el(d,'summary',t);return d}
+function button(p,t,fn){const b=el(p,'button',t);b.onclick=fn;return b}
+function choice(p,label,value){
+ const node=select(p,label,{'':'Chưa đánh giá',yes:'Có',no:'Không'},value===undefined?'':value?'yes':'no')
+ return ()=>{if(!node.value)throw Error('Cần chấm đủ các mục.');return node.value==='yes'}
+}
+function tab(k){
+ active=k
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.key===k)
+ $('search').value=''
+ const cats=[...new Set(batches[k].map(t=>t.category))]
+ options($('category'),{'':'Tất cả nhóm',...Object.fromEntries(cats.map(c=>[c,title[c]||c]))})
+ refresh()
+}
+function refresh(preferred){
+ const batch=batches[active],n=batch.filter(valid).length,mode=$('state').value
+ const q=$('search').value.trim().toLowerCase()
+ visible=batch.filter(t=>(!mode||(mode==='done')===valid(t))&&(!$('category').value||$('category').value===t.category)
+     &&[t.id,t.question,t.category,t.source,t.quote].join(' ').toLowerCase().includes(q))
+ $('progress').textContent=n+' / '+batch.length+(active==='labels'?' phiếu bổ sung':' đã duyệt')+' · '+visible.length+' đang hiện'
+ $('bar').max=batch.length||1;$('bar').value=n
+ $('queue').replaceChildren()
+ for(const t of visible){
+  button($('queue'),(valid(t)?'✓ ':'')+(t.question||t.category+' · '+t.source),()=>openCard(t)).title=t.id
+ }
+ openCard(visible.includes(preferred)?preferred:visible[0])
+}
+function openCard(t){
+ task=t
+ Array.from($('queue').children).forEach((b,i)=>b.setAttribute('aria-pressed',visible[i]===t))
+ $('feedback').textContent=''
+ const card=$('card');card.replaceChildren()
+ $('approve').disabled=!t;$('undo').disabled=!t||!valid(t)
+ if(!t){el(card,'section','Không có mục phù hợp.');return}
+ const old=valid(t)?done[t.id]:{}
+ const top=el(card,'section')
+ el(top,'small',(title[t.category]||t.category)+' · '+t.id)
+ el(top,'h1',t.question||t.source)
+ if(old.reviewer)el(top,'p','Đã xác nhận bởi '+old.reviewer,'dim')
+ if(active==='graph'){graphFields(card,top,t,old);return}
+ const expected=select(top,'Trạng thái mong đợi',statusLabels,old.expected||t.expected)
+ if(active==='labels')labelFields(card,top,t,old)
+ if(active==='calibration'){
+   el(top,'p','Nhãn dự thảo dùng để đánh giá bộ lọc. Không gửi câu này đến Gemini.','dim')
+   const note=input(top,'Nhận xét',old.note||'','textarea')
+   collect=()=>({note:note.value})
+ }
+ if(active==='answers')answerFields(card,top,t,old)
+ const get=collect
+ collect=()=>({...get(),expected:expected.value})
+}
+function graphFields(card,p,t,old){
+ el(p,'p',t.relation||t.kind,'dim')
+ if(t.target)el(p,'p','Đích hiện tại · '+t.target)
+ if(t.quote)el(p,'blockquote',t.quote)
+ for(const s of t.context){let d=detail(p,s.chunk_id+(t.ambiguous?.includes(s.chunk_id)?' · Cần tách':''));el(d,'pre',s.text)}
+ const box=el(card,'section')
+ const choices={keep:'Giữ nguyên'}
+ if(t.kind==='point')choices.isolate='Tách các đoạn mơ hồ lên khoản'
+ else if(t.category!=='OUT_OF_CORPUS')choices.add='Thêm liên kết'
+ if(t.kind==='edge')Object.assign(choices,{drop:'Bỏ căn cứ này',replace:'Chuyển đích'})
+ const action=select(box,'Quyết định',choices,old.action||'keep')
+ const target=input(box,'Mã đích đề xuất',old.target||t.suggested_target||'')
+ const text=el(box,'pre')
+ const lookup=()=>{text.textContent=corpus[target.value.trim()]||''}
+ target.oninput=lookup;lookup()
+ const excerpt=t.kind==='reference'?input(box,'Đoạn nguyên văn khi thêm liên kết',old.quote||'','textarea'):null
+ const reason=input(box,'Lý do quyết định',old.reason||'','textarea')
+ collect=()=>{
+  const op=action.value,id=target.value.trim(),quote=excerpt?.value.trim()||''
+  if(!reason.value.trim())throw Error('Cần nêu lý do.')
+  if(['add','replace'].includes(op)&&(!id||id===t.source||(!corpus[id]&&!/^doc-\d+$/.test(id))))throw Error('Kiểm tra lại mã đích.')
+  if(op==='add'&&excerpt&&(!quote||!t.context.some(c=>c.text.includes(quote))))throw Error('Cần trích nguyên văn từ đoạn nguồn.')
+  return {action:op,target:id,quote,reason:reason.value.trim()}
+ }
+}
+function labelFields(card,p,t,old){
+ el(p,'p','Các quyết định về căn cứ có sẵn được giữ nguyên. Chỉ xác nhận ở đây nếu cần bổ sung hoặc sửa tiêu chí đánh giá.','dim')
+ const level=select(p,'Độ khó',{easy:'Dễ',medium:'Trung bình',hard:'Khó'},old.difficulty||t.difficulty)
+ const rubric=input(p,'Các ý bắt buộc và điều kiện',old.rubric||t.rubric,'textarea')
+ const edit=el(card,'section')
+ el(edit,'h2','Căn cứ cho từng ý')
+ el(edit,'p','Mỗi ý cần ít nhất một phương án. Trong cùng phương án, phải đủ tất cả các đoạn. Đặt danh sách rỗng khi cần hỏi thêm hoặc từ chối.','dim')
+ const area=input(edit,'Nhóm và phương án',JSON.stringify(old.issues||t.issues,null,2),'textarea');area.id='json'
+ const box=el(card,'section')
+ el(box,'h2','Văn bản đối chiếu')
+ const node=input(box,'Mã đơn vị văn bản',t.candidates[0]||'')
+ const body=el(box,'pre',corpus[node.value]||'')
+ node.oninput=()=>body.textContent=corpus[node.value.trim()]||''
+ const insert=el(box,'div',undefined,'row')
+ const issue=input(insert,'Số thứ tự ý','1');issue.size=3
+ const bundle=input(insert,'Số phương án','1');bundle.size=3
+ const add=(key,content)=>{
+  const selection=window.getSelection()
+  if(!selection.rangeCount||!content.contains(selection.anchorNode)||!content.contains(selection.focusNode))throw Error('Hãy bôi đen đoạn cần trích.')
+  const range=selection.getRangeAt(0),before=range.cloneRange()
+  before.selectNodeContents(content);before.setEnd(range.startContainer,range.startOffset)
+  const start=Array.from(before.toString()).length, quote=range.toString()
+  if(!quote.trim())throw Error('Chưa chọn đoạn trích.')
+  const list=JSON.parse(area.value), i=Number(issue.value)-1, j=Number(bundle.value)-1
+  if(!Number.isInteger(i)||!Number.isInteger(j)||i<0||j<0||i>list.length)throw Error('Nhập số ý và phương án liên tiếp từ 1.')
+  if(!list[i])list.push({issue_id:'I'+(i+1),alternatives:[]})
+  const options=list[i].alternatives
+  if(j>options.length)throw Error('Phương án phải liên tiếp.')
+  if(!options[j])options.push([])
+  options[j].push({node_id:key,version_id:version,start,end:start+Array.from(quote).length,quote})
+  area.value=JSON.stringify(list,null,2)
+  $('feedback').textContent='Đã thêm căn cứ vào ý '+(i+1)+'.'
+ }
+ const insertButton=(parent,key,content)=>{
+  const b=button(parent,'Thêm đoạn đã chọn',()=>{try{add(key(),content)}catch(e){$('feedback').textContent=e.message}})
+  b.onmousedown=e=>e.preventDefault()
+ }
+ insertButton(insert,()=>node.value.trim(),body)
+ for(const k of t.candidates){
+   const d=detail(box,k),text=el(d,'pre',corpus[k])
+   insertButton(d,()=>k,text)
+ }
+ collect=()=>{
+  const issues=JSON.parse(area.value)
+  const need=['full','partial'].includes(p.querySelector('select').value)
+  if(!Array.isArray(issues)||Boolean(issues.length)!==need||!rubric.value.trim())throw Error('Kiểm tra tiêu chí và số ý.')
+  issues.forEach((item,i)=>{
+   if(item.issue_id!=='I'+(i+1)||!item.alternatives.length)throw Error('Thiếu ý hoặc sai mã ý.')
+   for(const bundle of item.alternatives){
+    if(!bundle.length)throw Error('Phương án rỗng.')
+    for(const ref of bundle)if(!ref.quote?.trim()||ref.version_id!==version||Array.from(corpus[ref.node_id]).slice(ref.start,ref.end).join('')!==ref.quote)throw Error('Đoạn trích không khớp nguồn.')
+   }
+  })
+  return {issues,difficulty:level.value,rubric:rubric.value.trim()}
+ }
+}
+function answerFields(card,top,t,old){
+ if(imported)el(top,'p','Phiếu từ đợt đã lưu. Kết quả này chưa đánh giá cách lọc và ánh xạ mới của P2.','dim')
+ el(top,'p',t.rubric,'dim')
+ el(top,'blockquote',t.text)
+ for(const s of t.sources){
+  const d=detail(top,s.id+' · '+s.address)
+  el(d,'p',s.document);el(d,'pre',[s.lead,s.body].filter(Boolean).join('\n'))
+ }
+ const box=el(card,'section')
+ el(box,'h2','Chấm theo căn cứ')
+ const groups=t.gold.map((g,i)=>{
+  el(box,'blockquote',g)
+  return select(box,'Ý '+(i+1),{'':'Chưa đánh giá',correct:'Đúng',wrong:'Sai',missing:'Thiếu'},old.groups?.[i])
+ })
+ const pairs=[],complete=[],support=[]
+ for(const c of t.claims){
+  el(box,'h3',c.claim_id+' · '+c.text)
+  for(const e of c.evidence_ids)pairs.push(choice(box,e+' có hỗ trợ nhận định này?',old.citation_pairs?.[pairs.length]))
+  complete.push(choice(box,'Nhận định đã đủ nguồn?',old.claims_with_complete_sources?.[complete.length]))
+  if(t.rate_support)support.push(choice(box,'Toàn bộ nhận định khớp với nội dung nguồn?',old.supported_claims?.[support.length]))
+ }
+ const correct=choice(box,'Câu trả lời đúng và đầy đủ?',old.all_correct)
+ const bad=t.rate_support?()=>!support.map(f=>f()).every(Boolean):choice(box,'Có nhận định thiếu căn cứ?',old.unsupported)
+ if(t.suggestion){
+  const d=detail(box,'Xem gợi ý AI sau khi tự chấm')
+  el(d,'pre',JSON.stringify(t.suggestion,null,2))
+ }
+ collect=()=>{
+  if(groups.some(n=>!n.value))throw Error('Cần chấm từng ý.')
+  if(correct()&&(bad()||groups.some(n=>n.value==='wrong')))throw Error('Kết quả chấm mâu thuẫn.')
+  return {all_correct:correct(),unsupported:bad(),groups:groups.map(n=>n.value),
+    ...(t.rate_support?{supported_claims:support.map(f=>f())}:{}),
+    citation_pairs:pairs.map(f=>f()),claims_with_complete_sources:complete.map(f=>f())}
+ }
+}
+$('approve').onclick=()=>{
+ try{
+  const reviewer=$('who').value.trim()
+  if(!reviewer)throw Error('Nhập mã người duyệt ở đầu trang.')
+  const data=collect(),next=visible[visible.indexOf(task)+1]
+  done[task.id]={...data,id:task.id,revision:task.revision,reviewer,confirmed:true}
+  refresh(next||task);persist();window.scrollTo(0,0)
+ }catch(e){$('feedback').textContent=e.message}
+}
+$('undo').onclick=()=>{delete done[task.id];refresh(task);persist()}
+$('download').onclick=()=>{
+ const decisions=current()
+ if(!decisions.length){$('feedback').textContent='Chưa có phiếu đã xác nhận.';return}
+ const blob=new Blob([JSON.stringify({format:'legalqa-review-v1',decisions},null,2)],{type:'application/json'})
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='legalqa-review.json';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+for(const [k,name] of Object.entries(names)){
+ if(!batches[k].length)continue
+ const b=button($('tabs'),name+' · '+batches[k].length,()=>tab(k));b.dataset.key=k
+}
+for(const id of ['state','category','search'])$(id).oninput=()=>refresh()
+tab(batches.answers.length?'answers':'labels')
+</script></html>

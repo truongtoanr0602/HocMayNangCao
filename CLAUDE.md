@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Hybrid KG–RAG assistant for Vietnamese labour law. Two Python packages exist today:
-`legal_preprocessing` (DOCX → structured JSONL chunks) and `legal_kg` (chunks → structural graph with
-citation edges, optional Neo4j load, node-embedding benchmark). Neither one calls an LLM: all extraction
-is rule-based and deterministic. Retrieval uses only the KG plus node embeddings (no BM25, no chunk
-embeddings, by project decision); the conversational answer layer is not implemented yet.
+Hybrid KG–RAG assistant for Vietnamese labour law. `legal_preprocessing` converts DOCX to
+structured JSONL chunks. `legal_kg` builds a structural graph, supports optional Neo4j loading
+and retrieves evidence with node embeddings and KG edges. Extraction is deterministic.
+The optional Gemini answer layer checks evidence, citations and privacy. Reviewers confirm
+pooling suggestions and questions from `evaluation/seeds_draft.py` before they enter the benchmark.
 READMEs, specs and plans are written in Vietnamese. Legal hierarchy terms: Phần (part), Chương (chapter),
 Mục (section), Điều (article), Khoản (clause), Điểm (point), Phụ lục (appendix).
 
@@ -32,12 +32,16 @@ python -m legal_kg.cli search --title "BLLĐ 2019"
 python -m legal_kg.embedding_text                     # -> output/kg/embedding_text/node_texts.jsonl
 python -m legal_kg.embedding_benchmark --model e5-small   # e5-base, bge-m3, vn-embedding, minilm; dev only
 python -m legal_kg.retrieval_eval                     # rescore saved runs -> comparison.md (bootstrap CI, thresholds)
+python -m legal_kg.ask "câu hỏi" --expect "Điều 113 Bộ luật Lao động 2019" --model e5-base vn-embedding --html output/kg/ask/query.html --open  # try any question; --html shows it on the KG tree, --cypher for Neo4j Browser (exploration, not evaluation); default model/pipeline come from evaluation/frozen_config.json (vn-embedding, p1)
 python -m legal_kg.relabel_runs --old <old dev.jsonl>  # after a label-only change: rehash dev runs, recompute metrics
-python -m legal_kg.kg_expansion --run output/kg/embedding_benchmark/e5-small   # P1-budget / P2 / router-P2 runs
-python evaluation/build_questions.py                  # regenerates evaluation/*.jsonl from SEEDS (+ pooling review)
+python -m legal_kg.kg_expansion --run output/kg/embedding_benchmark/e5-small   # P1-budget and one-hop P2
+python -m legal_kg.ask --pipeline p2 --dev-id q135
+python -m streamlit run app.py                       # chat demo (requirements-ui.txt); engine in legal_kg/chat.py
+python -m evaluation.study.p2_compare                # offline comparison on DEV
+python evaluation/build_questions.py                  # regenerates evaluation/*.jsonl from SEEDS + confirmed drafts (+ pooling review)
 # Full evaluation protocol (pooling, freeze, single test run): evaluation/README.md
 
-# Neo4j (needs NEO4J_PASSWORD in the *process* env; the Python CLI does not read .env)
+# Neo4j (legal_kg.cli reads NEO4J_* from .env in the repo root; a value already set in the shell wins)
 powershell -NoProfile -File scripts/start-neo4j.ps1 -OpenBrowser   # local Windows install
 docker compose up -d neo4j                                          # or Docker (separate database)
 python -m legal_kg.cli load
@@ -88,7 +92,9 @@ row with cells joined by ` | `) → `clean` → `parse` (builds the Điều/Kho�
   `structural-kg-v1` artifacts can still be read), the reference-rule version and the source rows.
   Neo4j keys every node on `(snapshot_id, id)`. Snapshots coexist and are never auto-deleted, so every
   query must filter by `snapshot_id`. `repository.py` validates labels and relationship types against an
-  allowlist, then loads the whole graph in a single transaction.
+  allowlist, then loads the whole graph in a single transaction. In Neo4j only, a Clause whose title repeats its
+  Points' text gets `title` = its own lead-in and `full_text` = the original (`own_text_titles`); the graph JSON
+  keeps the full title because embedding text and `graph_hash` depend on it.
 - `titles.TitleIndex` does exact lookup on normalized (accent- and case-insensitive) title, alias or document
   number.
 - `embedding_text.py` rebuilds full per-node body text from the cleaned blocks and spans (`--article-mode v2`
@@ -96,17 +102,22 @@ row with cells joined by ` | `) → `clean` → `parse` (builds the Điều/Kho�
   token windows and weighted-mean pooling (one vector per node), caches vectors per model and writes a *run*:
   `predictions.json` (ranked `top_nodes` per question) + `results.json`. Every pipeline writes this run format,
   and `retrieval_eval.py` is the single scorer (metrics, paired bootstrap CI, abstention threshold).
-  `kg_expansion.py` (P2: seeds + parent Article + one-hop REFERS_TO/GUIDES/DETAILS under a fixed node/char
-  budget) and `router.py` (explicit "Điều/Khoản/Điểm + document" addresses) consume dense runs.
+  `kg_expansion.py` keeps the one-hop baseline. The P2 CLI uses `ontology.py` and
+  `onto_reasoner.py` for fixed-depth inference from five seeds (default two hops).
+  `--p2-one-hop` selects the prior mapped baseline. R6 relies on the preserved review sample.
+  The TTL export describes the rules executed in Python.
+  `qa_retrieval.py` uses Text v1 for P1 and folds packed sources repeated verbatim in
+  another one (`context_builder.fold`; ranking unchanged). P2 uses Text v2, prunes weak branches and resolves
+  IDs to full Text v1 evidence with `p2_context.py`. `router.py` resolves explicit addresses for
+  `--expect`. `qa_answer.py` handles optional Gemini generation and verification.
 - Test split discipline: the benchmark and scorer refuse `evaluation/test.jsonl` unless
   `evaluation/frozen_config.json` (written by `evaluation/freeze_config.py` after dev decisions) matches its hash;
   question-file hashes are checked everywhere, so editing questions invalidates old runs.
   Benchmark `.npy`/`.npz` files are gitignored. `BAAI/bge-m3` is the one model loaded from `pytorch_model.bin`
   (weights_only); all others must have safetensors.
 
-**Legacy data:** `json_KG/` and `output/preprocessed/extraction_results*.jsonl` hold old LLM semantic
-extractions. The structural KG does not use them. `--allow-legacy-metadata` exists only for loading old
-snapshots.
+Historical experiments are kept separately under `output/kg/archives/` on this machine.
+`--allow-legacy-metadata` exists only for loading old snapshots.
 
 ## Conventions
 

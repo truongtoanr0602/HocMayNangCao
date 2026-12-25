@@ -1,7 +1,7 @@
 {
   "router": {
-    "direct_questions": 3,
-    "exact_primary_routes": 3,
+    "direct_questions": 8,
+    "exact_primary_routes": 7,
     "routed_non_direct": 0,
     "routes": {
       "q001": [],
@@ -29,10 +29,99 @@
       "q035": [],
       "q036": [],
       "q037": [],
-      "q039": []
+      "q039": [],
+      "q044": [],
+      "q045": [],
+      "q046": [],
+      "q048": [],
+      "q053": [],
+      "q054": [],
+      "q055": [],
+      "q056": [],
+      "q057": [],
+      "q059": [],
+      "q061": [],
+      "q063": [],
+      "q065": [],
+      "q067": [],
+      "q070": [],
+      "q071": [],
+      "q072": [],
+      "q073": [],
+      "q075": [],
+      "q076": [],
+      "q077": [],
+      "q078": [],
+      "q080": [],
+      "q081": [],
+      "q082": [],
+      "q084": [],
+      "q086": [],
+      "q092": [],
+      "q094": [],
+      "q096": [],
+      "q100": [],
+      "q102": [],
+      "q106": [],
+      "q108": [],
+      "q112": [],
+      "q113": [],
+      "q114": [],
+      "q118": [
+        "doc-03/chapter-II/article-3/clause-5"
+      ],
+      "q120": [
+        "doc-05/chapter-IV/section-2/article-32/clause-1"
+      ],
+      "q121": [
+        "doc-06/chapter-I/article-3/clause-2"
+      ],
+      "q122": [
+        "doc-08/chapter-I/article-6/clause-1"
+      ],
+      "q123": [
+        "doc-08/chapter-II/article-17/clause-3"
+      ],
+      "q125": [],
+      "q128": [],
+      "q129": [],
+      "q130": [],
+      "q131": [],
+      "q132": [],
+      "q135": [],
+      "q138": [],
+      "q139": [],
+      "q141": [],
+      "q143": [],
+      "q145": [],
+      "q147": [],
+      "q149": [],
+      "q151": [],
+      "q153": [],
+      "q155": [],
+      "q157": [],
+      "q159": [],
+      "q161": [],
+      "q163": [],
+      "q165": [],
+      "q167": [],
+      "q169": [],
+      "q171": [],
+      "q172": [],
+      "q173": [],
+      "q178": [],
+      "q182": [],
+      "q184": [],
+      "q186": [],
+      "q188": [],
+      "q191": [],
+      "q192": [],
+      "q193": [],
+      "q195": [],
+      "q197": []
     }
   },
-  "question_set_hash": "6f737bb26c6192197224ae15ac04f033afae64cde7190ff801bed480d4a6fe0a",
+  "question_set_hash": "b4e6054f5284575fb1d2f880b5ec1817c2db9f20f5050b3e15c24bb7b136d53e",
   "dense_run": "e5-base",
   "snapshot_id": "1d10ded4d2cfbf1b63efa639a7d8e36499eb0f99cf053e8ceefd3b1077b471c1",
   "graph_hash": "ca845a6b36a110807cac7881c688270721b74bc20a99410f121b26bdac85ee1f",
@@ -41,5 +130,359 @@
     "decay": 0.9,
     "max_nodes": 10,
     "max_chars": 12000
+  },
+  "khop": {
+    "khop-k0": {
+      "config": {
+        "k": 0,
+        "dedup": true,
+        "order": "score",
+        "max_fanout": 15,
+        "rel_weights": {}
+      },
+      "reachability": 0.6576576576576577,
+      "evidence_groups": 111,
+      "kept_evidence_by_hop": {
+        "0": 143,
+        "dense": 22
+      },
+      "supporting_relations": {},
+      "graph_nodes_mean": 5.0,
+      "latency_ms": {
+        "p50": 0.12519999927462777,
+        "p95": 0.15179999991232762
+      }
+    },
+    "khop-k1": {
+      "config": {
+        "k": 1,
+        "dedup": true,
+        "order": "score",
+        "max_fanout": 15,
+        "rel_weights": {}
+      },
+      "reachability": 0.7477477477477478,
+      "evidence_groups": 111,
+      "kept_evidence_by_hop": {
+        "0": 143,
+        "1": 28,
+        "dense": 7
+      },
+      "supporting_relations": {
+        "PARENT_ARTICLE:up": 33,
+        "REFERS_TO:in": 3,
+        "REFERS_TO:out": 12
+      },
+      "graph_nodes_mean": 10.747474747474747,
+      "latency_ms": {
+        "p50": 0.21850000030099181,
+        "p95": 0.370699999621138
+      }
+    },
+    "khop-k2": {
+      "config": {
+        "k": 2,
+        "dedup": true,
+        "order": "score",
+        "max_fanout": 15,
+        "rel_weights": {}
+      },
+      "reachability": 0.8108108108108109,
+      "evidence_groups": 111,
+      "kept_evidence_by_hop": {
+        "0": 143,
+        "1": 28,
+        "2": 5,
+        "dense": 2
+      },
+      "supporting_relations": {
+        "PARENT_ARTICLE:up": 36,
+        "REFERS_TO:in": 5,
+        "REFERS_TO:out": 16
+      },
+      "graph_nodes_mean": 22.353535353535353,
+      "latency_ms": {
+        "p50": 0.19720000000233995,
+        "p95": 0.42329999996582046
+      }
+    },
+    "khop-k3": {
+      "config": {
+        "k": 3,
+        "dedup": true,
+        "order": "score",
+        "max_fanout": 15,
+        "rel_weights": {}
+      },
+      "reachability": 0.8378378378378378,
+      "evidence_groups": 111,
+      "kept_evidence_by_hop": {
+        "0": 143,
+        "1": 28,
+        "2": 5,
+        "dense": 2
+      },
+      "supporting_relations": {
+        "PARENT_ARTICLE:up": 36,
+        "REFERS_TO:in": 5,
+        "REFERS_TO:out": 16
+      },
+      "graph_nodes_mean": 36.656565656565654,
+      "latency_ms": {
+        "p50": 0.2044000002570101,
+        "p95": 0.40129999979399145
+      }
+    },
+    "khop-k2-nodedup": {
+      "config": {
+        "k": 2,
+        "dedup": false,
+        "order": "score",
+        "max_fanout": 15,
+        "rel_weights": {}
+      },
+      "reachability": 0.8108108108108109,
+      "evidence_groups": 111,
+      "kept_evidence_by_hop": {
+        "0": 143,
+        "1": 28,
+        "2": 5,
+        "dense": 2
+      },
+      "supporting_relations": {
+        "PARENT_ARTICLE:up": 36,
+        "REFERS_TO:in": 5,
+        "REFERS_TO:out": 16
+      },
+      "graph_nodes_mean": 27.32323232323232,
+      "latency_ms": {
+        "p50": 0.1875000007203198,
+        "p95": 0.3566999994291109
+      }
+    },
+    "khop-k2-bfs": {
+      "config": {
+        "k": 2,
+        "dedup": true,
+        "order": "bfs",
+        "max_fanout": 15,
+        "rel_weights": {}
+      },
+      "reachability": 0.8108108108108109,
+      "evidence_groups": 111,
+      "kept_evidence_by_hop": {
+        "0": 143,
+        "1": 28,
+        "2": 5,
+        "dense": 2
+      },
+      "supporting_relations": {
+        "PARENT_ARTICLE:up": 36,
+        "REFERS_TO:in": 5,
+        "REFERS_TO:out": 16
+      },
+      "graph_nodes_mean": 22.353535353535353,
+      "latency_ms": {
+        "p50": 0.1604999997653067,
+        "p95": 0.21800000013172394
+      }
+    },
+    "merged_duplicate_neighbours": 522
+  },
+  "onto": {
+    "ontology_version": "legal-onto-v1",
+    "title_match_review": {
+      "enabled": true,
+      "reviewed": 50,
+      "precision": 1.0,
+      "reason": "đạt"
+    },
+    "title_rule_enabled": true,
+    "derived_edges": 171,
+    "onto": {
+      "config": {
+        "merge": true,
+        "uniform": false,
+        "title_rule": true,
+        "k": 2,
+        "max_fanout": 15,
+        "ontology_version": "legal-onto-v1",
+        "rule_weights": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2b": 1.0,
+          "R2c": 1.0,
+          "R3": 0.9,
+          "R4": 0.7,
+          "R5": 0.9,
+          "R6": 0.7
+        }
+      },
+      "reachability": 0.8288288288288288,
+      "evidence_groups": 111,
+      "kept_evidence_by_hop": {
+        "0": 143,
+        "1": 10,
+        "2": 3,
+        "dense": 9
+      },
+      "supporting_relations": {
+        "R1": 9,
+        "R3": 10,
+        "R4": 2
+      },
+      "graph_nodes_mean": 22.68686868686869,
+      "latency_ms": {
+        "p50": 0.427700000727782,
+        "p95": 1.4130999998087646
+      },
+      "kept_nodes_by_rule": {
+        "R1": 28,
+        "R2": 3,
+        "R2c": 3,
+        "R3": 20,
+        "R4": 49
+      }
+    },
+    "onto-nomerge": {
+      "config": {
+        "merge": false,
+        "uniform": false,
+        "title_rule": true,
+        "k": 2,
+        "max_fanout": 15,
+        "ontology_version": "legal-onto-v1",
+        "rule_weights": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2b": 1.0,
+          "R2c": 1.0,
+          "R3": 0.9,
+          "R4": 0.7,
+          "R5": 0.9,
+          "R6": 0.7
+        }
+      },
+      "reachability": 0.8288288288288288,
+      "evidence_groups": 111,
+      "kept_evidence_by_hop": {
+        "0": 143,
+        "1": 29,
+        "2": 6,
+        "dense": 2
+      },
+      "supporting_relations": {
+        "R1": 37,
+        "R3": 18,
+        "R4": 3,
+        "R5": 2,
+        "R6": 6
+      },
+      "graph_nodes_mean": 22.68686868686869,
+      "latency_ms": {
+        "p50": 0.2012999993894482,
+        "p95": 0.3631999998106039
+      },
+      "kept_nodes_by_rule": {
+        "R1": 94,
+        "R2": 17,
+        "R2b": 11,
+        "R2c": 8,
+        "R3": 118,
+        "R4": 115,
+        "R5": 5,
+        "R6": 15
+      }
+    },
+    "onto-uniform": {
+      "config": {
+        "merge": true,
+        "uniform": true,
+        "title_rule": true,
+        "k": 2,
+        "max_fanout": 15,
+        "ontology_version": "legal-onto-v1",
+        "rule_weights": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2b": 1.0,
+          "R2c": 1.0,
+          "R3": 1.0,
+          "R4": 1.0,
+          "R5": 1.0,
+          "R6": 1.0
+        }
+      },
+      "reachability": 0.8288288288288288,
+      "evidence_groups": 111,
+      "kept_evidence_by_hop": {
+        "0": 143,
+        "1": 10,
+        "2": 3,
+        "dense": 9
+      },
+      "supporting_relations": {
+        "R1": 9,
+        "R3": 10,
+        "R4": 2
+      },
+      "graph_nodes_mean": 22.626262626262626,
+      "latency_ms": {
+        "p50": 0.20430000040505547,
+        "p95": 0.3521999997246894
+      },
+      "kept_nodes_by_rule": {
+        "R1": 26,
+        "R2": 3,
+        "R2c": 2,
+        "R3": 19,
+        "R4": 53
+      }
+    },
+    "onto-notitle": {
+      "config": {
+        "merge": true,
+        "uniform": false,
+        "title_rule": false,
+        "k": 2,
+        "max_fanout": 15,
+        "ontology_version": "legal-onto-v1",
+        "rule_weights": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2b": 1.0,
+          "R2c": 1.0,
+          "R3": 0.9,
+          "R4": 0.7,
+          "R5": 0.9,
+          "R6": 0.7
+        }
+      },
+      "reachability": 0.8018018018018018,
+      "evidence_groups": 111,
+      "kept_evidence_by_hop": {
+        "0": 143,
+        "1": 10,
+        "2": 3,
+        "dense": 9
+      },
+      "supporting_relations": {
+        "R1": 9,
+        "R3": 10,
+        "R4": 2
+      },
+      "graph_nodes_mean": 21.86868686868687,
+      "latency_ms": {
+        "p50": 0.39789999937056564,
+        "p95": 1.3822000000800472
+      },
+      "kept_nodes_by_rule": {
+        "R1": 28,
+        "R2": 3,
+        "R2c": 3,
+        "R3": 20,
+        "R4": 49
+      }
+    }
   }
 }

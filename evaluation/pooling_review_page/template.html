@@ -138,6 +138,7 @@ textarea { width: 100%; min-height: 38px; border: 1px solid var(--line); border-
       <span class="meta" id="who"></span>
       <button class="btn draft" id="draft-all" type="button" hidden>Tạo nháp cho mọi câu chưa có</button>
       <button class="btn" id="draft-stop" type="button" hidden>Dừng tạo nháp</button>
+      <span class="meta" id="draft-hint" hidden>Tài khoản này chưa gọi được Claude từ trang (thường gặp với tài khoản khách ngoài tổ chức của chủ trang). Nháp do người khác tạo vẫn hiện ở đây và bạn vẫn xác nhận được.</span>
       <button class="btn" id="export" type="button">Tải kết quả (.json)</button>
     </div>
   </header>
@@ -582,6 +583,7 @@ textarea { width: 100%; min-height: 38px; border: 1px solid var(--line); border-
     }
     try { sample = await use("sample"); } catch (e) { sample = null; }
     $("draft-all").hidden = !sample;
+    $("draft-hint").hidden = !!sample;
     try { db = await use("db"); } catch (e) { db = null; }
     if (!db) {
       clearTimeout(timer); canWrite = false;

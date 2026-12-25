@@ -1,15 +1,18 @@
 # Bộ câu hỏi đánh giá embedding node — nhãn v2 (đã duyệt pooling)
 
+Để đánh giá **P1 và P2 hiện tại**, xem [hướng dẫn đánh giá ngoại tuyến](study/README.md).
+Quy trình dưới đây ghi lại cách xây bộ nhãn và đo truy xuất. Các kết quả thử nghiệm cũ đã dùng khi duyệt vẫn được tính trong lịch sử nhãn. Không cần duyệt lại khi chạy P1/P2.
+
 ## Phạm vi
 
-40 câu hỏi viết dựa trên corpus cố định gồm 8 văn bản, không phải bộ tư vấn pháp luật hiện hành. Câu hỏi và nhãn gốc do nhóm viết, không dùng LLM. Riêng bước duyệt pooling, Claude được dùng để **soạn nháp gợi ý**: nháp không bao giờ tự thành nhãn; một dòng chỉ thành nhãn khi có người tự quyết định hoặc bấm xác nhận nháp, và mỗi nhãn ghi `label_source` (`human` / `draft_confirmed`). `summary.json` báo số nhãn theo nguồn và số lần người quyết định khác nháp; báo cáo phải nêu rõ cách gán nhãn này. Không thay đổi graph hay Neo4j.
+197 câu hỏi (dev 99, test 98) viết dựa trên corpus cố định gồm 8 văn bản, không phải bộ tư vấn pháp luật hiện hành. 158 câu và nhãn gốc của chúng do nhóm viết; 39 câu do Claude soạn nháp và chỉ vào bộ khi người duyệt xác nhận (`question_source = llm_draft_confirmed`, xem E0b). Riêng bước duyệt pooling, Claude được dùng để **soạn nháp gợi ý**: nháp không bao giờ tự thành nhãn; một dòng chỉ thành nhãn khi có người tự quyết định hoặc bấm xác nhận nháp, và mỗi nhãn ghi `label_source` (`human` / `draft_confirmed`). `summary.json` báo số nhãn theo nguồn và số lần người quyết định khác nháp; báo cáo phải nêu rõ cách gán nhãn này. Không thay đổi graph hay Neo4j.
 
 | Loại câu | Số lượng |
 |---|---:|
-| Diễn đạt tự nhiên | 26 |
-| Tra cứu Điều/Khoản/Điểm trực tiếp | 6 |
-| Cần nhiều nhóm bằng chứng | 4 |
-| Không thể trả lời từ corpus | 4 |
+| Diễn đạt tự nhiên | 113 |
+| Tra cứu Điều/Khoản/Điểm trực tiếp | 14 |
+| Cần nhiều nhóm bằng chứng | 42 |
+| Không thể trả lời từ corpus | 28 |
 
 Development: 20 câu. Test: 20 câu. Các câu dùng cùng Điều được giữ cùng tập; câu nhiều Điều được xét toàn bộ các Điều liên quan. Cả hai tập truy xuất trên cùng graph: đây là đánh giá câu hỏi mới trên corpus cố định, không phải đánh giá tổng quát hóa sang văn bản chưa thấy.
 
@@ -51,7 +54,7 @@ Các câu không trả lời được gồm thiếu dữ liệu nghiệp vụ/c�
 
 ## Giới hạn và bước duyệt
 
-Đây là bộ nhỏ, được viết sau khi đọc văn bản, chưa đại diện cho toàn bộ phân bố câu hỏi người dùng. Số câu giữa các văn bản chưa cân bằng, đặc biệt Nghị định 12/2022 mới xuất hiện trong một câu multi. Một số câu trong cùng Điều có từ ngữ gần nhau; đã giữ cùng split để giảm rò rỉ. Nhãn v2 đã pooling top-10 của 5 bộ truy xuất (4 model chung môi trường + minilm) cho cả 40 câu: duyệt 801 dòng, thêm 32 node đúng; bằng chứng đúng nằm ngoài mọi top-10 vẫn có thể bị bỏ sót.
+Bộ câu được viết sau khi đọc văn bản, chưa đại diện cho toàn bộ phân bố câu hỏi người dùng. Số câu giữa các văn bản chưa cân bằng: bằng chứng chính nằm nhiều ở Luật BHXH 2024 (58 nhóm), BLLĐ 2019 (46), NĐ 145/2020 (43) và NĐ 12/2022 (36), ít ở NĐ 158/2025 (16), NĐ 135/2020 (8), TT 10/2020 (6) và NĐ 293/2025 (6). Một số câu trong cùng Điều có từ ngữ gần nhau; đã giữ cùng split để giảm rò rỉ. Nhãn v2 đã pooling top-10 của 4 model chung môi trường cho cả 197 câu (40 câu đầu có thêm minilm; dev có thêm pool của `khop-k2`/`khop-k3`/`onto-nomerge`): duyệt 4359 dòng, 123 node đúng được thêm (146 dòng do người tự quyết, 4213 dòng người xác nhận nháp Claude, người quyết khác nháp 3/4233 lần); bằng chứng đúng nằm ngoài mọi top-10 vẫn có thể bị bỏ sót. Kết quả và lịch sử hai lần chạy test: `output/kg/embedding_benchmark/REPORT.md`.
 
 Trước khi công bố kết quả: duyệt questions_review.md, thêm bằng chứng thay thế có căn cứ, chốt phiên bản, sau đó chỉ điều chỉnh trên development. Nếu thay corpus/embedding_text phải kiểm tra lại toàn bộ nhãn và hash.
 
@@ -61,12 +64,14 @@ Phạm vi: chỉ KG + embedding node Điều/Khoản/Điểm; không BM25, khôn
 
 | Bước | Lệnh | Ghi chú |
 |---|---|---|
+| E0b. Câu nháp do LLM soạn | sửa `status` trong `evaluation/seeds_draft.py` rồi `python evaluation/build_questions.py` | Claude soạn khoảng 40 câu nháp (multi Luật + văn bản hướng dẫn, câu xử phạt NĐ 12, câu cần đọc Điều cha/viện dẫn, câu không trả lời được). Câu nháp **không phải nhãn**: chỉ câu được người duyệt đặt `confirmed` mới vào bộ đánh giá, được thêm sau mọi câu của nhóm (ID cũ giữ nguyên), có `question_source = llm_draft_confirmed`; `retrieval_eval` báo riêng theo nguồn. Người duyệt sửa câu hỏi, bằng chứng, split hoặc rubric nếu sai rồi mới xác nhận. Câu mới có nhãn v1 cho đến khi qua pooling (E2); `freeze_config` cần mọi câu đạt v2 |
 | E0. Biên soạn ~120 câu | sửa `SEEDS`, rồi `python evaluation/build_questions.py --enforce-composition` | Cơ cấu 70 natural / 15 direct / 20 multi / 15 unanswerable, ≥ 10 câu bằng chứng trong bảng/Phụ lục (cờ tự gắn), dev/test chia đều theo nhóm Điều |
-| E1. Encode + chạy dev | Khuyến nghị GPU: mở `evaluation/colab_encode.ipynb` trên Colab (T4), upload `colab_bundle.zip`, tải `colab_results.zip` về và giải nén vào thư mục gốc. Trên CPU: `python -m legal_kg.embedding_benchmark --model <key> --threads 8` với key `e5-small`, `e5-base`, `bge-m3`, `vn-embedding` | Mọi model phải encode trong cùng môi trường (thiết bị nằm trong cache key, float32, tắt TF32); notebook chạy luôn text v2 và pool dev/test. Vector node được cache; đổi câu hỏi chỉ encode lại câu hỏi |
+| E1. Encode + chạy dev | Khuyến nghị GPU: `python evaluation/build_encode_bundle.py` (kiểm tra snapshot và hash câu hỏi so với `summary.json`, ghi `colab_bundle.zip`), rồi mở `evaluation/colab_encode.ipynb` trên Colab (T4), upload `colab_bundle.zip`, tải `colab_results.zip` về và giải nén vào thư mục gốc. Trên CPU: `python -m legal_kg.embedding_benchmark --model <key> --threads 8` với key `e5-small`, `e5-base`, `bge-m3`, `vn-embedding` | Mọi model phải encode trong cùng môi trường (thiết bị nằm trong cache key, float32, tắt TF32); notebook chạy luôn text v2 và pool dev/test. Vector node được cache; đổi câu hỏi chỉ encode lại câu hỏi |
 | E2. Pooling mù | `--pool-only --questions evaluation/dev.jsonl` và `--pool-only --questions evaluation/test.jsonl` cho mỗi model, rồi `python evaluation/pool_candidates.py output/kg/embedding_benchmark/pool/*/*/pool.json` và `python evaluation/build_pooling_page.py` | Nhóm duyệt trên trang dùng chung [Duyệt nhãn pooling](https://claude.ai/artifact/NiV9WdBgPurnibuLnUTxTT) (sinh từ `evaluation/pooling_review_page/`); quyết định lưu chung. Bấm "Tạo nháp cho mọi câu chưa có" để Claude soạn gợi ý (collection `drafts`, prompt trong `draft.js`, ghi model đã trả lời); người duyệt xác nhận hoặc sửa từng dòng, hoặc xác nhận hàng loạt các nháp "không liên quan" của một câu sau khi đọc lướt. Đưa về repo: `python evaluation/import_pooling_decisions.py <file tải từ trang hoặc bản đọc từ kho>`, rồi `build_questions.py` → `label_version` = v2 khi duyệt hết; sau đó `python -m legal_kg.relabel_runs --old <dev.jsonl cũ>` gắn các run dev sang nhãn mới (chỉ khi chỉ trường nhãn thay đổi) và chạy lại `retrieval_eval`. Câu bị báo "cần sửa" giữ ở trạng thái chờ đến khi sửa `SEEDS` |
 | E3. Chọn model M | `python -m legal_kg.retrieval_eval` | Recall nhóm @5, CI 95% paired bootstrap; chênh trong CI → chọn model nhẹ/nhanh hơn |
 | E4. Text Điều v2 | `python -m legal_kg.embedding_text --article-mode v2`, rồi benchmark M với `--corpus output/kg/embedding_text_v2/node_texts.jsonl --output output/kg/embedding_benchmark/text-v2` | So v1/v2 bằng `retrieval_eval --runs …` |
-| E5. P2 + router | `python -m legal_kg.kg_expansion --run output/kg/embedding_benchmark/<M>` | Sinh `p1-budget`, `p2`, `router-p2` cùng ngân sách 10 node / 12.000 ký tự |
+| E5. So sánh truy xuất | `python -m legal_kg.kg_expansion --run output/kg/embedding_benchmark/<M>` | Sinh `p1-budget` và `p2` trên cùng phiên bản văn bản, tối đa 10 nút và 12.000 ký tự |
+| E5b. Đo nguồn sau khi ánh xạ | `python -m evaluation.study.p2_compare` | Đo nguồn trên DEV với P2 một bước và P2 dùng ontology 1–3 bước, tỉa nhánh và lấy toàn văn Text v1 |
 | E6. Ngưỡng từ chối | có sẵn trong báo cáo `retrieval_eval` | Chọn trên dev: từ chối nhầm ≤ 10% |
 | E7. Chốt | `python evaluation/freeze_config.py --selected-model … --models … --text-version … --pipeline … --comparisons … --rationale "…"` | Cần nhãn v2; ghi `evaluation/frozen_config.json` |
 | E8. Test một lần | `python evaluation/build_colab_bundle.py` → mở `evaluation/colab_test.ipynb` trên Colab T4, upload `colab_test_bundle.zip`, tải `colab_test_results.zip` về và giải nén vào thư mục gốc (benchmark chạy với `--questions evaluation/test.jsonl --require-cache`: revision model ghim theo file chốt, vector node dùng lại đúng bản dev); `python -m legal_kg.kg_expansion --run output/kg/embedding_benchmark/test/<model> --questions evaluation/test.jsonl`; rồi `retrieval_eval --questions evaluation/test.jsonl --frozen-config evaluation/frozen_config.json --runs …` | Bị chặn nếu chưa chốt hoặc hash không khớp; số lần chạy test ghi trong `output/kg/embedding_benchmark/test/test_runs.json` |

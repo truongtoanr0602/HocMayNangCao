@@ -61,8 +61,73 @@ def question_scores(question: dict, ranking: list[str], ks=KS) -> dict:
     return {"by_k": by_k, "reciprocal_rank": reciprocal}
 
 
+def passage_matches(item, requirement):
+    """Match the same legal path and literal excerpt, not just a metadata hit."""
+    node = requirement["node_id"]
+    version = requirement.get("version_id", item["version_id"])
+    quote = requirement["quote"]
+    return bool(quote and version == item["version_id"]
+                and (node == item["node_id"] or node.startswith(item["node_id"] + "/"))
+                and quote in item["body"])
+
+
+def issue_coverage(issues, items):
+    """For each issue require a whole alternative, e.g. (A and B) or C."""
+    return {issue["issue_id"]: any(
+        bool(option) and all(any(passage_matches(p, req) for p in items) for req in option)
+        for option in issue["alternatives"]) for issue in issues}
+
+
+def context_groups(question, items):
+    issues = []
+    for i, group in enumerate(question["evidence_groups"]):
+        pooled = {a["node_id"]: a["evidence_quote"] for a in group.get("pooled_additions", [])}
+        alternatives = [[{"node_id": n, "version_id": question["snapshot_id"],
+                          "quote": pooled.get(n, group["evidence_quote"])}]
+                        for n in group["acceptable_node_ids"]]
+        issues.append({"issue_id": i, "alternatives": alternatives})
+    return {i for i, hit in issue_coverage(issues, items).items() if hit}
+
+
+def stage_hits(question, result):
+    groups = question["evidence_groups"]
+    stages = {key: result[key] for key in ("dense_top", "union", "candidates")}
+    stages.update(before5=result["ranking"][:5], before10=result["ranking"][:10],
+                  budget5=[n["node_id"] for n in result["top_nodes"][:5]],
+                  budget10=[n["node_id"] for n in result["top_nodes"]])
+    hits = {k: {i for i, g in enumerate(groups) if set(v).intersection(g["acceptable_node_ids"])}
+            for k, v in stages.items()}
+    hits["context"] = context_groups(question, result["context"]["items"])
+    return hits
+
+
+def is_cross_document(question: dict) -> bool:
+    """Evidence groups whose primary nodes lie in two or more documents (e.g. a Law and its guiding Decree).
+
+    Derived from the labels, not stored, so it never changes the question-set hash.
+    """
+    return len({g["primary_node_id"].split("/")[0] for g in question.get("evidence_groups", [])}) >= 2
+
+
 def _mean(values):
     return sum(values) / len(values)
+
+
+def node_scores(question, ranking, k):
+    """Binary node relevance. Missing slots and repeated IDs receive zero gain."""
+    if k < 1:
+        raise ValueError("K must be positive")
+    relevant = {n for g in question["evidence_groups"] for n in g["acceptable_node_ids"]}
+    if not relevant:
+        raise ValueError("Missing relevance labels")
+    weights = [1 / math.log2(i + 2) for i in range(k)]
+    remaining = relevant.copy()
+    gain = 0.0
+    for weight, node in zip(weights, ranking):
+        if node in remaining:
+            gain += weight
+            remaining.remove(node)
+    return (len(relevant) - len(remaining)) / k, gain / sum(weights[:len(relevant)])
 
 
 def evaluate(questions: list[dict], rankings: dict[str, list[str]], ks=KS) -> dict:
@@ -75,7 +140,10 @@ def evaluate(questions: list[dict], rankings: dict[str, list[str]], ks=KS) -> di
               "unanswerable_questions": len(questions) - len(answerable), "by_k": {}}
     for k in ks:
         rows = [s["by_k"][str(k)] for s in scored]
+        precision, ndcg = zip(*(node_scores(q, rankings[q["question_id"]], k) for q in answerable))
         output["by_k"][str(k)] = {
+            "precision_macro": _mean(precision),
+            "ndcg_macro": _mean(ndcg),
             "group_recall_macro": _mean([r["group_recall"] for r in rows]),
             "primary_group_recall_macro": _mean([r["primary_recall"] for r in rows]),
             "all_groups_hit_rate": _mean([r["all_groups"] for r in rows]),
@@ -183,6 +251,8 @@ def compare(questions: list[dict], runs: list[dict], *, metric=PRIMARY_METRIC,
         raise ValueError("Run names must be unique")
     kinds = sorted({q["type"] for q in questions if q["answerable"]})
     flagged = [q for q in questions if q["answerable"] and q.get("evidence_in_table_or_appendix")]
+    cross = [q for q in questions if q["answerable"] and is_cross_document(q)]
+    sources = sorted({q.get("question_source", "team") for q in questions if q["answerable"]})
     report = {"question_set_hash": fingerprint(questions), "question_count": len(questions),
               "splits": sorted({q.get("split") for q in questions}), "primary_metric": list(metric),
               "runs": {}, "pairwise": []}
@@ -199,6 +269,9 @@ def compare(questions: list[dict], runs: list[dict], *, metric=PRIMARY_METRIC,
             "path": run["path"], "metrics": evaluate(questions, rankings),
             "by_type": {kind: evaluate([q for q in questions if q["type"] == kind], rankings) for kind in kinds},
             "table_or_appendix": evaluate(flagged, rankings) if flagged else None,
+            "cross_document": evaluate(cross, rankings) if cross else None,
+            "by_source": ({source: evaluate([q for q in questions if q.get("question_source", "team") == source], rankings)
+                           for source in sources} if len(sources) > 1 else None),
             "per_question": values[run["name"]], "abstention": abstention,
             "manifest": ({k: run["meta"]["manifest"].get(k) for k in
                           ("window_count", "multiwindow_nodes", "max_content_tokens", "peak_rss_mb",
@@ -252,6 +325,20 @@ def render_markdown(report: dict, questions: list[dict], title: str) -> str:
             m = run["table_or_appendix"]
             lines.append(f"| {run_name} | {m['answerable_questions']} | {_fmt(m['by_k']['5']['group_recall_macro'])} | "
                          f"{_fmt(m['by_k']['5']['primary_group_recall_macro'])} |")
+    if any(run.get("cross_document") for run in report["runs"].values()):
+        lines += ["", "## Câu cần bằng chứng từ ≥ 2 văn bản", "",
+                  "| Cấu hình | Số câu | Recall nhóm @5 | Đủ mọi nhóm @5 |", "|---|---:|---:|---:|"]
+        for run_name, run in report["runs"].items():
+            m = run["cross_document"]
+            lines.append(f"| {run_name} | {m['answerable_questions']} | {_fmt(m['by_k']['5']['group_recall_macro'])} | "
+                         f"{_fmt(m['by_k']['5']['all_groups_hit_rate'])} |")
+    if any(run.get("by_source") for run in report["runs"].values()):
+        lines += ["", "## Theo nguồn câu hỏi (team / nháp LLM đã duyệt)", "",
+                  "| Cấu hình | Nguồn | Số câu | Recall nhóm @5 | Đủ mọi nhóm @5 |", "|---|---|---:|---:|---:|"]
+        for run_name, run in report["runs"].items():
+            for source, m in (run.get("by_source") or {}).items():
+                lines.append(f"| {run_name} | {source} | {m['answerable_questions']} | "
+                             f"{_fmt(m['by_k']['5']['group_recall_macro'])} | {_fmt(m['by_k']['5']['all_groups_hit_rate'])} |")
     lines += ["", "## Từ chối trả lời theo điểm top-1", "",
               "Từ chối khi cosine top-1 < ngưỡng. Ngưỡng chọn trên dev: tối đa hóa từ chối đúng với ràng buộc "
               "từ chối nhầm câu có đáp án ≤ giới hạn; `—` nghĩa là không từ chối.", "",

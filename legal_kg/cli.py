@@ -33,10 +33,30 @@ def _read_graph(path: Path) -> GraphPayload:
     return GraphPayload.from_dict(json.loads(path.read_text(encoding="utf-8-sig")))
 
 
+def load_neo4j_env(path: Path = Path(".env")) -> None:
+    """Fill missing NEO4J_* settings from a dotenv file; values already in the process env win.
+
+    Only NEO4J_* keys are read, so other secrets in the file never enter this process.
+    """
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = (part.strip() for part in line.split("=", 1))
+        if key.startswith("export "):
+            key = key[len("export "):].strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        if key.startswith("NEO4J_") and value:
+            os.environ.setdefault(key, value)
+
+
 def _connect(args):
     password = os.environ.get("NEO4J_PASSWORD", "")
     if not password:
-        raise ValueError("Set NEO4J_PASSWORD in the process environment before connecting")
+        raise ValueError("Set NEO4J_PASSWORD in .env (repo root) or in the process environment")
     try:
         from neo4j import GraphDatabase
     except ImportError as exc:
@@ -69,20 +89,21 @@ def _run_vectors(run: Path) -> dict:
             "ids": config["candidate_ids"], "vectors": vectors}
 
 
-def check_ann(driver, run: Path, *, database: str, k: int = 10, overfetch: int = 10) -> dict:
+def check_ann(driver, run: Path, *, database: str, k: int = 10, overfetch: int = 10, model_key=None) -> dict:
     """Overlap@k between Neo4j ANN and the run's exact offline cosine ranking, per question."""
     info = _run_vectors(run)
+    model_key = model_key or info["model_key"]
     query_ids = json.loads((run / "query_ids.json").read_text(encoding="utf-8"))
     queries = info["np"].load(run / "query_vectors.npy", allow_pickle=False)
     offline = {p["question_id"]: [n["node_id"] for n in p["top_nodes"][:k]]
                for p in json.loads((run / "predictions.json").read_text(encoding="utf-8"))}
     overlaps = {}
     for question_id, vector in zip(query_ids, queries):
-        ann = [hit["id"] for hit in vector_search(driver, info["snapshot_id"], info["model_key"], vector, k,
+        ann = [hit["id"] for hit in vector_search(driver, info["snapshot_id"], model_key, vector, k,
                                                   database=database, overfetch=overfetch)]
         overlaps[question_id] = len(set(ann) & set(offline[question_id])) / k
     mean = sum(overlaps.values()) / len(overlaps)
-    return {"model_key": info["model_key"], "snapshot_id": info["snapshot_id"], "k": k, "overfetch": overfetch,
+    return {"model_key": model_key, "snapshot_id": info["snapshot_id"], "k": k, "overfetch": overfetch,
             "mean_overlap": mean, "exact_match_questions": sum(v == 1 for v in overlaps.values()),
             "questions": len(overlaps), "per_question": overlaps}
 
@@ -92,6 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
+    load_neo4j_env()  # before argparse, whose --uri/--user/--database defaults read the environment
     parser = argparse.ArgumentParser(description="Build/inspect/load structural legal KG without an LLM")
     commands = parser.add_subparsers(dest="command", required=True)
     build = commands.add_parser("build", help="Build graph JSON without Neo4j")
@@ -116,9 +138,11 @@ def main(argv: list[str] | None = None) -> int:
     load_embeddings_cmd = commands.add_parser("load-embeddings",
                                               help="Write a benchmark run's node vectors and a vector index to Neo4j")
     load_embeddings_cmd.add_argument("--run", type=Path, required=True)
+    load_embeddings_cmd.add_argument("--model-key", help="Separate vector property, e.g. vn-embedding-v2")
     load_embeddings_cmd.add_argument("--batch-size", type=int, default=500)
     ann = commands.add_parser("check-ann", help="Compare Neo4j vector-index top-k with the offline ranking")
     ann.add_argument("--run", type=Path, required=True)
+    ann.add_argument("--model-key", help="Vector property selected at load time")
     ann.add_argument("--k", type=int, default=10)
     ann.add_argument("--overfetch", type=int, default=10)
     ann.add_argument("--output", type=Path, help="Optional JSON report path")
@@ -164,12 +188,13 @@ def main(argv: list[str] | None = None) -> int:
             info = _run_vectors(args.run)
             with _connect(args) as driver:
                 result = load_embeddings(driver, info["snapshot_id"], info["ids"], info["vectors"].tolist(),
-                                         model_key=info["model_key"], model_id=info["model_id"],
+                                         model_key=args.model_key or info["model_key"], model_id=info["model_id"],
                                          revision=info["revision"], text_version=info["text_version"],
                                          database=args.database, batch_size=args.batch_size)
         elif args.command == "check-ann":
             with _connect(args) as driver:
-                result = check_ann(driver, args.run, database=args.database, k=args.k, overfetch=args.overfetch)
+                result = check_ann(driver, args.run, database=args.database, k=args.k, overfetch=args.overfetch,
+                                   model_key=args.model_key)
             if args.output:
                 _write_atomic(args.output, result)
             result = {k: v for k, v in result.items() if k != "per_question"}

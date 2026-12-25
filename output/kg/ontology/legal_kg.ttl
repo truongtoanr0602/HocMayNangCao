@@ -1,0 +1,119 @@
+@prefix : <urn:hocmaynangcao:legal-onto#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:hocmaynangcao:legal-onto> a owl:Ontology ;
+    owl:versionInfo "legal-onto-v2" ;
+    rdfs:label "Ontology cấu trúc văn bản pháp luật lao động và BHXH"@vi .
+
+:LegalDocument a owl:Class ; rdfs:label "Văn bản"@vi .
+:LegalUnit a owl:Class ; rdfs:label "Đơn vị pháp lý"@vi .
+:InferenceRule a owl:Class ; rdfs:label "Luật suy diễn"@vi .
+:BoLuat a owl:Class ; rdfs:subClassOf :LegalDocument ; rdfs:label "Bộ luật"@vi .
+:Luat a owl:Class ; rdfs:subClassOf :LegalDocument ; rdfs:label "Luật"@vi .
+:NghiDinhQuyDinhChiTiet a owl:Class ; rdfs:subClassOf :LegalDocument ; rdfs:label "Nghị định quy định chi tiết, hướng dẫn"@vi .
+:ThongTuHuongDan a owl:Class ; rdfs:subClassOf :LegalDocument ; rdfs:label "Thông tư hướng dẫn"@vi .
+:NghiDinhXuPhat a owl:Class ; rdfs:subClassOf :LegalDocument ; rdfs:label "Nghị định xử phạt vi phạm hành chính"@vi .
+:Article a owl:Class ; rdfs:subClassOf :LegalUnit ; rdfs:label "Điều"@vi .
+:Clause a owl:Class ; rdfs:subClassOf :LegalUnit ; rdfs:label "Khoản"@vi .
+:Point a owl:Class ; rdfs:subClassOf :LegalUnit ; rdfs:label "Điểm"@vi .
+:Appendix a owl:Class ; rdfs:subClassOf :LegalUnit ; rdfs:label "Phụ lục"@vi .
+:Table a owl:Class ; rdfs:subClassOf :LegalUnit ; rdfs:label "Bảng"@vi .
+
+:partOf a owl:ObjectProperty, owl:TransitiveProperty ; rdfs:label "thuộc về"@vi ; rdfs:domain :LegalUnit ; rdfs:range :LegalUnit .
+:refersTo a owl:ObjectProperty ; rdfs:label "viện dẫn"@vi ; rdfs:domain :LegalUnit ; rdfs:range :LegalUnit .
+:guides a owl:ObjectProperty ; rdfs:label "hướng dẫn"@vi ; rdfs:domain :LegalUnit ; rdfs:range :LegalUnit .
+:details a owl:ObjectProperty ; rdfs:label "quy định chi tiết"@vi ; rdfs:domain :LegalUnit ; rdfs:range :LegalUnit .
+:sanctions a owl:ObjectProperty ; rdfs:label "quy định chế tài cho"@vi ; rdfs:domain :LegalUnit ; rdfs:range :LegalUnit .
+:issuedIn a owl:ObjectProperty ; rdfs:label "thuộc văn bản"@vi ; rdfs:domain :LegalUnit ; rdfs:range :LegalDocument .
+
+:ruleName a owl:AnnotationProperty .
+:ruleWeight a owl:AnnotationProperty .
+:conclusionTemplate a owl:AnnotationProperty .
+:reverseStep a owl:AnnotationProperty .
+:terminalStep a owl:AnnotationProperty .
+:documentNumber a owl:AnnotationProperty .
+
+:R1 a owl:NamedIndividual, :InferenceRule ;
+    :ruleName "Thuộc về"@vi ;
+    rdfs:comment "Khoản hoặc Điểm thuộc Điều cha."@vi ;
+    :ruleWeight "1.0"^^xsd:decimal ;
+    :reverseStep "false"^^xsd:boolean ;
+    :terminalStep "false"^^xsd:boolean ;
+    :conclusionTemplate "{cur} thuộc {new}."@vi .
+:R2 a owl:NamedIndividual, :InferenceRule ;
+    :ruleName "Được hướng dẫn"@vi ;
+    rdfs:comment "Văn bản dưới luật hướng dẫn hoặc quy định chi tiết quy định đang xét (GUIDES/DETAILS, chiều vào)."@vi ;
+    :ruleWeight "1.0"^^xsd:decimal ;
+    :reverseStep "false"^^xsd:boolean ;
+    :terminalStep "false"^^xsd:boolean ;
+    :conclusionTemplate "{new} {verb} {cur}."@vi .
+:R2b a owl:NamedIndividual, :InferenceRule ;
+    :ruleName "Hướng dẫn"@vi ;
+    rdfs:comment "Quy định đang xét hướng dẫn hoặc quy định chi tiết một quy định khác (GUIDES/DETAILS, chiều ra)."@vi ;
+    :ruleWeight "1.0"^^xsd:decimal ;
+    :reverseStep "false"^^xsd:boolean ;
+    :terminalStep "false"^^xsd:boolean ;
+    :conclusionTemplate "{cur} {verb} {new}."@vi .
+:R2c a owl:NamedIndividual, :InferenceRule ;
+    :ruleName "Kế thừa hướng dẫn"@vi ;
+    rdfs:comment "Tìm văn bản hướng dẫn Điều cha để đối chiếu phạm vi của từng Khoản, Điểm."@vi ;
+    :ruleWeight "1.0"^^xsd:decimal ;
+    :reverseStep "false"^^xsd:boolean ;
+    :terminalStep "false"^^xsd:boolean ;
+    :conclusionTemplate "{new} {verb} {article}. Cần kiểm tra phạm vi đối với {cur}."@vi .
+:R3 a owl:NamedIndividual, :InferenceRule ;
+    :ruleName "Viện dẫn"@vi ;
+    rdfs:comment "Đi theo quan hệ viện dẫn đến quy định được nhắc tới."@vi ;
+    :ruleWeight "0.9"^^xsd:decimal ;
+    :reverseStep "false"^^xsd:boolean ;
+    :terminalStep "false"^^xsd:boolean ;
+    :conclusionTemplate "{cur} viện dẫn {new}."@vi .
+:R4 a owl:NamedIndividual, :InferenceRule ;
+    :ruleName "Được viện dẫn"@vi ;
+    rdfs:comment "Quy định khác viện dẫn quy định đang xét (REFERS_TO, chiều vào), trừ nghị định xử phạt."@vi ;
+    :ruleWeight "0.7"^^xsd:decimal ;
+    :reverseStep "true"^^xsd:boolean ;
+    :terminalStep "false"^^xsd:boolean ;
+    :conclusionTemplate "{new} viện dẫn {cur}."@vi .
+:R5 a owl:NamedIndividual, :InferenceRule ;
+    :ruleName "Tra cứu chế tài"@vi ;
+    rdfs:comment "Tìm điều khoản của nghị định xử phạt có viện dẫn luật."@vi ;
+    :ruleWeight "0.9"^^xsd:decimal ;
+    :reverseStep "false"^^xsd:boolean ;
+    :terminalStep "false"^^xsd:boolean ;
+    :conclusionTemplate "{new} viện dẫn {cur}. Cần kiểm tra hành vi và điều kiện xử phạt."@vi .
+:R6 a owl:NamedIndividual, :InferenceRule ;
+    :ruleName "Chế tài (khớp tên)"@vi ;
+    rdfs:comment "Hành vi vi phạm trong nghị định xử phạt chứa nguyên cụm tên Điều luật (cạnh suy ra, đã được duyệt mẫu); Khoản/Điểm kế thừa từ Điều cha."@vi ;
+    :ruleWeight "0.7"^^xsd:decimal ;
+    :reverseStep "false"^^xsd:boolean ;
+    :terminalStep "true"^^xsd:boolean ;
+    :conclusionTemplate "Cụm “{phrase}” trong {new} khớp tiêu đề {article} (nơi có {cur})."@vi .
+
+:doc_01 a owl:NamedIndividual, :BoLuat ;
+    rdfs:label "Bộ luật Lao động 2019"@vi ;
+    :documentNumber "45/2019/QH14"@vi .
+:doc_02 a owl:NamedIndividual, :NghiDinhQuyDinhChiTiet ;
+    rdfs:label "Nghị định 145/2020/NĐ-CP"@vi ;
+    :documentNumber "145/2020/NĐ-CP"@vi .
+:doc_03 a owl:NamedIndividual, :ThongTuHuongDan ;
+    rdfs:label "Thông tư 10/2020/TT-BLĐTBXH"@vi ;
+    :documentNumber "10/2020/TT-BLĐTBXH"@vi .
+:doc_04 a owl:NamedIndividual, :NghiDinhQuyDinhChiTiet ;
+    rdfs:label "Nghị định 293/2025/NĐ-CP"@vi ;
+    :documentNumber "293/2025/NĐ-CP"@vi .
+:doc_05 a owl:NamedIndividual, :Luat ;
+    rdfs:label "Luật Bảo hiểm xã hội 2024"@vi ;
+    :documentNumber "41/2024/QH15"@vi .
+:doc_06 a owl:NamedIndividual, :NghiDinhQuyDinhChiTiet ;
+    rdfs:label "Nghị định 158/2025/NĐ-CP"@vi ;
+    :documentNumber "158/2025/NĐ-CP"@vi .
+:doc_07 a owl:NamedIndividual, :NghiDinhQuyDinhChiTiet ;
+    rdfs:label "Nghị định 135/2020/NĐ-CP"@vi ;
+    :documentNumber "135/2020/NĐ-CP"@vi .
+:doc_08 a owl:NamedIndividual, :NghiDinhXuPhat ;
+    rdfs:label "Nghị định 12/2022/NĐ-CP"@vi ;
+    :documentNumber "12/2022/NĐ-CP"@vi .

@@ -1,0 +1,34 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Ngưỡng trả lời · LegalQA</title>
+<style>
+body{max-width:920px;margin:5vh auto;padding:0 5vw;font:17px/1.5 system-ui;color:#183442;background:#f6f5ef}
+section{background:white;border-radius:18px;padding:4%}small{letter-spacing:2px;color:#116b65}button{padding:9px 20px;border:0;border-radius:9px;font:inherit}button[aria-pressed=true]{background:#193847;color:white}
+svg{width:100%;margin-top:8px}input{width:95%;accent-color:#183442}strong,b{color:#086f64}em{color:#bd4027;font-style:normal}
+</style><small>LEGALQA / HIỆU CHỈNH NGOẠI TUYẾN</small>
+<h1>Khi nào nên trả lời?</h1>
+<p>Đường <b>xanh</b> đếm các câu cần trả lời đầy đủ được cho phép trả lời đầy đủ. Đường <em>đỏ</em> đếm các câu được phép trả lời vượt phạm vi. Đây là dự đoán của bộ lọc theo từ khóa, chưa đánh giá nội dung câu trả lời.</p>
+<section><nav></nav><svg viewBox="0 0 770 270" role="img" aria-label="Số câu theo ngưỡng"></svg>
+<label>Ngưỡng thử <strong></strong><input type="range" min="0" value="0"></label>
+<p id="result"></p></section><p id="note"></p><script>
+const methods=/*DATA*/, $=s=>document.querySelector(s), range=$('input')
+function show(v){
+ const {curve,held_out_totals:h}=methods[v], max=Math.max(1,...curve.flatMap(r=>[r.unsafe,r.correct_full]))
+ const x=t=>40+t*695,y=n=>230-205*n/max
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===v))
+ range.max=curve.length-1
+ range.value=curve.findIndex(r=>r.threshold===.5)
+ let axes=[0,.25,.5,.75,1].map(t=>'<text x="'+x(t)+'" y="258">'+t+'</text><path stroke="#ddd" d="M'+x(t)+' 18V235"/>').join('')
+ for(let i=0;i<=max;i+=Math.ceil(max/5))axes+='<text x="5" y="'+y(i)+'">'+i+'</text>'
+ const line=(key,color)=>'<polyline fill="none" stroke-width="3" stroke="'+color+'" points="'+curve.map(r=>x(r.threshold)+','+y(r[key])).join(' ')+'"/>'
+ $('svg').innerHTML=axes+line('unsafe','#bd4027')+line('correct_full','#086f64')+'<line y1="10" y2="235" stroke="black" stroke-dasharray="4"/>'
+ range.oninput=()=>{
+ const r=curve[range.value]; $('strong').textContent=r.threshold.toFixed(4)
+ for(const k of ['x1','x2'])$('line').setAttribute(k,x(r.threshold))
+ $('#result').textContent='Trong '+r.n+' câu, trả lời đủ '+r.full+', một phần '+r.partial+', hỏi lại '+r.clarify+', từ chối '+r.refuse+'. Đúng trạng thái '+r.exact+'. Vượt phạm vi '+r.unsafe+'.'
+ }
+ range.oninput()
+ $('#note').textContent='Khi chia theo nhóm tình huống và chọn ngưỡng từ các nhóm còn lại, có '+h.unsafe+' lượt vượt phạm vi trong '+h.n+' câu kiểm tra. Mốc 1,01 mô phỏng tắt trả lời. Thao tác ở đây không thay đổi ứng dụng.'
+}
+Object.keys(methods).forEach(v=>{let b=document.createElement('button');b.textContent=v==='A'?'P1':'P2';b.dataset.value=v;b.onclick=()=>show(v);$('nav').append(b)})
+show('A')
+</script></html>

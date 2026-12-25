@@ -1,7 +1,7 @@
 import pytest
 
 from legal_kg.build import build_graph
-from legal_kg.kg_expansion import Neighbourhood, apply_budget, expand
+from legal_kg.kg_expansion import Neighbourhood, apply_budget, expand, main
 from legal_kg.router import DirectRouter
 from test_kg_build import row
 
@@ -64,6 +64,8 @@ def test_budget_limits_nodes_and_characters_and_skips_oversized_nodes():
     ("Khoản 1 Điều 10 01/2026 nói gì?", [CLAUSE_10]),
     ("Điều 10 NĐ 02/2026 quy định gì?", [OTHER]),
     ("Điều 10 Nghị định khác quy định gì?", [OTHER]),
+    ("Điều 10 Nghị định khác năm 2026", [OTHER]),
+    ("Điều 10 NĐ 02/2026 áp dụng năm 2030 ra sao?", [OTHER]),  # event year, not a version
     ("Khoản 9 Điều 10 Văn bản", [ARTICLE_10]),
     ("Điều 10 và Điều 11 Văn bản", [ARTICLE_10, ARTICLE_11]),
 ])
@@ -76,6 +78,33 @@ def test_router_resolves_explicit_addresses(graph, question, expected):
     "Điều 99 Văn bản",                            # article missing
     "Điều 10 Văn bản và NĐ 02/2026",              # two documents
     "Người lao động được nghỉ mấy ngày?",         # no address
+    "Điều 10 Nghị định khác 2019",                # another version of a known document
+    "Điều 10 Nghị định khác năm 2019",
+    "Điều 10 Nghị định khác số 05/2019/NĐ-CP",
+    "Điều 10 Nghị định khác 2019 và Nghị định khác 2026",
 ])
 def test_router_returns_nothing_when_unsure(graph, question):
     assert DirectRouter(graph).route(question) == []
+
+
+def test_p1_and_p2_cli_reproduce_saved_dev_rankings(tmp_path):
+    import json
+    from pathlib import Path
+    from shutil import copyfile
+
+    root = Path(__file__).resolve().parents[1]
+    kg = root / "output" / "kg"
+    original = kg / "embedding_benchmark" / "e5-base"
+    if not (original / "predictions.json").exists():
+        pytest.skip("e5-base dev run not available")
+    for name in ("predictions.json", "results.json"):
+        copyfile(original / name, tmp_path / name)
+
+    assert main(["--run", str(tmp_path), "--graph", str(kg / "structural_graph.json"),
+                 "--corpus", str(kg / "embedding_text" / "node_texts.jsonl"),
+                 "--questions", str(root / "evaluation" / "dev.jsonl")]) == 0
+    assert {p.name for p in tmp_path.iterdir() if p.is_dir()} == {"p1-budget", "p2"}
+    for variant in ("p1-budget", "p2"):
+        candidate = tmp_path / variant / "predictions.json"
+        saved = original / variant / "predictions.json"
+        assert json.loads(candidate.read_text("utf8")) == json.loads(saved.read_text("utf8"))

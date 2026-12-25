@@ -1,0 +1,12 @@
+[server]
+address = "localhost"
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+primaryColor = "#13574c"

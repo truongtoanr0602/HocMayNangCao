@@ -1,9 +1,9 @@
 """Pipeline P2: expand dense node seeds along the KG under a fixed context budget.
 
 Seeds are the top dense nodes. Each seed adds its parent Article and the Article/Clause/
-Point nodes one hop away over REFERS_TO/GUIDES/DETAILS in either direction. P1 (dense
-only) and P2 are cut by the same budget (node count and body_text characters), so P2
-cannot win just by returning more context. Optionally a DirectRouter result is put first.
+Point nodes one hop away over REFERS_TO/GUIDES/DETAILS in either direction. The offline
+benchmark applies the same node and character budget to P1 and P2. For question
+answering, qa_retrieval also prunes candidates and maps v2 hits to v1 sources.
 """
 from __future__ import annotations
 
@@ -15,7 +15,6 @@ import sys
 
 from .models import SEMANTIC_EDGES, GraphPayload, fingerprint
 from .retrieval_eval import read_jsonl, write_json
-from .router import DirectRouter
 
 UNIT_LABELS = {"Article", "Clause", "Point"}
 DEFAULTS = {"seeds": 5, "decay": 0.9, "max_nodes": 10, "max_chars": 12_000}
@@ -42,10 +41,56 @@ class Neighbourhood:
             current = self.parent.get(current)
         return current
 
+    def common_unit(self, nodes):
+        """Most specific shared legal unit, even for repeated leads at sibling Points."""
+        def ancestors(node):
+            while node in self.labels:
+                if self.labels[node] in UNIT_LABELS:
+                    yield node
+                node = self.parent.get(node)
+
+        first = list(ancestors(nodes[0]))
+        shared = set(first)
+        for node in nodes[1:]:
+            shared.intersection_update(ancestors(node))
+        return next((n for n in first if n in shared), None)
+
     def expansions(self, node: str) -> list[str]:
         """Parent Article first, then semantic neighbours in stable ID order."""
         found = [] if self.labels[node] == "Article" else [a for a in [self.article(node)] if a]
         return found + sorted(self.related[node])
+
+
+PARENT = "PARENT_ARTICLE"
+
+
+class OneHopPaths(Neighbourhood):
+    """P2 neighbours with every distinct edge, including links between seeds."""
+
+    def __init__(self, graph: GraphPayload):
+        super().__init__(graph)
+        self.links = defaultdict(list)
+        for e in graph.edges:
+            if e.type not in SEMANTIC_EDGES or not {self.labels[e.source], self.labels[e.target]} <= UNIT_LABELS:
+                continue
+            for origin, dest, direction in ((e.source, e.target, "out"), (e.target, e.source, "in")):
+                self.links[origin].append((dest, {
+                    "seed_id": origin, "rel": e.type, "direction": direction,
+                    "source": e.source, "target": e.target,
+                    "evidence": json.loads(e.properties["evidence_json"]),
+                }))
+
+    def paths(self, seeds):
+        found = defaultdict(list)
+        for seed in dict.fromkeys(seeds):
+            article = self.article(seed)
+            if article and self.labels[seed] != "Article":
+                found[article].append({"seed_id": seed, "rel": PARENT, "direction": "up",
+                                       "source": article, "target": seed})
+            for dest, path in self.links[seed]:
+                if dest != seed:
+                    found[dest].append(path)
+        return dict(found)
 
 
 def apply_budget(ranked: list[tuple[str, float]], chars: dict[str, int], *,
@@ -98,37 +143,25 @@ def run(args) -> dict:
         raise ValueError("Dense run was produced for a different question set")
     dense_predictions = json.loads((args.run / "predictions.json").read_text(encoding="utf-8"))
     neighbourhood = Neighbourhood(graph)
-    router = DirectRouter(graph)
     budget = {"max_nodes": args.max_nodes, "max_chars": args.max_chars}
     meta = {"question_set_hash": base["question_set_hash"], "dense_run": base["model"],
             "snapshot_id": graph.source_hash, "graph_hash": graph.graph_hash,
             "parameters": {"seeds": args.seeds, "decay": args.decay, **budget}}
-    outputs = {"p1-budget": [], "p2": [], "router-p2": []}
-    routed = {}
+    outputs = {"p1-budget": [], "p2": []}
     for prediction in dense_predictions:
         dense = [(n["node_id"], n["score"]) for n in prediction["top_nodes"]]
         if len(dense) < args.max_nodes:
             raise ValueError("Dense ranking is shallower than the node budget")
         p2 = expand(dense, neighbourhood, seeds=args.seeds, decay=args.decay, candidates=set(chars))
-        direct = [n for n in router.route(questions[prediction["question_id"]]["question"]) if n in chars]
-        routed[prediction["question_id"]] = direct
-        # Routed nodes lead with the top dense score so abstention still uses the dense signal.
-        top = dense[0][1]
-        ranked = {"p1-budget": dense, "p2": p2, "router-p2": [(n, top) for n in direct] + p2}
-        for name, items in ranked.items():
+        for name, items in (("p1-budget", dense), ("p2", p2)):
             kept = apply_budget(items, chars, **budget)
             outputs[name].append({"question_id": prediction["question_id"],
                                   "top_nodes": [{"node_id": n, "score": s} for n, s in kept],
                                   "context_chars": sum(chars[n] for n, _ in kept)})
     for name, predictions in outputs.items():
         _write_run(args.run / name, f"{base['model']}/{name}", predictions, meta)
-    direct = [q for q in questions.values() if q["type"] == "direct"]
-    exact = sum(routed[q["question_id"]] == [g["primary_node_id"] for g in q["evidence_groups"]] for q in direct)
-    false_routes = sum(bool(routed[q["question_id"]]) for q in questions.values() if q["type"] != "direct")
-    report = {"router": {"direct_questions": len(direct), "exact_primary_routes": exact,
-                         "routed_non_direct": false_routes, "routes": routed}, **meta}
-    write_json(args.run / "expansion_report.json", report)
-    return report
+    write_json(args.run / "expansion_report.json", meta)
+    return meta
 
 
 def main(argv=None) -> int:
@@ -147,8 +180,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if args.seeds < 1 or args.max_nodes < 1 or args.max_chars < 1 or not 0 < args.decay <= 1:
         parser.error("Invalid budget or decay")
-    report = run(args)
-    print(json.dumps({k: v for k, v in report["router"].items() if k != "routes"}, indent=2))
+    print(json.dumps(run(args), indent=2))
     return 0
 
 

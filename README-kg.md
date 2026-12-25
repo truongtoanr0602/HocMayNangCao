@@ -1,5 +1,27 @@
 # KG cấu trúc văn bản pháp luật
 
+## Neo4j cho P2
+
+Chế độ `--neo4j` dùng chỉ mục vector của Neo4j để lấy ứng viên. Ontology, tỉa nhánh và ánh xạ toàn văn chạy trong Python. Máy vẫn cần các tệp chỉ mục, đồ thị và văn bản cục bộ. Nếu máy đã có snapshot và chỉ mục phù hợp thì có thể chạy thẳng lệnh hỏi.
+
+```powershell
+python -m legal_kg.ask --pipeline p2 --neo4j --dev-id q015
+python -m legal_kg.ask "Nghỉ hằng năm được bao nhiêu ngày?" --pipeline p2 --neo4j --gemini
+```
+
+Lệnh thứ hai dùng API Gemini và có thể phát sinh chi phí. Trên máy mới, cấu hình `NEO4J_*` trong `.env`, nạp snapshot rồi nạp hai bộ vector với hai tên khác nhau để không ghi đè thuộc tính v1. Chỉ chạy lệnh nạp khi muốn ghi dữ liệu vào Neo4j.
+
+```powershell
+python -m legal_kg.cli load
+python -m legal_kg.cli load-embeddings --run output/kg/embedding_benchmark/vn-embedding
+python -m legal_kg.cli load-embeddings --run output/kg/embedding_benchmark/text-v2/vn-embedding --model-key vn-embedding-v2
+python -m legal_kg.cli check-ann --run output/kg/embedding_benchmark/text-v2/vn-embedding --model-key vn-embedding-v2 --k 5
+```
+
+P2 ưu tiên khóa `vn-embedding-v2`. Có thể chọn khóa đã nạp bằng `--neo4j-key`. Truy vấn kiểm tra snapshot, hash đồ thị, encoder, revision, phiên bản văn bản và số chiều. Nếu không khớp, lệnh báo lỗi. Chỉ số overlap so khớp danh sách ANN với cosine, không đo chất lượng câu trả lời.
+
+## Đồ thị
+
 `legal_kg` dựng cấu trúc từ metadata JSONL rồi nối viện dẫn có dẫn chứng giữa các đơn vị/văn bản.
 Các quy tắc chạy trực tiếp trên corpus, không gọi LLM/Ollama.
 Nhánh này hỗ trợ truy vết và lấy ngữ cảnh; embedding và BM25 sẽ dùng cùng `chunk_id` ở giai đoạn sau.

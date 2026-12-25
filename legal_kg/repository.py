@@ -49,8 +49,30 @@ def load_graph(graph: GraphPayload, driver, *, database: str = "neo4j", batch_si
         return session.execute_write(_write_graph, graph, batch_size)
 
 
+def own_text_titles(graph: GraphPayload) -> dict[str, str]:
+    """Neo4j titles for units whose source title repeats the text of their child units.
+
+    A Clause with Points carries the whole clause text (lead-in + every point) as its title, and
+    the Points are separate child nodes. In Neo4j such a unit keeps only the text before its
+    earliest child (found by position, not edge order). The graph JSON keeps the full title,
+    because node embedding text and graph_hash depend on it.
+    """
+    titles = {n.id: n.properties.get("title", "") for n in graph.nodes}
+    labels = {n.id: n.label for n in graph.nodes}
+    starts: dict[str, int] = {}
+    for edge in graph.edges:
+        if edge.type != "CONTAINS" or labels.get(edge.target) in (None, "Chunk"):
+            continue
+        child, parent = titles[edge.target], titles[edge.source]
+        index = parent.find("\n" + child) if child else -1
+        if index > 0 and parent[:index].strip():
+            starts[edge.source] = min(starts.get(edge.source, index), index)
+    return {node_id: titles[node_id][:index].rstrip() for node_id, index in starts.items()}
+
+
 def _write_graph(tx, graph: GraphPayload, batch_size: int) -> LoadReport:
     phase, ids = "snapshot", []
+    own_titles = own_text_titles(graph)
     try:
         snapshot = tx.run(
             "MERGE (s:KGSnapshot {id: $snapshot_id}) "
@@ -63,7 +85,11 @@ def _write_graph(tx, graph: GraphPayload, batch_size: int) -> LoadReport:
             raise LoadError("Snapshot already contains a different graph; use a separate database")
         by_label = defaultdict(list)
         for node in graph.nodes:
-            by_label[node.label].append(asdict(node))
+            row = asdict(node)
+            if node.id in own_titles:
+                row["properties"] = {**row["properties"], "title": own_titles[node.id],
+                                     "full_text": node.properties["title"]}
+            by_label[node.label].append(row)
         for label, nodes in sorted(by_label.items()):
             # label comes exclusively from the validated label allowlist.
             for offset in range(0, len(nodes), batch_size):
