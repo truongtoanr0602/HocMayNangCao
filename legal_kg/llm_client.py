@@ -1,20 +1,58 @@
 """Gemini REST transport. Never persist credentials or put keys in URLs."""
 from __future__ import annotations
 
+from collections import deque
+from http.client import HTTPException
 import json
 import os
 from pathlib import Path
 import re
+from threading import Lock
+from time import monotonic, sleep
 import urllib.error
 import urllib.request
 
 from .privacy_filter import sensitive
 
 DEFAULT_MODEL = "gemini-3.1-flash-lite"
+# The free tier allows 15 generations per minute. A sliding window keeps short bursts fast.
+PER_MINUTE = 14
+RETRY_WAITS = (2, 8, 20)
+RETRY_SECONDS = 60  # no new attempt once this much time has passed
+_window: deque = deque()
+_window_lock = Lock()
 
 
 class GeminiError(RuntimeError):
     pass
+
+
+class GeminiUnavailable(GeminiError):
+    """The service failed, not the question. `reason` selects the notice shown to the user."""
+    def __init__(self, message, reason, *, code=None, retryable=False):
+        super().__init__(message)
+        self.reason, self.code, self.retryable = reason, code, retryable
+
+
+def daily_quota(body):
+    """True when a 429 body names a per-day limit, which waiting a few seconds cannot fix."""
+    try:
+        details = json.loads(body)["error"]["details"]
+        return any("perday" in str(v.get("quotaId", "")).lower()
+                   for item in details for v in item.get("violations", []))
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
+def pace():
+    with _window_lock:
+        now = monotonic()
+        while _window and now - _window[0] >= 60:
+            _window.popleft()
+        if len(_window) >= PER_MINUTE:
+            sleep(60 - (now - _window[0]))
+            _window.popleft()
+        _window.append(monotonic())
 
 
 def config(path=Path(".env")):
@@ -31,7 +69,7 @@ def config(path=Path(".env")):
 
 
 class Gemini:
-    def __init__(self, settings, *, model=None, timeout=90):
+    def __init__(self, settings, *, model=None, timeout=45):
         self._key, default = config()
         self.model = model or default
         if not self._key:
@@ -42,6 +80,20 @@ class Gemini:
         self.calls = []
 
     def _post(self, method, body):
+        """Retry temporary failures a few times. Other errors surface immediately."""
+        start = monotonic()
+        for wait in (*RETRY_WAITS, None):
+            if method == "generateContent":
+                pace()
+            try:
+                return self._send(method, body)
+            except GeminiUnavailable as exc:
+                if not exc.retryable or wait is None or monotonic() - start > RETRY_SECONDS:
+                    raise
+            sleep(wait)
+
+    def _send(self, method, body):
+        """Exactly one HTTP request."""
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:{method}"
         req = urllib.request.Request(url, data=json.dumps(body, ensure_ascii=False).encode(),
                                     headers={"Content-Type": "application/json"})
@@ -50,9 +102,20 @@ class Gemini:
             with urllib.request.urlopen(req, timeout=self.timeout) as response:
                 return json.load(response)
         except urllib.error.HTTPError as exc:
-            raise GeminiError(f"Gemini {method} HTTP {exc.code}. Kiểm tra model, API key và hạn mức.") from None
-        except (OSError, ValueError) as exc:
-            raise GeminiError(f"Gemini {method} failed ({type(exc).__name__})") from None
+            message = f"Gemini {method} HTTP {exc.code}. Kiểm tra model, API key và hạn mức."
+            if exc.code == 429:
+                try:
+                    daily = daily_quota(exc.read())
+                except (OSError, ValueError, AttributeError, KeyError):
+                    daily = False
+                raise GeminiUnavailable(message, "SERVICE_QUOTA" if daily else "SERVICE_BUSY",
+                                        code=429, retryable=not daily) from None
+            if exc.code >= 500:
+                raise GeminiUnavailable(message, "SERVICE_BUSY", code=exc.code, retryable=True) from None
+            raise GeminiUnavailable(message, "SERVICE_CONFIG", code=exc.code) from None
+        except (OSError, ValueError, HTTPException) as exc:
+            raise GeminiUnavailable(f"Gemini {method} failed ({type(exc).__name__})", "SERVICE_BUSY",
+                                    retryable=True) from None
 
     def ask(self, stage, instruction, payload, schema):
         serialized = json.dumps(payload, ensure_ascii=False)

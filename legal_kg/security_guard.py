@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from datetime import date
 import re
 
-from .llm_client import GeminiError
+from .llm_client import GeminiError, GeminiUnavailable
 from .privacy_filter import Guard, local_guard, sensitive
 from .prompt_loader import STR, array, enum, load, obj, string_list
 
@@ -95,5 +95,7 @@ def prepare(question, client=None, *, event_date=None):
         reply = client.ask("decompose", load("question_decomposition"),
                            {"sanitized_question": guard.question, "event_date": event_date}, DECOMPOSE)
         return Prepared(guard, _issues(guard.question, reply, event_date), event_date)
+    except GeminiUnavailable as exc:
+        return Prepared(Guard("ERROR", category=exc.reason))
     except (ValueError, GeminiError, OSError):
         return Prepared(Guard("ERROR", category="UNAUTHORIZED_ACCESS"))

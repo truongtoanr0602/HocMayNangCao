@@ -2,13 +2,11 @@
 from collections import Counter
 from contextlib import closing
 import sqlite3
-import json
-import urllib.error
 from threading import Event, Lock
 from time import monotonic
 from time import perf_counter, sleep
 
-from legal_kg.llm_client import Gemini, GeminiError
+from legal_kg.llm_client import Gemini, GeminiError, GeminiUnavailable
 from legal_kg.models import fingerprint
 
 MODEL = "gemini-3.1-flash-lite"
@@ -91,7 +89,7 @@ class Meter:
 
 
 class MeasuredGemini(Gemini):
-    """Bounded retries on rate limiting. No replay of an ambiguous billed timeout."""
+    """Bounded retries on temporary failures. Every attempt reserves its own ledger row."""
     def __init__(self, cfg, meter):
         super().__init__(cfg, model=MODEL, timeout=45)
         self.meter, self.task = meter, ""
@@ -119,21 +117,18 @@ class MeasuredGemini(Gemini):
             except BudgetStop:
                 _quota_stop.set()
                 raise QuotaStop("Cost limit reached")
-            except GeminiError as exc:
-                cause = exc.__context__
-                code = cause.code if isinstance(cause,urllib.error.HTTPError) else None
-                print(self.task,method,code or type(cause).__name__,flush=True)
+            except GeminiUnavailable as exc:
+                code = exc.code
+                print(self.task,method,exc if code is None else code,flush=True)
                 if code != 429:
+                    if exc.retryable and attempt < 2:
+                        sleep(10*(attempt+1))
+                        continue
                     if code in (401,403):
                         _quota_stop.set()
                         raise QuotaStop("Check API credentials or access") from None
                     raise
-                try:
-                    details = json.loads(cause.read()).get("error",{}).get("details",[])
-                except (ValueError,OSError):
-                    details = []
-                daily = any("perday" in str(v.get("quotaId","")).lower()
-                            for item in details for v in item.get("violations",[]))
+                daily = exc.reason == "SERVICE_QUOTA"
                 if daily or attempt==2:
                     _quota_stop.set()
                     raise QuotaStop("Daily quota reached" if daily else "Rate limited after backoff") from None
@@ -143,14 +138,7 @@ class MeasuredGemini(Gemini):
         if method == "countTokens":
             key = fingerprint(body)
             if key not in self.count_cache:
-                try:
-                    answer = super()._post(method, body)
-                except GeminiError as error:
-                    if not any(t in str(error) for t in ("URLError", "TimeoutError", "HTTP 5",
-                                                         "RemoteDisconnected","ConnectionResetError")):
-                        raise
-                    sleep(1)
-                    answer = super()._post(method, body)
+                answer = super()._send(method, body)
                 self.count_cache[key] = answer
             answer = self.count_cache[key]
             self.counted = answer.get("totalTokens", 0) if isinstance(answer, dict) else 0
@@ -159,7 +147,7 @@ class MeasuredGemini(Gemini):
         response = None
         t = perf_counter()
         try:
-            response = super()._post(method, body)
+            response = super()._send(method, body)
             return response
         finally:
             usage = response.get("usageMetadata") if isinstance(response, dict) else None

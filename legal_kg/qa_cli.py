@@ -88,7 +88,7 @@ def _run_qa(args, retriever, stack):
         guard = prepared.guard
         result = None
         if guard.stopped:
-            answer = stopped(guard.action)
+            answer = stopped(guard.action, guard.category)
         else:
             if tree is None:
                 graph = GraphPayload.from_dict(read(args.graph))
@@ -154,7 +154,9 @@ def _run_qa(args, retriever, stack):
                      else [r["node_id"] for r in result["top_nodes"]])
             if expected:
                 result["expected"] = expected
-                covered = {s["node_id"]: s["covers"] for s in result["context"]["items"]}
+                # P1 ranks individual nodes, P2 ranks the merged sources.
+                covered = ({s["node_id"]: s["covers"] for s in result["context"]["items"]}
+                           if full_text is not None else {})
                 result["expected_rank"] = next((i for i, n in enumerate(nodes, 1)
                                                 if any(k == e or k.startswith(e + "/")
                                                        for k in covered.get(n, [n]) for e in expected)), None)

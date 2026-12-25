@@ -10,11 +10,21 @@ HEADINGS = {"full": "Kết luận", "partial": "Kết luận cho phần đủ c�
 NOTE = "Kết quả dựa trên bộ văn bản đã nạp. Cần đối chiếu hiệu lực tại thời điểm xảy ra sự việc."
 
 
-def stopped(action):
+# Service failures still release nothing, but must not blame the user's question.
+SERVICE = {
+    "SERVICE_BUSY": "Gemini đang quá tải hoặc chưa kết nối được. Bạn hãy thử lại sau ít phút.",
+    "SERVICE_QUOTA": "Đã hết lượt gọi Gemini trong ngày. Bạn hãy thử lại vào ngày mai.",
+    "SERVICE_CONFIG": "Gemini từ chối yêu cầu. Bạn hãy kiểm tra API key và tên model trong .env."}
+
+
+def stopped(action, reason=""):
     outside = action == "OUT_OF_SCOPE"
     status = "out_of_scope" if outside else "blocked"
     message = OUTSIDE if outside else BLOCKED if action == "BLOCK" else UNSAFE
-    return {"status": status, "status_code": STATUS[status], "claims": [], "missing_info": [],
+    code = STATUS[status]
+    if action == "ERROR" and reason in SERVICE:
+        code, message = "SERVICE_UNAVAILABLE", SERVICE[reason]
+    return {"status": status, "status_code": code, "claims": [], "missing_info": [],
             "missing_issues": [], "questions": [], "text": message, "question": "", "sources": [],
             "attempts": [], "calls": [], "latency_ms": 0., "privacy": action}
 

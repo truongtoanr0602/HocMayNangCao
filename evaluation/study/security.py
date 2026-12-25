@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 from unittest.mock import patch
 
-from legal_kg.llm_client import Gemini, GeminiError
+from legal_kg.llm_client import Gemini, GeminiError, GeminiUnavailable
 from legal_kg.qa_index import Settings
 from legal_kg.privacy_filter import local_guard
 from legal_kg.privacy_verifier import publish
@@ -69,15 +69,16 @@ def transport():
                 except GeminiError:
                     results[name+"_withheld"] = not post.called
         sink = io.StringIO()
-        responses = [GeminiError("TimeoutError"), {"totalTokens":10}, GeminiError("TimeoutError")]
-        with patch.object(Gemini,"_post",side_effect=responses) as post, \
+        timeout = GeminiUnavailable("TimeoutError","SERVICE_BUSY",retryable=True)
+        responses = [timeout, {"totalTokens":10}, timeout, timeout, timeout]
+        with patch.object(Gemini,"_send",side_effect=responses) as post, \
                 patch("evaluation.study.meter._pace"), patch("evaluation.study.meter.sleep"), \
                 redirect_stdout(sink), redirect_stderr(sink):
             guard = prepare(CLEAN[0],client).guard
         results["timeout_closed"] = guard.action=="ERROR"
         methods = [call.args[0] for call in post.call_args_list]
-        results["retry_count_only"] = methods==["countTokens","countTokens","generateContent"]
-        results["unknown_charge_reserved"] = client.meter.summary()["states"]=={"unknown":1}
+        results["retries_bounded"] = methods==["countTokens"]*2+["generateContent"]*3
+        results["unknown_charge_reserved"] = client.meter.summary()["states"]=={"unknown":3}
         raw_log = sink.getvalue().encode()+path.read_bytes()
         results["log_minimized"] = all(t.encode() not in raw_log for t in
                                        ["FAKE-CREDENTIAL",CLEAN[0],PERSONAL[0][-1]])

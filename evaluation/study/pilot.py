@@ -111,7 +111,7 @@ def experiment(index, cfg, row, vector, root, meter, use_judge, recover=False, *
         if prep.guard.stopped:
             if recover and path.exists() and stopped_before_gate(read(path)):
                 continue
-            answer = stopped(prep.guard.action)
+            answer = stopped(prep.guard.action, prep.guard.category)
         else:
             r = retrieve(index, prep.guard.question, vector, replace(cfg, variant=variant), issues=prep.issues,
                          trace=False, local_scores=client is None)

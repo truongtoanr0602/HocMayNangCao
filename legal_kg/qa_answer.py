@@ -4,7 +4,7 @@ from time import perf_counter
 
 from .answer_formatter import STATUS, stopped
 from .citation_check import quote_sources, validate_claim
-from .llm_client import GeminiError
+from .llm_client import GeminiError, GeminiUnavailable
 from .privacy_filter import sensitive
 from .privacy_verifier import publish
 from .prompt_loader import BOOL, STR, array, enum, load, obj, string_list, user_input
@@ -272,7 +272,7 @@ def generate(result, client, *, prepared=None):
         prepared = prepared or prepare(result["question"], client)
         guard = prepared.guard
         if guard.stopped:
-            return stopped(guard.action)
+            return stopped(guard.action, guard.category)
         # A direct caller must retrieve again if the guard removed any information.
         if guard.question != result["question"] or not prepared.issues:
             return stopped("ERROR")
@@ -280,6 +280,8 @@ def generate(result, client, *, prepared=None):
         answer = _draft_answer(result, client, prepared.event_date)
         evidence = {s["id"]: s for s in result["context"]["items"]}
         output = publish(answer, evidence, client, guard.action == "PARTIAL_BLOCK")
+    except GeminiUnavailable as exc:
+        output = stopped("ERROR", exc.reason)
     except (GeminiError, OSError, ValueError):
         output = stopped("ERROR")
     output["calls"] = client.calls[offset:]
